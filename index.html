@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Ulsans SK club nights: standings, rounds and scores · klubiõhtute tulemused · результаты клубных вечеров.">
 <title>Ulsans · club nights</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#173f86">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ulsans">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -435,6 +441,9 @@ $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group =
 $('#evening').onchange = e => loadEvening(e.target.value);
 $('#mine').onchange = e => { mine = e.target.value; store.set('ulsans-me', mine); const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
+
+// установка как приложения (PWA): service worker нужен браузеру, чтобы предложить «Установить»
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 (async () => {
   try {
