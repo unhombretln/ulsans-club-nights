@@ -1,6 +1,6 @@
 {
  "_about": "Справочник игроков для сезона. Сезон ведётся по полным именам. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — полное имя игрока в сезонной таблице. Полное имя без правила — само себе id; короткое имя без правила — тоже как есть. Источник истины — списки пар из ивентов в Facebook; Natalia Badjuk (девичья) = Natalia Gaag (по мужу); Ulja Kuka = Ulvi J-Sarõi (Ulvi Jänimägi-Šarõi).",
- "_open": "Не уточнено: Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Brigita), Olesja (Nikolai) — нужен список пар за 25.11.",
+ "_open": "Всё разобрано по спискам пар 11.11, 18.11 и 25.11. Написание «Andrei Katsimon» (Андрей Кацимон) — транслитерация, выровнять по Excel, если появится.",
  "rules": [
   {
    "name": "Aleksandr",
@@ -123,7 +123,7 @@
    "partner": [
     "Ksenija"
    ],
-   "id": "Mihhail Kurs"
+   "id": "Mihhail Kirejev"
   },
   {
    "name": "Ksenija",
@@ -282,14 +282,14 @@
    "partner": [
     "Andrei"
    ],
-   "id": "Aleksandr (Andrei)"
+   "id": "Aleksandr Dmitrijev"
   },
   {
    "name": "Andrei",
    "partner": [
     "Aleksandr"
    ],
-   "id": "Andrei (Aleksandr)"
+   "id": "Andrei Katsimon"
   },
   {
    "name": "Dmitri",
@@ -303,7 +303,7 @@
    "partner": [
     "Brigita"
    ],
-   "id": "Dmitri (Brigita)"
+   "id": "Dmitri Gljantsev"
   },
   {
    "name": "Mihhail",
@@ -324,7 +324,7 @@
    "partner": [
     "Nikolai"
    ],
-   "id": "Olesja (Nikolai)"
+   "id": "Olesja Murashkina"
   },
   {
    "name": "Anna",
@@ -382,6 +382,14 @@
    "name": "Sergei Shumski",
    "id": "Sergei Morozov",
    "date": "2026-11-11"
+  },
+  {
+   "name": "Nikolai",
+   "id": "Nikolai Popovits"
+  },
+  {
+   "name": "Jc Pecayo",
+   "id": "JC Pecayo"
   }
  ],
  "renamed": {
@@ -403,6 +411,10 @@
   "Sergei (Ljubov)": "Sergei Galenko",
   "Sajesh": "Sajesh SK",
   "Sergei Shumski": "Sergei Morozov",
-  "Natalia Gaag": "Natalia Badjuk"
+  "Natalia Gaag": "Natalia Badjuk",
+  "Aleksandr (Andrei)": "Aleksandr Dmitrijev",
+  "Andrei (Aleksandr)": "Andrei Katsimon",
+  "Dmitri (Brigita)": "Dmitri Gljantsev",
+  "Olesja (Nikolai)": "Olesja Murashkina"
  }
 }
