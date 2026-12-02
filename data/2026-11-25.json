@@ -1,9 +1,12 @@
 {
  "date": "2026-11-25",
- "note": "Счета перенесены с фото листов и сверены с итоговыми таблицами организатора; «?» — счёт подогнан под таблицу. В группах A и C в таблицах организатора ошибка в проигранных очках одной пары (формула Excel) — она отмечена под таблицей.",
+ "note": {
+  "ru": "Счета перенесены с фото листов и сверены с итоговыми таблицами организатора; «?» — счёт подогнан под таблицу.",
+  "et": "Tulemused on võetud mängulehtede fotodelt ja kontrollitud korraldaja lõpptabelite järgi; «?» — tulemus on tabeliga sobitatud.",
+  "en": "Scores were copied from photos of the score sheets and checked against the organizer's standings; “?” means the score was fitted to the table."
+ },
  "groups": {
   "A": {
-   "format": "2 игры в матче до 15, максимум 15:14",
    "pairs": [
     {
      "players": [
@@ -329,10 +332,14 @@
      ],
      "unsure": true
     }
-   ]
+   ],
+   "rules": {
+    "games": 2,
+    "target": 15,
+    "cap": 15
+   }
   },
   "B": {
-   "format": "1 игра до 21, максимум 24:23",
    "pairs": [
     {
      "players": [
@@ -779,10 +786,14 @@
       ]
      ]
     }
-   ]
+   ],
+   "rules": {
+    "games": 1,
+    "target": 21,
+    "cap": 24
+   }
   },
   "C": {
-   "format": "2 игры в матче до 15, максимум 15:14",
    "pairs": [
     {
      "players": [
@@ -1106,7 +1117,12 @@
       ]
      ]
     }
-   ]
+   ],
+   "rules": {
+    "games": 2,
+    "target": 15,
+    "cap": 15
+   }
   }
  }
 }

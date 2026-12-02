@@ -1,0 +1,20 @@
+{
+ "_about": "Справочник игроков для сезонной таблицы. В Excel имена короткие и повторяются, поэтому здесь сказано, кто есть кто. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — под каким именем игрок идёт в сезонной таблице. Имя без правила считается одним и тем же человеком во всех вечерах.",
+ "rules": [
+  {"name": "Aleksandr", "partner": ["Maia"], "id": "Aleksandr P"},
+  {"name": "Aleksandr", "partner": ["Sam"], "id": "Aleksandr (Sam)"},
+  {"name": "Aleksandr", "partner": ["Andrei"], "id": "Aleksandr (Andrei)"},
+
+  {"name": "Aleksei", "partner": ["Vitali"], "id": "Aleksei T"},
+  {"name": "Aleksei", "partner": ["Anastassija", "Anastasija"], "id": "Aleksei A"},
+  {"name": "Anastasija", "id": "Anastassija"},
+
+  {"name": "Sergei", "partner": ["Natali"], "id": "Sergei G"},
+  {"name": "Sergei", "partner": ["Ljubov"], "id": "Sergei (Ljubov)"},
+  {"name": "Sergei", "partner": ["Lev"], "id": "Sergei (Lev)"},
+
+  {"name": "Tatjana", "partner": ["Alesja"], "id": "Tatjana I"},
+  {"name": "Tatjana", "partner": ["Anton"], "id": "Tatjana Z"},
+  {"name": "Tatjana", "partner": ["Andre"], "id": "Tatjana (Andre)"}
+ ]
+}

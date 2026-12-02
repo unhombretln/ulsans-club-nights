@@ -251,8 +251,7 @@ def main():
     idx_path = DATA / "evenings.json"
     idx = json.loads(idx_path.read_text(encoding="utf8")) if idx_path.exists() else []
     idx = [e for e in idx if e["file"] != out.name]
-    y, mth, d = date.split("-")
-    idx.append({"file": out.name, "label": f"{d}.{mth}.{y}"})
+    idx.append({"file": out.name})  # подпись (дата) страница строит сама
     idx.sort(key=lambda e: e["file"], reverse=True)
     idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf8")
 

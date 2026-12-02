@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="et">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Результаты клубных вечеров Ulsans SK: таблицы, раунды, счета.">
-<title>Ulsans клубные вечера</title>
+<meta name="description" content="Ulsans SK club nights: standings, rounds and scores · klubiõhtute tulemused · результаты клубных вечеров.">
+<title>Ulsans · club nights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
    PICTURE standings table where each pair's 9 rounds are a strip of win/loss cells
    COLOUR hall blue bar, club logo red for wins and accents, white ground, neutral ink
    TYPE Barlow Condensed display + Barlow text
-   LAYOUT green band with title/date/tabs; table full width; round cards in a grid; phone stacks */
+   LAYOUT photo hero with language switch; blue bar with night/season switch, selects, group tabs; table full width; round cards in a grid */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d111a);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5d6577,#98a1b3);
 --line:light-dark(#e1e5ec,#252c3a);--panel:light-dark(#f5f7fa,#141a26);
@@ -89,6 +89,21 @@ tr:nth-child(-n+3) .place{color:var(--win)}
 .sc b{color:var(--win)}
 .toggle{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:6px}
 .toggle input{width:20px;height:20px;accent-color:var(--acc)}
+.lang{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(5vw,16px,env(safe-area-inset-right,0px));display:flex;gap:2px;background:rgba(10,22,52,.55);border-radius:999px;padding:3px}
+.lang button{font:700 13px Barlow,sans-serif;color:#fff;background:transparent;border:0;border-radius:999px;padding:6px 10px;min-width:40px;min-height:32px;cursor:pointer;opacity:.8}
+.lang button[aria-pressed=true]{background:#fff;color:#173f86;opacity:1}
+.lang button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mode{display:inline-flex;background:rgba(255,255,255,.12);border-radius:10px;padding:3px;margin-bottom:14px}
+.mode button{font:700 17px Barlow,sans-serif;color:#fff;background:transparent;border:0;border-radius:8px;padding:7px 18px;min-height:40px;cursor:pointer}
+.mode button[aria-pressed=true]{background:#fff;color:#173f86}
+.season-only{display:none}
+body.season .season-only{display:block}
+body.season .night-only{display:none}
+.grp{display:block;font-size:13px;color:var(--mute);font-weight:500;letter-spacing:.04em}
+.pct{font:700 20px "Barlow Condensed",sans-serif}
+.bar100{display:block;height:4px;border-radius:2px;background:var(--loss);margin-top:3px;width:64px;margin-left:auto}
+.bar100 i{display:block;height:100%;border-radius:2px;background:var(--win)}
+td.player{text-align:left;white-space:normal;font-weight:600}
 section+section{margin-top:34px}
 @media(max-width:600px){
  th,td{padding:7px 3px}
@@ -103,42 +118,58 @@ section+section{margin-top:34px}
  .sc{min-width:48px;font-size:19px}
  .tab{padding:10px 22px 8px}
  .gw{display:none}
+ .bar100{width:40px}
+ .mode button{padding:7px 14px}
  select{min-width:0;width:100%}
  .controls label{flex:1 1 160px}
 }
 </style>
 </head>
 <body>
-<div class="hero band" role="img" aria-label="Талисман клуба Ulsans играет в бадминтон">
+<div class="hero band" role="img" id="hero">
+ <div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="et">ET</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
+ </div>
  <div class="wrap">
-  <div class="club"><i></i>Ulsans SK · клубные вечера</div>
-  <h1 id="title">Клубный<br>вечер</h1>
+  <div class="club"><i></i><span data-t="club"></span></div>
+  <h1 id="title"></h1>
  </div>
 </div>
 <header class="band bar">
  <div class="wrap">
-  <div class="controls">
-   <label>Вечер<select id="evening"></select></label>
-   <label>Я играю<select id="mine"><option value="">— не выбрано —</option></select></label>
+  <div class="mode" role="group">
+   <button type="button" data-mode="night" data-t="night"></button><button type="button" data-mode="season" data-t="season"></button>
   </div>
-  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="controls">
+   <label class="night-only"><span data-t="evening"></span><select id="evening"></select></label>
+   <label><span data-t="iPlay"></span><select id="mine"></select></label>
+  </div>
+  <div class="tabs night-only" role="tablist" id="tabs"></div>
  </div>
 </header>
 
 <main class="band">
- <div class="wrap">
+ <div class="wrap night-only">
   <p class="note" id="demo" hidden></p>
   <section>
-   <h2>Итоговая таблица</h2>
+   <h2 data-t="standings"></h2>
    <p class="fmt" id="fmt"></p>
-   <p class="sub">Место считается по победам, при равенстве — по разнице очков, затем по набранным очкам и личной встрече. Клетки — игры по порядку раундов, «–» — пара в этом раунде отдыхала.</p>
+   <p class="sub" data-t="howRank"></p>
    <div class="scroll"><table id="table"></table></div>
    <p id="check"></p>
   </section>
   <section>
-   <h2>Раунды</h2>
-   <label class="toggle" id="onlyWrap" hidden><input type="checkbox" id="only"> Показать только матчи моей пары</label>
+   <h2 data-t="rounds"></h2>
+   <label class="toggle" id="onlyWrap" hidden><input type="checkbox" id="only"> <span data-t="onlyMine"></span></label>
    <div class="rounds" id="rounds"></div>
+  </section>
+ </div>
+ <div class="wrap season-only">
+  <section>
+   <h2 data-t="season"></h2>
+   <p class="sub" id="seasonSub"></p>
+   <p class="note" data-t="seasonNote"></p>
+   <div class="scroll"><table id="seasonTable"></table></div>
   </section>
  </div>
 </main>
@@ -148,13 +179,66 @@ section+section{margin-top:34px}
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let list = [], ev = null, group = 'A', mine = store.get('ulsans-me') || '';
+
+// ---------- тексты на трёх языках ----------
+const T = {
+ ru: {club:'Ulsans SK · клубные вечера', title:'Клубный<br>вечер', heroAlt:'Талисман клуба Ulsans играет в бадминтон',
+  night:'Вечер', season:'Сезон', evening:'Вечер', iPlay:'Я играю', none:'— не выбрано —', with:'с', group:'Группа',
+  standings:'Итоговая таблица', format:'Формат', rounds:'Раунды', round:'Раунд', game:'игра', court:'Корт',
+  howRank:'Место считается по победам, при равенстве — по разнице очков, затем по набранным очкам и личной встрече. Клетки — игры по порядку раундов, «–» — пара в этом раунде отдыхала.',
+  onlyMine:'Показать только матчи моей пары', pair:'Пара', colRounds:'Раунды', colGames:'Игры', winsShort:'Поб.', wins:'Победы',
+  gamesWon:'Выигранные игры', points:'Очки', diff:'Разница очков', bye:'отдых', notPlayed:'ещё не сыгран', unclear:'На фото читается неоднозначно',
+  noSheet:'Это таблица организатора: лист с играми этой группы не прислан.', noSheetRounds:'Лист с играми этой группы не прислан.',
+  noScores:'Счета ещё не внесены — пока это расписание.', match:'✓ Совпадает с таблицей организатора',
+  differs:'Расходится с таблицей организатора (по листу с играми):', place:'место', winsW:'побед', scored:'набрано', conceded:'проиграно', inTable:'в таблице',
+  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`,
+  loadErr:'Не удалось загрузить данные: ',
+  seasonSub:n => `Все вечера в архиве: ${n}. Пары меняются от вечера к вечеру, поэтому сезон считается по игрокам.`,
+  seasonNote:'Группы разного уровня, поэтому процент побед в разных группах не равноценен. Колонка «Группы» показывает, где играл каждый.',
+  player:'Игрок', nights:'Вечера', games:'Игры', pct:'% побед', perGame:'± за игру', groups:'Группы'},
+ et: {club:'Ulsans SK · klubiõhtud', title:'Klubiõhtu', heroAlt:'Ulsansi klubi maskott mängib sulgpalli',
+  night:'Õhtu', season:'Hooaeg', evening:'Õhtu', iPlay:'Mina mängin', none:'— valimata —', with:'koos', group:'Grupp',
+  standings:'Lõpptabel', format:'Formaat', rounds:'Voorud', round:'Voor', game:'geim', court:'Väljak',
+  howRank:'Koht määratakse võitude järgi, võrdsuse korral punktide vahe, seejärel kogutud punktide ja omavahelise mängu järgi. Ruudud on geimid voorude kaupa, «–» tähendab, et paar selles voorus puhkas.',
+  onlyMine:'Näita ainult minu paari mänge', pair:'Paar', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võite', wins:'Võidud',
+  gamesWon:'Võidetud geimid', points:'Punktid', diff:'Punktide vahe', bye:'puhkab', notPlayed:'veel mängimata', unclear:'Fotol ebaselge',
+  noSheet:'See on korraldaja tabel: selle grupi mängulehte pole saadetud.', noSheetRounds:'Selle grupi mängulehte pole saadetud.',
+  noScores:'Tulemusi pole veel sisestatud — see on ajakava.', match:'✓ Ühtib korraldaja tabeliga',
+  differs:'Erineb korraldaja tabelist (mängulehe järgi):', place:'koht', winsW:'võite', scored:'tehtud', conceded:'lastud', inTable:'tabelis',
+  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`,
+  loadErr:'Andmete laadimine ebaõnnestus: ',
+  seasonSub:n => `Kõik õhtud arhiivis: ${n}. Paarid vahetuvad, seega hooaega arvestatakse mängijate kaupa.`,
+  seasonNote:'Grupid on eri tasemega, seega võiduprotsent eri gruppides pole võrdväärne. Veerg «Grupid» näitab, kus keegi mängis.',
+  player:'Mängija', nights:'Õhtud', games:'Geimid', pct:'Võidu %', perGame:'± geimi kohta', groups:'Grupid'},
+ en: {club:'Ulsans SK · club nights', title:'Club<br>night', heroAlt:"Ulsans club mascot playing badminton",
+  night:'Night', season:'Season', evening:'Night', iPlay:'I play', none:'— not selected —', with:'with', group:'Group',
+  standings:'Standings', format:'Format', rounds:'Rounds', round:'Round', game:'game', court:'Court',
+  howRank:'Ranked by wins; ties go to point difference, then points scored and head-to-head. Cells are games in round order; “–” means the pair sat out that round.',
+  onlyMine:"Show only my pair's matches", pair:'Pair', colRounds:'Rounds', colGames:'Games', winsShort:'W', wins:'Wins',
+  gamesWon:'Games won', points:'Points', diff:'Point difference', bye:'bye', notPlayed:'not played yet', unclear:'Unclear on the photo',
+  noSheet:"This is the organizer's table: the score sheet for this group was not sent.", noSheetRounds:'The score sheet for this group was not sent.',
+  noScores:'No scores yet — this is the schedule.', match:"✓ Matches the organizer's table",
+  differs:"Differs from the organizer's table (per score sheet):", place:'place', winsW:'wins', scored:'scored', conceded:'conceded', inTable:'table',
+  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`,
+  loadErr:'Could not load data: ',
+  seasonSub:n => `All nights in the archive: ${n}. Pairs change from night to night, so the season is counted per player.`,
+  seasonNote:'Groups differ in level, so win percentages across groups are not equivalent. The “Groups” column shows where each player played.',
+  player:'Player', nights:'Nights', games:'Games', pct:'Win %', perGame:'± per game', groups:'Groups'},
+};
+const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s;
+  const n = (navigator.language || '').slice(0, 2); return T[n] ? n : 'en'; };
+let lang = pickLang();
+const t = k => T[lang][k];
+
+let list = [], ev = null, evFile = '', group = 'A', mine = store.get('ulsans-me') || '', mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
+let players = {rules: []}, all = null;
 
 const pairName = p => p.players.join(' / ');
 const pairHtml = p => p.players.map(n => `<span>${esc(n)}</span>`).join('<i class="sl"> / </i>');
-// где моя пара в этом вечере: ищем по имени игрока, т.к. пары и группы меняются от вечера к вечеру
-// mine = "Имя|Партнёр": имена в клубе повторяются (два Aleksandr, два Sergei), поэтому ищем по паре,
-// а если партнёр в этот вечер другой — по имени, но только когда оно в вечере одно
+const sw = p => `<span class="sw" style="background:${esc(p.color)}"></span>`;
+const dateLabel = f => { const [y, m, d] = f.replace('.json', '').split('-'); return `${d}.${m}.${y}`; };
+
+// mine = "Имя|Партнёр": имена в клубе повторяются, поэтому ищем по паре, а если партнёр другой — по имени, когда оно в вечере одно
 const me = () => { if (!mine || !ev) return null;
   const [name, partner] = mine.split('|'), hits = [], exact = [];
   for (const [g, gr] of Object.entries(ev.groups)) gr.pairs.forEach((p, i) => {
@@ -162,14 +246,15 @@ const me = () => { if (!mine || !ev) return null;
     hits.push({g, i}); if (p.players.includes(partner)) exact.push({g, i}); });
   return exact[0] || (hits.length === 1 ? hits[0] : null); };
 const myIdxIn = gk => { const m = me(); return m && m.g === gk ? m.i : -1; };
-const sw = p => `<span class="sw" style="background:${esc(p.color)}"></span>`;
 
 // у матча либо один счёт (score), либо несколько игр (games); игры считаются по отдельности, как у организатора
 const gamesOf = m => m.games || (m.score ? [m.score] : null);
 const fmtGame = (x, y) => `${x > y ? `<b>${x}</b>` : x}:${y > x ? `<b>${y}</b>` : y}`;
+const formatLabel = r => !r ? '' : [r.games > 1 ? t('gN')(r.games) : t('g1'), r.target ? t('to')(r.target) : '', r.cap ? t('max')(r.cap, r.cap - 1) : '']
+  .filter(Boolean).join(', ').replace(/, (до|to|\d+ punktini)/, ' $1');
 
 function standings(g){
-  if (g.noSheet) // есть только таблица организатора
+  if (g.noSheet)
     return g.pairs.map((p, i) => ({i, p, w:g.official[i].wins, pf:g.official[i].pf, pa:g.official[i].pa,
       d:g.official[i].pf - g.official[i].pa, place:g.official[i].place, games:[]})).sort((a, b) => a.place - b.place);
   const rows = g.pairs.map((p, i) => ({i, p, w:0, pf:0, pa:0, games:[]}));
@@ -179,13 +264,12 @@ function standings(g){
     gs.forEach(([s1, s2], k) => {
       a.pf += s1; a.pa += s2; b.pf += s2; b.pa += s1;
       if (s1 > s2) a.w++; else b.w++;
-      const t = gs.length > 1 ? `Раунд ${m.round}, игра ${k + 1}` : `Раунд ${m.round}`;
-      a.games.push({r:m.round, won:s1 > s2, s:`${t}: ${s1}:${s2}`});
-      b.games.push({r:m.round, won:s2 > s1, s:`${t}: ${s2}:${s1}`});
+      const tt = gs.length > 1 ? `${t('round')} ${m.round}, ${t('game')} ${k + 1}` : `${t('round')} ${m.round}`;
+      a.games.push({r:m.round, won:s1 > s2, s:`${tt}: ${s1}:${s2}`});
+      b.games.push({r:m.round, won:s2 > s1, s:`${tt}: ${s2}:${s1}`});
     });
   });
   rows.forEach(r => r.d = r.pf - r.pa);
-  // при полном равенстве — личная встреча: кто выиграл больше игр друг у друга
   const h2h = (x, y) => { let xs = 0, ys = 0;
     g.matches.forEach(m => { const gs = gamesOf(m); if (!gs) return;
       if (m.p1 === x.i && m.p2 === y.i) gs.forEach(([a, b]) => a > b ? xs++ : ys++);
@@ -201,53 +285,53 @@ function renderTable(){
   const R = g.matches.length ? Math.max(...g.matches.map(m => m.round)) : 0, my = myIdxIn(group);
   const started = g.noSheet || g.matches.some(m => gamesOf(m));
   const multi = g.matches.some(m => (m.games || []).length > 1);
-  $('#fmt').textContent = g.format ? `Формат: ${g.format}` : '';
-  const head = `<tr><th>#</th><th class="l">Пара</th><th>${g.noSheet ? '' : multi ? 'Игры' : 'Раунды'}</th><th title="${multi ? 'Выигранные игры' : 'Победы'}">Поб.</th><th class="hide-s">Очки</th><th title="Разница очков">±</th></tr>`;
+  const fl = formatLabel(g.rules) || g.format || '';
+  $('#fmt').textContent = fl ? `${t('format')}: ${fl}` : '';
+  const head = `<tr><th>#</th><th class="l">${t('pair')}</th><th>${g.noSheet ? '' : multi ? t('colGames') : t('colRounds')}</th><th title="${multi ? t('gamesWon') : t('wins')}">${t('winsShort')}</th><th class="hide-s">${t('points')}</th><th title="${t('diff')}">±</th></tr>`;
   $('#table').innerHTML = head + rows.map(r => {
-    const me = r.i === my ? ' class="me"' : '';
+    const meCls = r.i === my ? ' class="me"' : '';
     const cells = [];
     for (let k = 1; k <= R; k++) {
       const xs = r.games.filter(z => z.r === k);
-      if (!xs.length) cells.push(`<span class="cell bye" title="Раунд ${k}: отдых">–</span>`);
-      xs.forEach((x, j) => cells.push(x.todo ? `<span class="cell todo" title="Раунд ${k}: ещё не сыгран"></span>`
+      if (!xs.length) cells.push(`<span class="cell bye" title="${t('round')} ${k}: ${t('bye')}">–</span>`);
+      xs.forEach((x, j) => cells.push(x.todo ? `<span class="cell todo" title="${t('round')} ${k}: ${t('notPlayed')}"></span>`
         : `<span class="cell${x.won ? ' w' : ''}${multi && j === 0 && k > 1 ? ' gap' : ''}" title="${x.s}">${x.won ? 'W' : ''}</span>`));
     }
     const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
-    return `<tr${me}><td class="place">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names">${pairHtml(r.p)}</span></div></td>
+    return `<tr${meCls}><td class="place">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names">${pairHtml(r.p)}</span></div></td>
       <td><div class="strip" style="grid-template-columns:repeat(${cells.length},var(--c))">${cells.join('')}</div></td><td class="big">${r.w}</td><td class="hide-s">${r.pf}–${r.pa}</td><td class="big">${d}</td></tr>`;
   }).join('');
-  // сверка с таблицей организатора, если она есть в данных
   const off = g.official, chk = $('#check');
-  if (g.noSheet) { chk.className = 'ok wait'; chk.textContent = 'Это таблица организатора: лист с играми этой группы не прислан.'; return; }
-  if (!started) { chk.className = 'ok wait'; chk.textContent = 'Счета ещё не внесены — пока это расписание.'; return; }
+  if (g.noSheet) { chk.className = 'ok wait'; chk.textContent = t('noSheet'); return; }
+  if (!started) { chk.className = 'ok wait'; chk.textContent = t('noScores'); return; }
   if (!off) { chk.textContent = ''; return; }
   const diffs = [];
   rows.forEach(r => { const o = off[r.i], bits = [];
-    if (o.place !== r.place) bits.push(`место ${r.place}, в таблице ${o.place}`);
-    if (o.wins !== r.w) bits.push(`побед ${r.w}, в таблице ${o.wins}`);
-    if (o.pf !== r.pf) bits.push(`набрано ${r.pf}, в таблице ${o.pf}`);
-    if (o.pa !== r.pa) bits.push(`проиграно ${r.pa}, в таблице ${o.pa}`);
+    if (o.place !== r.place) bits.push(`${t('place')} ${r.place}, ${t('inTable')} ${o.place}`);
+    if (o.wins !== r.w) bits.push(`${t('winsW')} ${r.w}, ${t('inTable')} ${o.wins}`);
+    if (o.pf !== r.pf) bits.push(`${t('scored')} ${r.pf}, ${t('inTable')} ${o.pf}`);
+    if (o.pa !== r.pa) bits.push(`${t('conceded')} ${r.pa}, ${t('inTable')} ${o.pa}`);
     if (bits.length) diffs.push(`${pairName(r.p)}: ${bits.join(', ')}`); });
   chk.className = diffs.length ? 'ok bad' : 'ok';
-  chk.innerHTML = diffs.length ? 'Расходится с таблицей организатора (по листу с играми):<br>' + diffs.map(esc).join('<br>') : '✓ Совпадает с таблицей организатора';
+  chk.innerHTML = diffs.length ? esc(t('differs')) + '<br>' + diffs.map(esc).join('<br>') : esc(t('match'));
 }
 
 function renderRounds(){
   const g = ev.groups[group], myIdx = myIdxIn(group), only = $('#only').checked && myIdx >= 0;
-  if (g.noSheet) { $('#rounds').innerHTML = '<p class="sub">Лист с играми этой группы не прислан.</p>'; return; }
+  if (g.noSheet) { $('#rounds').innerHTML = `<p class="sub">${esc(t('noSheetRounds'))}</p>`; return; }
   const byRound = {};
   g.matches.forEach(m => (byRound[m.round] ||= []).push(m));
   $('#rounds').innerHTML = Object.keys(byRound).sort((a,b) => a - b).map(rn => {
     const ms = byRound[rn].filter(m => !only || m.p1 === myIdx || m.p2 === myIdx);
     if (!ms.length) return '';
-    return `<div class="round"><h3>Раунд ${rn}</h3>` + ms.map(m => {
+    return `<div class="round"><h3>${t('round')} ${rn}</h3>` + ms.map(m => {
       const a = g.pairs[m.p1], b = g.pairs[m.p2], gs = gamesOf(m);
       const won1 = gs ? gs.filter(([x, y]) => x > y).length : 0, won2 = gs ? gs.length - won1 : 0;
       const w1 = gs && won1 > won2, w2 = gs && won2 > won1;
-      const me = m.p1 === myIdx || m.p2 === myIdx ? ' me' : '';
-      const q = m.unsure ? '<sup class="q" title="На фото читается неоднозначно">?</sup>' : '';
+      const meCls = m.p1 === myIdx || m.p2 === myIdx ? ' me' : '';
+      const q = m.unsure ? `<sup class="q" title="${esc(t('unclear'))}">?</sup>` : '';
       const sc = gs ? gs.map(([x, y]) => `<span>${fmtGame(x, y)}</span>`).join('') + q : '–:–';
-      return `<div class="m${me}"><span class="court" title="Корт">${esc(m.court)}</span>
+      return `<div class="m${meCls}"><span class="court" title="${t('court')}">${esc(m.court)}</span>
         <span class="side${w1 ? ' won' : ''}">${sw(a)}<span class="names">${pairHtml(a)}</span></span>
         <span class="sc${gs && gs.length > 1 ? ' multi' : ''}">${sc}</span>
         <span class="side r${w2 ? ' won' : ''}">${sw(b)}<span class="names">${pairHtml(b)}</span></span></div>`;
@@ -255,44 +339,116 @@ function renderRounds(){
   }).join('');
 }
 
+// ---------- сезон: по игрокам, через справочник data/players.json ----------
+const resolve = (name, partner, date) => {
+  const r = players.rules.find(r => r.name === name && (!r.partner || r.partner.includes(partner)) && (!r.date || r.date === date));
+  return r ? r.id : name; };
+
+async function loadAll(){
+  if (all) return all;
+  all = await Promise.all(list.map(async e => ({date: e.file.replace('.json', ''), ev: await (await fetch('data/' + e.file)).json()})));
+  all.sort((x, y) => x.date.localeCompare(y.date)); // группы игрока — в порядке дат
+  return all;
+}
+
+function seasonRows(){
+  const P = {};
+  const get = id => P[id] ||= {id, nights:new Set(), groups:[], w:0, l:0, pf:0, pa:0};
+  all.forEach(({date, ev: e}) => Object.entries(e.groups).forEach(([gk, g]) => {
+    const ids = g.pairs.map(p => p.players.map((n, k) => resolve(n, p.players[1 - k], date)));
+    ids.forEach(pi => pi.forEach(id => { const x = get(id); if (!x.nights.has(date)) { x.nights.add(date); x.groups.push(gk); } }));
+    const add = (pi, mine, theirs) => pi.forEach(id => { const x = get(id); x.pf += mine; x.pa += theirs; mine > theirs ? x.w++ : x.l++; });
+    if (g.noSheet) { // только таблица организатора: берём её итоги
+      g.official.forEach((o, i) => ids[i].forEach(id => { const x = get(id); x.w += o.wins; x.pf += o.pf; x.pa += o.pa;
+        x.l += (g.pairs.length - 1) * ((g.rules && g.rules.games) || 1) - o.wins; }));
+      return; }
+    g.matches.forEach(m => (gamesOf(m) || []).forEach(([a, b]) => { add(ids[m.p1], a, b); add(ids[m.p2], b, a); }));
+  }));
+  const rows = Object.values(P).filter(x => x.w + x.l > 0).map(x => ({...x, n:x.w + x.l, pct:x.w / (x.w + x.l), pg:(x.pf - x.pa) / (x.w + x.l)}));
+  rows.sort((a, b) => b.pct - a.pct || b.w - a.w || b.pg - a.pg || a.id.localeCompare(b.id));
+  return rows;
+}
+
+function myId(){
+  if (!mine || !all) return null;
+  const [name, partner] = mine.split('|');
+  for (const {date, ev: e} of all) for (const g of Object.values(e.groups)) for (const p of g.pairs)
+    if (p.players.includes(name) && p.players.includes(partner)) return resolve(name, partner, date);
+  return null;
+}
+
+async function renderSeason(){
+  await loadAll();
+  const rows = seasonRows(), mid = myId();
+  $('#seasonSub').textContent = t('seasonSub')(all.length);
+  const head = `<tr><th>#</th><th class="l">${t('player')}</th><th title="${t('nights')}">${t('nights')}</th><th>${t('games')}</th><th class="hide-s">${t('wins')}</th><th>${t('pct')}</th><th class="hide-s">${t('perGame')}</th></tr>`;
+  $('#seasonTable').innerHTML = head + rows.map((r, k) => {
+    const pct = Math.round(r.pct * 100), pg = r.pg.toFixed(1), pgS = r.pg > 0 ? `<span class="pos">+${pg}</span>` : `<span class="neg">${pg}</span>`;
+    return `<tr${r.id === mid ? ' class="me"' : ''}><td class="place">${k + 1}</td>
+      <td class="player">${esc(r.id)}<span class="grp" title="${t('groups')}">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
+      <td>${r.nights.size}</td><td>${r.w}–${r.l}</td><td class="hide-s">${r.w}</td>
+      <td><span class="pct">${pct}%</span><span class="bar100"><i style="width:${pct}%"></i></span></td><td class="hide-s">${pgS}</td></tr>`;
+  }).join('');
+}
+
+// ---------- общее ----------
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.title = `Ulsans · ${t('club').split('·')[1].trim()}`;
+  $('#hero').setAttribute('aria-label', t('heroAlt'));
+  $('#title').innerHTML = t('title');
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  document.querySelectorAll('.mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+  document.body.classList.toggle('season', mode === 'season');
+  if (ev) { $('#demo').hidden = !ev.note; $('#demo').textContent = ev.note ? (ev.note[lang] || ev.note.ru || ev.note) : ''; fillMine(); }
+}
+
 function render(){
+  applyLang();
+  if (mode === 'season') { renderSeason(); return; }
   $('#tabs').innerHTML = Object.keys(ev.groups).map(gk =>
-    `<button class="tab" role="tab" data-g="${esc(gk)}" aria-selected="${gk === group}"><span class="gw">Группа </span>${esc(gk)}</button>`).join('');
+    `<button class="tab" role="tab" data-g="${esc(gk)}" aria-selected="${gk === group}"><span class="gw">${t('group')} </span>${esc(gk)}</button>`).join('');
   $('#onlyWrap').hidden = myIdxIn(group) < 0;
   renderTable(); renderRounds();
 }
 
 function fillMine(){
-  const opts = Object.entries(ev.groups).flatMap(([gk, g]) => g.pairs.flatMap(p => p.players.map(n =>
-    ({v: `${n}|${p.players.filter(x => x !== n).join(', ')}`, t: `${n} · с ${p.players.filter(x => x !== n).join(', ')} (${gk})`}))))
+  const opts = Object.entries(ev.groups).flatMap(([gk, g]) => g.pairs.flatMap(p => p.players.map(n => {
+    const other = p.players.filter(x => x !== n).join(', ');
+    return {v: `${n}|${other}`, t: `${n} · ${t('with')} ${other} (${gk})`}; })))
     .sort((a, b) => a.t.localeCompare(b.t));
   const m = me();
-  $('#mine').innerHTML = '<option value="">— не выбрано —</option>' + opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
-  // если в этом вечере партнёр другой, переключаемся на актуальную пару
+  $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
   if (m) { const p = ev.groups[m.g].pairs[m.i], n = mine.split('|')[0]; mine = `${n}|${p.players.filter(x => x !== n).join(', ')}`; }
   $('#mine').value = [...$('#mine').options].some(o => o.value === mine) ? mine : '';
 }
 
 async function loadEvening(file){
+  evFile = file;
   ev = await (await fetch('data/' + file)).json();
-  $('#demo').hidden = !ev.note; $('#demo').textContent = ev.note || '';
-  fillMine();
   const m = me(); group = m ? m.g : Object.keys(ev.groups)[0];
   render();
 }
 
-$('#tabs').onclick = e => { const t = e.target.closest('.tab'); if (t) { group = t.dataset.g; render(); } };
+document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.lang; store.set('ulsans-lang', lang); render(); };
+document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; store.set('ulsans-mode', mode); render(); };
+$('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group = b.dataset.g; render(); } };
 $('#evening').onchange = e => loadEvening(e.target.value);
 $('#mine').onchange = e => { mine = e.target.value; store.set('ulsans-me', mine); const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
 
 (async () => {
   try {
-    list = await (await fetch('data/evenings.json')).json();
-    $('#evening').innerHTML = list.map(e => `<option value="${esc(e.file)}">${esc(e.label)}</option>`).join('');
+    applyLang();
+    [list, players] = await Promise.all([
+      fetch('data/evenings.json').then(r => r.json()),
+      fetch('data/players.json').then(r => r.ok ? r.json() : {rules: []}).catch(() => ({rules: []})),
+    ]);
+    $('#evening').innerHTML = list.map(e => `<option value="${esc(e.file)}">${esc(e.label || dateLabel(e.file))}</option>`).join('');
     await loadEvening(list[0].file);
   } catch (e) {
-    $('#rounds').textContent = 'Не удалось загрузить данные: ' + e.message;
+    $('#rounds').textContent = t('loadErr') + e.message;
   }
 })();
 }

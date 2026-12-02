@@ -596,7 +596,11 @@
      "place": 8
     }
    ],
-   "format": "1 игра до 15, максимум 16:15"
+   "rules": {
+    "games": 1,
+    "target": 15,
+    "cap": 16
+   }
   },
   "B": {
    "pairs": [
@@ -1186,8 +1190,16 @@
      "place": 1
     }
    ],
-   "format": "1 игра до 15, максимум 16:15"
+   "rules": {
+    "games": 1,
+    "target": 15,
+    "cap": 16
+   }
   }
  },
- "note": "Итоговая таблица настоящая. Счета перенесены с фото листов и сверены с ней; счета со знаком «?» на фото читаются неоднозначно и подобраны так, чтобы сходилась таблица."
+ "note": {
+  "ru": "Итоговая таблица — организатора. Счета перенесены с фото листов и сверены с ней; счета со знаком «?» на фото читаются неоднозначно и подобраны так, чтобы таблица сходилась.",
+  "et": "Lõpptabel on korraldajalt. Tulemused on võetud mängulehtede fotodelt ja kontrollitud tabeli järgi; «?» märgiga tulemused on fotol ebaselged ja sobitatud tabeliga.",
+  "en": "The standings are the organizer's. Scores were copied from photos of the score sheets and checked against them; scores marked “?” are unclear on the photo and fitted to the table."
+ }
 }

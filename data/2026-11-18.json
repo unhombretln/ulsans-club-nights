@@ -589,7 +589,11 @@
      "place": 9
     }
    ],
-   "format": "1 игра до 15, максимум 16:15"
+   "rules": {
+    "games": 1,
+    "target": 15,
+    "cap": 16
+   }
   },
   "B": {
    "pairs": [
@@ -1178,8 +1182,16 @@
      "place": 7
     }
    ],
-   "format": "1 игра до 15, максимум 16:15"
+   "rules": {
+    "games": 1,
+    "target": 15,
+    "cap": 16
+   }
   }
  },
- "note": "Итоговая таблица настоящая, а счета отдельных матчей восстановлены по нечётким фото и могут отличаться от реальных."
+ "note": {
+  "ru": "Итоговая таблица — организатора. Счета отдельных матчей восстановлены по нечётким фото и могут отличаться от реальных.",
+  "et": "Lõpptabel on korraldajalt. Üksikute mängude tulemused on taastatud ebaselgete fotode järgi ja võivad tegelikest erineda.",
+  "en": "The standings are the organizer's. Individual match scores were reconstructed from blurry photos and may differ from the real ones."
+ }
 }
