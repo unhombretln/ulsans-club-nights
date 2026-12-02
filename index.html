@@ -18,7 +18,7 @@
 --bg:light-dark(#ffffff,#0d111a);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5d6577,#98a1b3);
 --line:light-dark(#e1e5ec,#252c3a);--panel:light-dark(#f5f7fa,#141a26);
 --court:light-dark(#173f86,#10295a);--court-ink:#ffffff;--acc:#d9232d;
---win:light-dark(#d9232d,#ef4a52);--good:light-dark(#1e9a52,#36c776);--badc:light-dark(#e04a4f,#e8585d);--blue:light-dark(#1c4fae,#7fa6f0);--loss:light-dark(#e6e9f0,#262d3b);--me:light-dark(#fdeced,#3b1d22)}
+--win:light-dark(#d9232d,#ef4a52);--good:light-dark(#17874a,#2fb36a);--badc:light-dark(#f5a524,#ffc266);--blue:light-dark(#1c4fae,#7fa6f0);--loss:light-dark(#e6e9f0,#262d3b);--me:light-dark(#fdeced,#3b1d22)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -184,7 +184,7 @@ const T = {
  ru: {club:'Ulsans SK · клубные вечера', title:'Клубный<br>вечер', heroAlt:'Талисман клуба Ulsans играет в бадминтон',
   night:'Вечер', season:'Сезон', evening:'Вечер', iPlay:'Я играю', none:'— не выбрано —', with:'с', group:'Группа',
   standings:'Итоговая таблица', format:'Формат', rounds:'Раунды', round:'Раунд', game:'игра', court:'Корт',
-  howRank:'Место считается по победам, при равенстве — по разнице очков, затем по набранным очкам и личной встрече. Полоска: зелёный — выигранные игры, красный — проигранные.',
+  howRank:'Место считается по победам, при равенстве — по разнице очков, затем по набранным очкам и личной встрече. Полоска: зелёный — выигранные игры, оранжевый — проигранные.',
   onlyMine:'Показать только матчи моей пары', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Поб.', wins:'Победы',
   gamesWon:'Выигранные игры', points:'Очки', diff:'Разница очков', bye:'отдых', notPlayed:'ещё не сыгран', unclear:'На фото читается неоднозначно',
   noSheet:'Это таблица организатора: лист с играми этой группы не прислан.', noSheetRounds:'Лист с играми этой группы не прислан.',
@@ -198,7 +198,7 @@ const T = {
  et: {club:'Ulsans SK · klubiõhtud', title:'Klubiõhtu', heroAlt:'Ulsansi klubi maskott mängib sulgpalli',
   night:'Õhtu', season:'Hooaeg', evening:'Õhtu', iPlay:'Mina mängin', none:'— valimata —', with:'koos', group:'Grupp',
   standings:'Lõpptabel', format:'Formaat', rounds:'Voorud', round:'Voor', game:'geim', court:'Väljak',
-  howRank:'Koht määratakse võitude järgi, võrdsuse korral punktide vahe, seejärel kogutud punktide ja omavahelise mängu järgi. Riba: roheline — võidetud geimid, punane — kaotatud.',
+  howRank:'Koht määratakse võitude järgi, võrdsuse korral punktide vahe, seejärel kogutud punktide ja omavahelise mängu järgi. Riba: roheline — võidetud geimid, oranž — kaotatud.',
   onlyMine:'Näita ainult minu paari mänge', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võite', wins:'Võidud',
   gamesWon:'Võidetud geimid', points:'Punktid', diff:'Punktide vahe', bye:'puhkab', notPlayed:'veel mängimata', unclear:'Fotol ebaselge',
   noSheet:'See on korraldaja tabel: selle grupi mängulehte pole saadetud.', noSheetRounds:'Selle grupi mängulehte pole saadetud.',
@@ -212,7 +212,7 @@ const T = {
  en: {club:'Ulsans SK · club nights', title:'Club<br>night', heroAlt:"Ulsans club mascot playing badminton",
   night:'Night', season:'Season', evening:'Night', iPlay:'I play', none:'— not selected —', with:'with', group:'Group',
   standings:'Standings', format:'Format', rounds:'Rounds', round:'Round', game:'game', court:'Court',
-  howRank:'Ranked by wins; ties go to point difference, then points scored and head-to-head. Bar: green — games won, red — games lost.',
+  howRank:'Ranked by wins; ties go to point difference, then points scored and head-to-head. Bar: green — games won, orange — games lost.',
   onlyMine:"Show only my pair's matches", pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'W', wins:'Wins',
   gamesWon:'Games won', points:'Points', diff:'Point difference', bye:'bye', notPlayed:'not played yet', unclear:'Unclear on the photo',
   noSheet:"This is the organizer's table: the score sheet for this group was not sent.", noSheetRounds:'The score sheet for this group was not sent.',
