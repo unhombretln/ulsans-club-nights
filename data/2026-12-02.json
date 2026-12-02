@@ -1,0 +1,799 @@
+{
+ "date": "2026-12-02",
+ "groups": {
+  "A": {
+   "pairs": [
+    {
+     "players": [
+      "Dmitri Semjonov",
+      "Maria Tulit"
+     ],
+     "color": "#00B0F0"
+    },
+    {
+     "players": [
+      "Sergei Baikov",
+      "Mihhail Kurs"
+     ],
+     "color": "#EE82D4"
+    },
+    {
+     "players": [
+      "Brigita Prits",
+      "Vitali Svistunov"
+     ],
+     "color": "#FFFF00"
+    },
+    {
+     "players": [
+      "Aleksandr Dmitrijev",
+      "Aljona Matõkin"
+     ],
+     "color": "#59937D"
+    },
+    {
+     "players": [
+      "Irina Loberg",
+      "Hendrik Hiir"
+     ],
+     "color": "#D99694"
+    },
+    {
+     "players": [
+      "Anton Sheptovitski",
+      "Maia Tenner"
+     ],
+     "color": "#A6A6A6"
+    },
+    {
+     "players": [
+      "Dmitri Gljantsev",
+      "Aleksei Trunin"
+     ],
+     "color": "#93CDDD"
+    },
+    {
+     "players": [
+      "Vladimir Sarõi",
+      "Ulvi J-Sarõi"
+     ],
+     "color": "#C4BD97"
+    },
+    {
+     "players": [
+      "Aleksei Zastup",
+      "Konstantin Massorin"
+     ],
+     "color": "#FAC090"
+    },
+    {
+     "players": [
+      "Juri Nerušimov",
+      "Oksana Jegorova"
+     ],
+     "color": "#B3A2C7"
+    }
+   ],
+   "matches": [
+    {
+     "round": 1,
+     "court": 6,
+     "p1": 0,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 7,
+     "p1": 2,
+     "p2": 3,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 8,
+     "p1": 4,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 9,
+     "p1": 6,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 10,
+     "p1": 8,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 10,
+     "p1": 0,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 9,
+     "p1": 2,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 8,
+     "p1": 4,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 7,
+     "p1": 7,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 6,
+     "p1": 3,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 6,
+     "p1": 0,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 7,
+     "p1": 2,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 10,
+     "p1": 4,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 8,
+     "p1": 6,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 9,
+     "p1": 3,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 7,
+     "p1": 0,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 8,
+     "p1": 2,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 9,
+     "p1": 4,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 10,
+     "p1": 6,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 6,
+     "p1": 3,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 9,
+     "p1": 0,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 10,
+     "p1": 2,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 6,
+     "p1": 4,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 7,
+     "p1": 3,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 8,
+     "p1": 7,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 10,
+     "p1": 0,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 9,
+     "p1": 2,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 8,
+     "p1": 4,
+     "p2": 3,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 7,
+     "p1": 6,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 6,
+     "p1": 1,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 6,
+     "p1": 0,
+     "p2": 3,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 7,
+     "p1": 2,
+     "p2": 4,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 8,
+     "p1": 6,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 9,
+     "p1": 5,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 10,
+     "p1": 7,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 8,
+     "p1": 0,
+     "p2": 2,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 9,
+     "p1": 4,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 10,
+     "p1": 8,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 7,
+     "p1": 1,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 6,
+     "p1": 3,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 10,
+     "p1": 2,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 9,
+     "p1": 3,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 8,
+     "p1": 1,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 7,
+     "p1": 0,
+     "p2": 4,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 6,
+     "p1": 9,
+     "p2": 7,
+     "score": null
+    }
+   ],
+   "rules": {
+    "games": 1,
+    "cap": 16,
+    "target": null
+   },
+   "format": "1 игра, максимум 16:15"
+  },
+  "B": {
+   "pairs": [
+    {
+     "players": [
+      "Anastassia Aleksandrova",
+      "Aleksei Aleksandrov"
+     ],
+     "color": "#92D050"
+    },
+    {
+     "players": [
+      "Olga Mironova",
+      "Andrei Mihhailov"
+     ],
+     "color": "#8EB4E3"
+    },
+    {
+     "players": [
+      "Kristjan Tamm",
+      "Lev Poljakov"
+     ],
+     "color": "#FFFF00"
+    },
+    {
+     "players": [
+      "Inna Mihhailova",
+      "Maksim Shcherbatyuk"
+     ],
+     "color": "#E46C0A"
+    },
+    {
+     "players": [
+      "Gleb Semenjuk",
+      "Natalia Park"
+     ],
+     "color": "#D99694"
+    },
+    {
+     "players": [
+      "Tatjana Ivanova",
+      "Andre Sääsk"
+     ],
+     "color": "#A6A6A6"
+    },
+    {
+     "players": [
+      "Taivi Aun",
+      "Alain Aun"
+     ],
+     "color": "#93CDDD"
+    },
+    {
+     "players": [
+      "Julia Fridolin",
+      "Tarvo Räni"
+     ],
+     "color": "#C4BD97"
+    },
+    {
+     "players": [
+      "JC Pecayo",
+      "Ksenija Kurs"
+     ],
+     "color": "#FAC090"
+    },
+    {
+     "players": [
+      "Natalia Kesler",
+      "Sam Ho"
+     ],
+     "color": "#B3A2C7"
+    }
+   ],
+   "matches": [
+    {
+     "round": 1,
+     "court": 3,
+     "p1": 0,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 4,
+     "p1": 2,
+     "p2": 3,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 5,
+     "p1": 4,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 1,
+     "p1": 6,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 1,
+     "court": 2,
+     "p1": 8,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 1,
+     "p1": 0,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 2,
+     "p1": 2,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 3,
+     "p1": 4,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 4,
+     "p1": 7,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 2,
+     "court": 5,
+     "p1": 3,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 2,
+     "p1": 0,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 1,
+     "p1": 2,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 3,
+     "p1": 4,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 5,
+     "p1": 6,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 3,
+     "court": 4,
+     "p1": 3,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 5,
+     "p1": 0,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 4,
+     "p1": 2,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 3,
+     "p1": 4,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 2,
+     "p1": 6,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 4,
+     "court": 1,
+     "p1": 3,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 1,
+     "p1": 0,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 2,
+     "p1": 2,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 3,
+     "p1": 4,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 4,
+     "p1": 3,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 5,
+     "court": 5,
+     "p1": 7,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 3,
+     "p1": 0,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 4,
+     "p1": 2,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 5,
+     "p1": 4,
+     "p2": 3,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 2,
+     "p1": 6,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 6,
+     "court": 1,
+     "p1": 1,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 2,
+     "p1": 0,
+     "p2": 3,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 1,
+     "p1": 2,
+     "p2": 4,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 5,
+     "p1": 6,
+     "p2": 1,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 4,
+     "p1": 5,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 7,
+     "court": 3,
+     "p1": 7,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 1,
+     "p1": 0,
+     "p2": 2,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 2,
+     "p1": 4,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 3,
+     "p1": 8,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 4,
+     "p1": 1,
+     "p2": 9,
+     "score": null
+    },
+    {
+     "round": 8,
+     "court": 5,
+     "p1": 3,
+     "p2": 7,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 3,
+     "p1": 2,
+     "p2": 6,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 4,
+     "p1": 3,
+     "p2": 8,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 5,
+     "p1": 1,
+     "p2": 5,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 2,
+     "p1": 0,
+     "p2": 4,
+     "score": null
+    },
+    {
+     "round": 9,
+     "court": 1,
+     "p1": 9,
+     "p2": 7,
+     "score": null
+    }
+   ],
+   "rules": {
+    "games": 1,
+    "cap": 16,
+    "target": null
+   },
+   "format": "1 игра, максимум 16:15"
+  }
+ }
+}

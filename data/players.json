@@ -1,33 +1,32 @@
 {
- "_about": "Справочник игроков для сезонной таблицы. В Excel имена короткие и повторяются, поэтому здесь сказано, кто есть кто. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — под каким именем игрок идёт в сезонной таблице. Имя без правила считается одним и тем же человеком во всех вечерах.",
+ "_about": "Справочник игроков для сезона. Сезон ведётся по полным именам. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — полное имя игрока в сезонной таблице. Полное имя без правила — само себе id; короткое имя без правила — тоже как есть.",
+ "_open": "Не уточнено: Aleksandr (Sam), Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Triin), Dmitri (Brigita), Mihhail (Anastasiia), Natalia (Alejandro), Anna (Gleb), Olesja (Nikolai), Andre (Inna), Sergei (Ljubov), Sergei (Lev). В клубе несколько Sergei: Galenko, Шумский, Baikov.",
  "rules": [
   {
    "name": "Aleksandr",
    "partner": [
     "Maia"
    ],
-   "id": "Aleksandr P"
+   "id": "Aleksandr Pogorelov"
   },
   {
-   "name": "Aleksandr",
-   "partner": [
-    "Sam"
-   ],
-   "id": "Aleksandr (Sam)"
-  },
-  {
-   "name": "Aleksandr",
-   "partner": [
-    "Andrei"
-   ],
-   "id": "Aleksandr (Andrei)"
+   "name": "Maia",
+   "id": "Maia Tenner"
   },
   {
    "name": "Aleksei",
    "partner": [
     "Vitali"
    ],
-   "id": "Aleksei T"
+   "id": "Aleksei Trunin"
+  },
+  {
+   "name": "Aleksei T",
+   "id": "Aleksei Trunin"
+  },
+  {
+   "name": "Vitali",
+   "id": "Vitali Svistunov"
   },
   {
    "name": "Aleksei",
@@ -35,14 +34,38 @@
     "Anastassija",
     "Anastasija"
    ],
-   "id": "Aleksei A"
+   "id": "Aleksei Aleksandrov"
+  },
+  {
+   "name": "Anastassija",
+   "id": "Anastassia Aleksandrova"
+  },
+  {
+   "name": "Anastasija",
+   "id": "Anastassia Aleksandrova"
+  },
+  {
+   "name": "Anastassia",
+   "id": "Anastasiia Koroleva"
+  },
+  {
+   "name": "Anastasiia",
+   "id": "Anastasiia Koroleva"
+  },
+  {
+   "name": "Sam",
+   "id": "Sam Ho"
   },
   {
    "name": "Sergei",
    "partner": [
     "Natali"
    ],
-   "id": "Sergei G"
+   "id": "Sergei Galenko"
+  },
+  {
+   "name": "Natali",
+   "id": "Natali Tykhonravova"
   },
   {
    "name": "Sergei",
@@ -61,44 +84,286 @@
   {
    "name": "Tatjana",
    "partner": [
-    "Alesja"
+    "Alesja",
+    "Andre"
    ],
-   "id": "Tatjana I"
+   "id": "Tatjana Ivanova"
   },
   {
    "name": "Tatjana",
    "partner": [
     "Anton"
    ],
-   "id": "Tatjana Z"
+   "id": "Tatjana Zubenok"
   },
   {
-   "name": "Tatjana",
+   "name": "Ivar",
+   "id": "Ivar Nigul"
+  },
+  {
+   "name": "Svetlana",
+   "id": "Svetlana Nikkinen"
+  },
+  {
+   "name": "Dmitri",
+   "partner": [
+    "Mihhail"
+   ],
+   "id": "Dmitri Gljantsev"
+  },
+  {
+   "name": "Mihhail",
+   "partner": [
+    "Dmitri"
+   ],
+   "id": "Mihhail Kirejev"
+  },
+  {
+   "name": "Mihhail",
+   "partner": [
+    "Ksenija"
+   ],
+   "id": "Mihhail Kurs"
+  },
+  {
+   "name": "Ksenija",
+   "id": "Ksenija Kurs"
+  },
+  {
+   "name": "Aleksei Z",
+   "id": "Aleksei Zastup"
+  },
+  {
+   "name": "Konstantin",
+   "id": "Konstantin Massorin"
+  },
+  {
+   "name": "Juri",
+   "id": "Juri Nerušimov"
+  },
+  {
+   "name": "Oksana",
+   "id": "Oksana Jegorova"
+  },
+  {
+   "name": "Aleksei P",
+   "id": "Aleksei Podlesnov"
+  },
+  {
+   "name": "Slava",
+   "id": "Slava Kostochkin"
+  },
+  {
+   "name": "Toomas",
+   "id": "Toomas Tomson"
+  },
+  {
+   "name": "Triin",
+   "id": "Triin Tammistu"
+  },
+  {
+   "name": "Anton",
+   "id": "Anton Sheptovitski"
+  },
+  {
+   "name": "Stanislav",
+   "id": "Stanislav Shcherbatyuk"
+  },
+  {
+   "name": "Maksim",
+   "id": "Maksim Shcherbatyuk"
+  },
+  {
+   "name": "Aleksei K",
+   "id": "Aleksei Kazakov"
+  },
+  {
+   "name": "Anna",
+   "partner": [
+    "Aleksei K"
+   ],
+   "id": "Anna Shchiraja"
+  },
+  {
+   "name": "Polina",
+   "id": "Polina Almazova"
+  },
+  {
+   "name": "Alesja",
+   "id": "Alesja Grishel"
+  },
+  {
+   "name": "Martin",
+   "id": "Martin Mõttus"
+  },
+  {
+   "name": "Maria",
+   "partner": [
+    "Martin"
+   ],
+   "id": "Maria Mekhed"
+  },
+  {
+   "name": "Olesja",
    "partner": [
     "Andre"
    ],
-   "id": "Tatjana (Andre)"
+   "id": "Olesja Murashkina"
   },
   {
-   "name": "Sam",
-   "id": "Sam Ho"
+   "name": "Andre",
+   "partner": [
+    "Olesja",
+    "Tatjana"
+   ],
+   "id": "Andre Sääsk"
   },
   {
-   "name": "Anastassija",
-   "id": "Anastassija A"
+   "name": "Natalia",
+   "partner": [
+    "Tarvo"
+   ],
+   "id": "Natalia Kesler"
   },
   {
-   "name": "Anastasija",
-   "id": "Anastassija A"
+   "name": "Tarvo",
+   "id": "Tarvo Räni"
   },
   {
-   "name": "Anastassia",
-   "id": "Anastassia K"
+   "name": "Kristjan",
+   "id": "Kristjan Tamm"
   },
   {
-   "name": "Anastasiia",
-   "id": "Anastassia K"
+   "name": "Gleb",
+   "id": "Gleb Semenjuk"
+  },
+  {
+   "name": "Julia",
+   "id": "Julia Fridolin"
+  },
+  {
+   "name": "Taivi",
+   "id": "Taivi Aun"
+  },
+  {
+   "name": "Alain",
+   "id": "Alain Aun"
+  },
+  {
+   "name": "Irina",
+   "id": "Irina Loberg"
+  },
+  {
+   "name": "Hendrik",
+   "id": "Hendrik Hiir"
+  },
+  {
+   "name": "Vladimir",
+   "id": "Vladimir Sarõi"
+  },
+  {
+   "name": "Ulja",
+   "id": "Ulvi J-Sarõi"
+  },
+  {
+   "name": "Brigita",
+   "id": "Brigita Prits"
+  },
+  {
+   "name": "Aljona",
+   "id": "Aljona Matõkin"
+  },
+  {
+   "name": "Inna",
+   "id": "Inna Mihhailova"
+  },
+  {
+   "name": "Olga",
+   "id": "Olga Mironova"
+  },
+  {
+   "name": "Lev",
+   "id": "Lev Poljakov"
+  },
+  {
+   "name": "Aleksandr",
+   "partner": [
+    "Sam"
+   ],
+   "id": "Aleksandr (Sam)"
+  },
+  {
+   "name": "Aleksandr",
+   "partner": [
+    "Andrei"
+   ],
+   "id": "Aleksandr (Andrei)"
+  },
+  {
+   "name": "Andrei",
+   "partner": [
+    "Aleksandr"
+   ],
+   "id": "Andrei (Aleksandr)"
+  },
+  {
+   "name": "Dmitri",
+   "partner": [
+    "Triin"
+   ],
+   "id": "Dmitri (Triin)"
+  },
+  {
+   "name": "Dmitri",
+   "partner": [
+    "Brigita"
+   ],
+   "id": "Dmitri (Brigita)"
+  },
+  {
+   "name": "Mihhail",
+   "partner": [
+    "Anastasiia"
+   ],
+   "id": "Mihhail (Anastasiia)"
+  },
+  {
+   "name": "Natalia",
+   "partner": [
+    "Alejandro"
+   ],
+   "id": "Natalia (Alejandro)"
+  },
+  {
+   "name": "Anna",
+   "partner": [
+    "Gleb"
+   ],
+   "id": "Anna (Gleb)"
+  },
+  {
+   "name": "Olesja",
+   "partner": [
+    "Nikolai"
+   ],
+   "id": "Olesja (Nikolai)"
+  },
+  {
+   "name": "Andre",
+   "partner": [
+    "Inna"
+   ],
+   "id": "Andre (Inna)"
   }
  ],
- "_open": "Не уточнено: Aleksandr (Sam) / Aleksandr (Andrei); Sergei (Ljubov) / Sergei (Lev) — в клубе несколько Sergei (Galenko, Шумский, Байков); Tatjana (Andre)."
+ "renamed": {
+  "Aleksandr P": "Aleksandr Pogorelov",
+  "Aleksei T": "Aleksei Trunin",
+  "Aleksei A": "Aleksei Aleksandrov",
+  "Anastassija A": "Anastassia Aleksandrova",
+  "Anastassia K": "Anastasiia Koroleva",
+  "Sergei G": "Sergei Galenko",
+  "Tatjana I": "Tatjana Ivanova",
+  "Tatjana Z": "Tatjana Zubenok"
+ }
 }

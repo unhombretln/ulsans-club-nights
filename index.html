@@ -60,6 +60,7 @@ td.pair{text-align:left;white-space:normal}
 tr.me td{background:var(--me)}
 .place{font:700 22px "Barlow Condensed",sans-serif;text-align:center;width:36px}
 tr:nth-child(-n+3) .place{color:var(--win)}
+.pending .place,.pending .big,.pending .ptc{color:var(--mute)}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 .names{font-weight:600}
 .sl{font-style:normal}
@@ -296,6 +297,7 @@ function renderTable(){
   const fl = formatLabel(g.rules) || g.format || '';
   $('#fmt').textContent = fl ? `${t('format')}: ${fl}` : '';
   const head = `<tr><th>#</th><th class="l">${t('pair')}</th><th class="l" title="${t('wl')}">${t('wlShort')}</th><th title="${multi ? t('gamesWon') : t('wins')}">${t('winsShort')}</th><th>${t('points')}</th><th title="${t('diff')}">±</th></tr>`;
+  $('#table').classList.toggle('pending', !started);
   $('#table').innerHTML = head + rows.map(r => {
     const meCls = r.i === my ? ' class="me"' : '';
     // полоска: доля побед (зелёный), поражений (красный), ещё не сыгранных игр (серый)
@@ -304,7 +306,7 @@ function renderTable(){
     const todo = g.noSheet ? 0 : r.games.filter(x => x.todo).length;
     const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
     return `<tr${meCls}><td class="place">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names">${pairHtml(r.p)}</span></div></td>
-      <td>${wlBar(won, lost, todo)}</td><td class="big">${r.w}</td><td class="ptc">${r.pf}–${r.pa}</td><td class="big">${d}</td></tr>`;
+      <td>${wlBar(won, lost, todo)}</td><td class="big">${started ? r.w : '–'}</td><td class="ptc">${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`;
   }).join('');
   const off = g.official, chk = $('#check');
   if (g.noSheet) { chk.className = 'ok wait'; chk.textContent = t('noSheet'); return; }
@@ -360,6 +362,7 @@ function seasonRows(){
   const P = {};
   const get = id => P[id] ||= {id, nights:new Set(), groups:[], w:0, l:0, pf:0, pa:0};
   all.forEach(({date, ev: e}) => Object.entries(e.groups).forEach(([gk, g]) => {
+    if (!g.noSheet && !g.matches.some(m => gamesOf(m))) return; // вечер ещё не сыгран — в сезон не идёт
     const ids = g.pairs.map(p => p.players.map((n, k) => resolve(n, p.players[1 - k], date)));
     ids.forEach(pi => pi.forEach(id => { const x = get(id); if (!x.nights.has(date)) { x.nights.add(date); x.groups.push(gk); } }));
     const add = (pi, mine, theirs) => pi.forEach(id => { const x = get(id); x.pf += mine; x.pa += theirs; mine > theirs ? x.w++ : x.l++; });
@@ -379,7 +382,7 @@ const myId = () => myPlayer || null;
 async function renderSeason(){
   await loadAll();
   const rows = seasonRows(), mid = myId();
-  $('#seasonSub').textContent = t('seasonSub')(all.length);
+  $('#seasonSub').textContent = t('seasonSub')(all.filter(x => Object.values(x.ev.groups).some(g => g.noSheet || g.matches.some(m => gamesOf(m)))).length);
   const head = `<tr><th>#</th><th class="l">${t('player')}</th><th title="${t('nights')}">${t('nights')}</th><th>${t('games')}</th><th class="hide-s">${t('wins')}</th><th>${t('pct')}</th><th class="hide-s">${t('perGame')}</th></tr>`;
   $('#seasonTable').innerHTML = head + rows.map((r, k) => {
     const pct = Math.round(r.pct * 100), pg = r.pg.toFixed(1), pgS = r.pg > 0 ? `<span class="pos">+${pg}</span>` : `<span class="neg">${pg}</span>`;
@@ -417,6 +420,9 @@ function fillMine(){
   (all || []).forEach(({date, ev: e}) => Object.values(e.groups).forEach(g => g.pairs.forEach(p =>
     p.players.forEach((n, k) => ids.add(resolve(n, p.players[1 - k], date))))));
   const opts = [...ids].sort((a, b) => a.localeCompare(b));
+  // игрок переименован в справочнике (например, на полное имя) — переносим сохранённый выбор
+  const ren = players.renamed || {};
+  if (myPlayer && !ids.has(myPlayer) && ren[myPlayer]) { myPlayer = ren[myPlayer]; store.set('ulsans-player', myPlayer); }
   $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(id => `<option value="${esc(id)}">${esc(id)}</option>`).join('');
   $('#mine').value = ids.has(myPlayer) ? myPlayer : '';
 }
