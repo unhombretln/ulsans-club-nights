@@ -235,7 +235,7 @@ const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s;
 let lang = pickLang();
 const t = k => T[lang][k];
 
-let list = [], ev = null, evFile = '', group = 'A', mine = store.get('ulsans-me') || '', mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
+let list = [], ev = null, evFile = '', group = 'A', myPlayer = store.get('ulsans-player') || '', mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
 let players = {rules: []}, all = null;
 
 const pairName = p => p.players.join(' / ');
@@ -243,13 +243,14 @@ const pairHtml = p => p.players.map(n => `<span>${esc(n)}</span>`).join('<i clas
 const sw = p => `<span class="sw" style="background:${esc(p.color)}"></span>`;
 const dateLabel = f => { const [y, m, d] = f.replace('.json', '').split('-'); return `${d}.${m}.${y}`; };
 
-// mine = "Имя|Партнёр": имена в клубе повторяются, поэтому ищем по паре, а если партнёр другой — по имени, когда оно в вечере одно
-const me = () => { if (!mine || !ev) return null;
-  const [name, partner] = mine.split('|'), hits = [], exact = [];
-  for (const [g, gr] of Object.entries(ev.groups)) gr.pairs.forEach((p, i) => {
-    if (!p.players.includes(name)) return;
-    hits.push({g, i}); if (p.players.includes(partner)) exact.push({g, i}); });
-  return exact[0] || (hits.length === 1 ? hits[0] : null); };
+// «Я играю» — это игрок (как в сезонной таблице), а не пара: пары меняются, а человек тот же.
+// В каждом вечере ищем пару, где играет этот игрок (имена из Excel переводим через справочник players.json).
+const evDate = () => evFile.replace('.json', '');
+const me = () => { if (!myPlayer || !ev) return null;
+  for (const [g, gr] of Object.entries(ev.groups)) {
+    const i = gr.pairs.findIndex(p => p.players.some((n, k) => resolve(n, p.players[1 - k], evDate()) === myPlayer));
+    if (i >= 0) return {g, i}; }
+  return null; };
 const myIdxIn = gk => { const m = me(); return m && m.g === gk ? m.i : -1; };
 
 // у матча либо один счёт (score), либо несколько игр (games); игры считаются по отдельности, как у организатора
@@ -373,13 +374,7 @@ function seasonRows(){
   return rows;
 }
 
-function myId(){
-  if (!mine || !all) return null;
-  const [name, partner] = mine.split('|');
-  for (const {date, ev: e} of all) for (const g of Object.values(e.groups)) for (const p of g.pairs)
-    if (p.players.includes(name) && p.players.includes(partner)) return resolve(name, partner, date);
-  return null;
-}
+const myId = () => myPlayer || null;
 
 async function renderSeason(){
   await loadAll();
@@ -418,14 +413,12 @@ function render(){
 }
 
 function fillMine(){
-  const opts = Object.entries(ev.groups).flatMap(([gk, g]) => g.pairs.flatMap(p => p.players.map(n => {
-    const other = p.players.filter(x => x !== n).join(', ');
-    return {v: `${n}|${other}`, t: `${n} · ${t('with')} ${other} (${gk})`}; })))
-    .sort((a, b) => a.t.localeCompare(b.t));
-  const m = me();
-  $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
-  if (m) { const p = ev.groups[m.g].pairs[m.i], n = mine.split('|')[0]; mine = `${n}|${p.players.filter(x => x !== n).join(', ')}`; }
-  $('#mine').value = [...$('#mine').options].some(o => o.value === mine) ? mine : '';
+  const ids = new Set();
+  (all || []).forEach(({date, ev: e}) => Object.values(e.groups).forEach(g => g.pairs.forEach(p =>
+    p.players.forEach((n, k) => ids.add(resolve(n, p.players[1 - k], date))))));
+  const opts = [...ids].sort((a, b) => a.localeCompare(b));
+  $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(id => `<option value="${esc(id)}">${esc(id)}</option>`).join('');
+  $('#mine').value = ids.has(myPlayer) ? myPlayer : '';
 }
 
 async function loadEvening(file){
@@ -439,7 +432,7 @@ document.querySelector('.lang').onclick = e => { const b = e.target.closest('but
 document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; store.set('ulsans-mode', mode); render(); };
 $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group = b.dataset.g; render(); } };
 $('#evening').onchange = e => loadEvening(e.target.value);
-$('#mine').onchange = e => { mine = e.target.value; store.set('ulsans-me', mine); const m = me(); if (m) group = m.g; render(); };
+$('#mine').onchange = e => { myPlayer = e.target.value; store.set('ulsans-player', myPlayer); const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
 
 // установка как приложения (PWA): service worker нужен браузеру, чтобы предложить «Установить»
@@ -453,6 +446,14 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       fetch('data/players.json').then(r => r.ok ? r.json() : {rules: []}).catch(() => ({rules: []})),
     ]);
     $('#evening').innerHTML = list.map(e => `<option value="${esc(e.file)}">${esc(e.label || dateLabel(e.file))}</option>`).join('');
+    await loadAll();
+    const old = store.get('ulsans-me'); // старый формат выбора: «Имя|Партнёр»
+    if (!myPlayer && old && old.includes('|')) {
+      const [n, pt] = old.split('|');
+      for (const {date, ev: e} of all) for (const g of Object.values(e.groups)) for (const p of g.pairs)
+        if (!myPlayer && p.players.includes(n) && p.players.includes(pt)) myPlayer = resolve(n, pt, date);
+      if (myPlayer) store.set('ulsans-player', myPlayer);
+    }
     await loadEvening(list[0].file);
   } catch (e) {
     $('#rounds').textContent = t('loadErr') + e.message;
