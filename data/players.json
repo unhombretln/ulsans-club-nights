@@ -361,6 +361,10 @@
   {
    "name": "Narine",
    "id": "Narine Osipyan"
+  },
+  {
+   "name": "Sajesh",
+   "id": "Sajesh SK"
   }
  ],
  "renamed": {
@@ -379,6 +383,7 @@
   "Andre (Inna)": "Andre Sääsk",
   "Sergei (Lev)": "Sergei Shumski",
   "Aleksandr (Sam)": "Aleksandr Dmitrijev",
-  "Sergei (Ljubov)": "Sergei Galenko"
+  "Sergei (Ljubov)": "Sergei Galenko",
+  "Sajesh": "Sajesh SK"
  }
 }
