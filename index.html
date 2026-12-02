@@ -111,6 +111,8 @@ body.season .night-only{display:none}
 .pct{font:700 20px "Barlow Condensed",sans-serif}
 td.player{text-align:left;white-space:normal;font-weight:600}
 section+section{margin-top:34px}
+.sh{font:700 21px "Barlow Condensed",sans-serif;margin:22px 0 6px}
+#restTable .place{color:var(--mute)}
 @media(max-width:600px){
  th,td{padding:7px 3px}
  .place{width:26px;font-size:20px}
@@ -175,7 +177,13 @@ section+section{margin-top:34px}
    <h2 data-t="season"></h2>
    <p class="sub" id="seasonSub"></p>
    <p class="note" data-t="seasonNote"></p>
+   <h3 class="sh" id="rankedHead"></h3>
+   <p class="sub" id="rankedEmpty" hidden></p>
    <div class="scroll"><table id="seasonTable"></table></div>
+   <div id="restWrap">
+    <h3 class="sh" id="restHead"></h3>
+    <div class="scroll"><table id="restTable"></table></div>
+   </div>
   </section>
  </div>
 </main>
@@ -201,7 +209,7 @@ const T = {
   loadErr:'Не удалось загрузить данные: ',
   seasonSub:n => `Все вечера в архиве: ${n}. Пары меняются от вечера к вечеру, поэтому сезон считается по игрокам.`,
   seasonNote:'Группы разного уровня, поэтому процент побед в разных группах не равноценен. Колонка «Группы» показывает, где играл каждый.',
-  player:'Игрок', nights:'Вечера', games:'Игры', pct:'% побед', perGame:'± за игру', groups:'Группы'},
+  player:'Игрок', ranked:n => `В рейтинге (от ${n} вечеров)`, unranked:n => `Ещё не в рейтинге (меньше ${n} вечеров)`, rankedEmpty:n => `Пока никто не сыграл ${n} вечеров — рейтинг появится, когда наберётся.`, nights:'Вечера', games:'Игры', pct:'% побед', perGame:'± за игру', groups:'Группы'},
  et: {club:'Ulsans SK · klubiõhtud', title:'Klubiõhtu', heroAlt:'Ulsansi klubi maskott mängib sulgpalli',
   night:'Õhtu', season:'Hooaeg', evening:'Õhtu', iPlay:'Mängija', none:'— vali —', with:'koos', group:'Grupp',
   standings:'Lõpptabel', format:'Formaat', rounds:'Voorud', round:'Voor', game:'geim', court:'Väljak',
@@ -215,7 +223,7 @@ const T = {
   loadErr:'Andmete laadimine ebaõnnestus: ',
   seasonSub:n => `Kõik õhtud arhiivis: ${n}. Paarid vahetuvad, seega hooaega arvestatakse mängijate kaupa.`,
   seasonNote:'Grupid on eri tasemega, seega võiduprotsent eri gruppides pole võrdväärne. Veerg «Grupid» näitab, kus keegi mängis.',
-  player:'Mängija', nights:'Õhtud', games:'Geimid', pct:'Võidu %', perGame:'± geimi kohta', groups:'Grupid'},
+  player:'Mängija', ranked:n => `Edetabelis (alates ${n} õhtust)`, unranked:n => `Veel mitte edetabelis (alla ${n} õhtu)`, rankedEmpty:n => `Keegi pole veel ${n} õhtut mänginud — edetabel tekib, kui see täitub.`, nights:'Õhtud', games:'Geimid', pct:'Võidu %', perGame:'± geimi kohta', groups:'Grupid'},
  en: {club:'Ulsans SK · club nights', title:'Club<br>night', heroAlt:"Ulsans club mascot playing badminton",
   night:'Night', season:'Season', evening:'Night', iPlay:'Player', none:'— choose —', with:'with', group:'Group',
   standings:'Standings', format:'Format', rounds:'Rounds', round:'Round', game:'game', court:'Court',
@@ -229,7 +237,7 @@ const T = {
   loadErr:'Could not load data: ',
   seasonSub:n => `All nights in the archive: ${n}. Pairs change from night to night, so the season is counted per player.`,
   seasonNote:'Groups differ in level, so win percentages across groups are not equivalent. The “Groups” column shows where each player played.',
-  player:'Player', nights:'Nights', games:'Games', pct:'Win %', perGame:'± per game', groups:'Groups'},
+  player:'Player', ranked:n => `Ranked (${n}+ nights)`, unranked:n => `Not ranked yet (under ${n} nights)`, rankedEmpty:n => `Nobody has played ${n} nights yet — the ranking appears once someone has.`, nights:'Nights', games:'Games', pct:'Win %', perGame:'± per game', groups:'Groups'},
 };
 const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s;
   const n = (navigator.language || '').slice(0, 2); return T[n] ? n : 'en'; };
@@ -379,18 +387,28 @@ function seasonRows(){
 
 const myId = () => myPlayer || null;
 
+const MIN_NIGHTS = 10; // с какого числа вечеров игрок попадает в рейтинг сезона (решение организаторов)
+
 async function renderSeason(){
   await loadAll();
   const rows = seasonRows(), mid = myId();
+  const ranked = rows.filter(r => r.nights.size >= MIN_NIGHTS), rest = rows.filter(r => r.nights.size < MIN_NIGHTS);
   $('#seasonSub').textContent = t('seasonSub')(all.filter(x => Object.values(x.ev.groups).some(g => g.noSheet || g.matches.some(m => gamesOf(m)))).length);
   const head = `<tr><th>#</th><th class="l">${t('player')}</th><th title="${t('nights')}">${t('nights')}</th><th>${t('games')}</th><th class="hide-s">${t('wins')}</th><th>${t('pct')}</th><th class="hide-s">${t('perGame')}</th></tr>`;
-  $('#seasonTable').innerHTML = head + rows.map((r, k) => {
+  const row = (r, place) => {
     const pct = Math.round(r.pct * 100), pg = r.pg.toFixed(1), pgS = r.pg > 0 ? `<span class="pos">+${pg}</span>` : `<span class="neg">${pg}</span>`;
-    return `<tr${r.id === mid ? ' class="me"' : ''}><td class="place">${k + 1}</td>
+    return `<tr${r.id === mid ? ' class="me"' : ''}><td class="place">${place}</td>
       <td class="player">${esc(r.id)}<span class="grp" title="${t('groups')}">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
       <td>${r.nights.size}</td><td>${r.w}–${r.l}</td><td class="hide-s">${r.w}</td>
-      <td><span class="pct">${pct}%</span>${wlBar(r.w, r.l, 0)}</td><td class="hide-s">${pgS}</td></tr>`;
-  }).join('');
+      <td><span class="pct">${pct}%</span>${wlBar(r.w, r.l, 0)}</td><td class="hide-s">${pgS}</td></tr>`; };
+  $('#rankedHead').textContent = t('ranked')(MIN_NIGHTS);
+  $('#rankedEmpty').hidden = ranked.length > 0;
+  $('#rankedEmpty').textContent = t('rankedEmpty')(MIN_NIGHTS);
+  $('#seasonTable').hidden = !ranked.length;
+  $('#seasonTable').innerHTML = head + ranked.map((r, k) => row(r, k + 1)).join('');
+  $('#restHead').textContent = t('unranked')(MIN_NIGHTS);
+  $('#restWrap').hidden = !rest.length;
+  $('#restTable').innerHTML = head + rest.map(r => row(r, '·')).join('');
 }
 
 // ---------- общее ----------
