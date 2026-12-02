@@ -1,0 +1,1185 @@
+{
+ "date": "2026-11-18",
+ "title": "Клубный вечер",
+ "groups": {
+  "A": {
+   "pairs": [
+    {
+     "players": [
+      "Ivar",
+      "Svetlana"
+     ],
+     "color": "#1aa7e0"
+    },
+    {
+     "players": [
+      "Aleksei",
+      "Vitali"
+     ],
+     "color": "#f5e11a"
+    },
+    {
+     "players": [
+      "Dmitri",
+      "Mihhail"
+     ],
+     "color": "#d9938d"
+    },
+    {
+     "players": [
+      "Sajesh",
+      "Sam Ho"
+     ],
+     "color": "#7ec8d8"
+    },
+    {
+     "players": [
+      "Aleksei Z",
+      "Konstantin"
+     ],
+     "color": "#f6b98a"
+    },
+    {
+     "players": [
+      "Juri",
+      "Oksana"
+     ],
+     "color": "#b3a3d4"
+    },
+    {
+     "players": [
+      "Aleksei P",
+      "Slava"
+     ],
+     "color": "#cbbf94"
+    },
+    {
+     "players": [
+      "Toomas",
+      "Triin"
+     ],
+     "color": "#3f8c6e"
+    },
+    {
+     "players": [
+      "Anton",
+      "Tatjana"
+     ],
+     "color": "#a3a3a3"
+    },
+    {
+     "players": [
+      "Stanislav",
+      "Maksim"
+     ],
+     "color": "#ea79c4"
+    }
+   ],
+   "matches": [
+    {
+     "round": 1,
+     "court": 6,
+     "p1": 0,
+     "p2": 9,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 1,
+     "court": 7,
+     "p1": 1,
+     "p2": 7,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 1,
+     "court": 8,
+     "p1": 2,
+     "p2": 8,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 1,
+     "court": 9,
+     "p1": 3,
+     "p2": 6,
+     "score": [
+      15,
+      7
+     ]
+    },
+    {
+     "round": 1,
+     "court": 10,
+     "p1": 4,
+     "p2": 5,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 2,
+     "court": 10,
+     "p1": 0,
+     "p2": 3,
+     "score": [
+      13,
+      15
+     ]
+    },
+    {
+     "round": 2,
+     "court": 9,
+     "p1": 1,
+     "p2": 4,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 2,
+     "court": 8,
+     "p1": 2,
+     "p2": 5,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 2,
+     "court": 7,
+     "p1": 6,
+     "p2": 9,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 2,
+     "court": 6,
+     "p1": 7,
+     "p2": 8,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 3,
+     "court": 6,
+     "p1": 0,
+     "p2": 4,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 3,
+     "court": 7,
+     "p1": 1,
+     "p2": 5,
+     "score": [
+      14,
+      16
+     ]
+    },
+    {
+     "round": 3,
+     "court": 10,
+     "p1": 2,
+     "p2": 6,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 3,
+     "court": 8,
+     "p1": 3,
+     "p2": 8,
+     "score": [
+      12,
+      15
+     ]
+    },
+    {
+     "round": 3,
+     "court": 9,
+     "p1": 7,
+     "p2": 9,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 4,
+     "court": 7,
+     "p1": 0,
+     "p2": 8,
+     "score": [
+      10,
+      15
+     ]
+    },
+    {
+     "round": 4,
+     "court": 8,
+     "p1": 1,
+     "p2": 6,
+     "score": [
+      15,
+      9
+     ]
+    },
+    {
+     "round": 4,
+     "court": 9,
+     "p1": 2,
+     "p2": 9,
+     "score": [
+      16,
+      15
+     ]
+    },
+    {
+     "round": 4,
+     "court": 10,
+     "p1": 3,
+     "p2": 4,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 4,
+     "court": 6,
+     "p1": 7,
+     "p2": 5,
+     "score": [
+      15,
+      3
+     ]
+    },
+    {
+     "round": 5,
+     "court": 9,
+     "p1": 0,
+     "p2": 5,
+     "score": [
+      16,
+      15
+     ]
+    },
+    {
+     "round": 5,
+     "court": 10,
+     "p1": 1,
+     "p2": 9,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 5,
+     "court": 6,
+     "p1": 2,
+     "p2": 4,
+     "score": [
+      12,
+      15
+     ]
+    },
+    {
+     "round": 5,
+     "court": 7,
+     "p1": 7,
+     "p2": 3,
+     "score": [
+      15,
+      7
+     ]
+    },
+    {
+     "round": 5,
+     "court": 8,
+     "p1": 6,
+     "p2": 8,
+     "score": [
+      8,
+      15
+     ]
+    },
+    {
+     "round": 6,
+     "court": 10,
+     "p1": 0,
+     "p2": 6,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 6,
+     "court": 9,
+     "p1": 1,
+     "p2": 8,
+     "score": [
+      12,
+      15
+     ]
+    },
+    {
+     "round": 6,
+     "court": 8,
+     "p1": 2,
+     "p2": 7,
+     "score": [
+      6,
+      15
+     ]
+    },
+    {
+     "round": 6,
+     "court": 7,
+     "p1": 3,
+     "p2": 5,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 6,
+     "court": 6,
+     "p1": 9,
+     "p2": 4,
+     "score": [
+      8,
+      15
+     ]
+    },
+    {
+     "round": 7,
+     "court": 6,
+     "p1": 0,
+     "p2": 7,
+     "score": [
+      6,
+      15
+     ]
+    },
+    {
+     "round": 7,
+     "court": 7,
+     "p1": 1,
+     "p2": 2,
+     "score": [
+      12,
+      15
+     ]
+    },
+    {
+     "round": 7,
+     "court": 8,
+     "p1": 3,
+     "p2": 9,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 7,
+     "court": 9,
+     "p1": 8,
+     "p2": 5,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 7,
+     "court": 10,
+     "p1": 6,
+     "p2": 4,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 8,
+     "court": 8,
+     "p1": 0,
+     "p2": 1,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 8,
+     "court": 9,
+     "p1": 2,
+     "p2": 3,
+     "score": [
+      10,
+      15
+     ]
+    },
+    {
+     "round": 8,
+     "court": 10,
+     "p1": 4,
+     "p2": 8,
+     "score": [
+      10,
+      15
+     ]
+    },
+    {
+     "round": 8,
+     "court": 7,
+     "p1": 9,
+     "p2": 5,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 8,
+     "court": 6,
+     "p1": 7,
+     "p2": 6,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 9,
+     "court": 10,
+     "p1": 1,
+     "p2": 3,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 9,
+     "court": 9,
+     "p1": 7,
+     "p2": 4,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 9,
+     "court": 8,
+     "p1": 9,
+     "p2": 8,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 9,
+     "court": 7,
+     "p1": 0,
+     "p2": 2,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 9,
+     "court": 6,
+     "p1": 5,
+     "p2": 6,
+     "score": [
+      16,
+      14
+     ]
+    }
+   ],
+   "official": [
+    {
+     "pf": 116,
+     "pa": 124,
+     "wins": 5,
+     "place": 6
+    },
+    {
+     "pf": 124,
+     "pa": 114,
+     "wins": 5,
+     "place": 3
+    },
+    {
+     "pf": 117,
+     "pa": 120,
+     "wins": 5,
+     "place": 5
+    },
+    {
+     "pf": 115,
+     "pa": 110,
+     "wins": 5,
+     "place": 4
+    },
+    {
+     "pf": 114,
+     "pa": 117,
+     "wins": 4,
+     "place": 7
+    },
+    {
+     "pf": 107,
+     "pa": 130,
+     "wins": 3,
+     "place": 8
+    },
+    {
+     "pf": 100,
+     "pa": 134,
+     "wins": 1,
+     "place": 10
+    },
+    {
+     "pf": 135,
+     "pa": 74,
+     "wins": 9,
+     "place": 1
+    },
+    {
+     "pf": 118,
+     "pa": 108,
+     "wins": 6,
+     "place": 2
+    },
+    {
+     "pf": 110,
+     "pa": 125,
+     "wins": 2,
+     "place": 9
+    }
+   ],
+   "format": "1 игра до 15, максимум 16:15"
+  },
+  "B": {
+   "pairs": [
+    {
+     "players": [
+      "Aleksandr",
+      "Maia"
+     ],
+     "color": "#8cc63f"
+    },
+    {
+     "players": [
+      "Gleb",
+      "Kristjan"
+     ],
+     "color": "#f5e11a"
+    },
+    {
+     "players": [
+      "Anastassija",
+      "Aleksei"
+     ],
+     "color": "#d9938d"
+    },
+    {
+     "players": [
+      "Natalia",
+      "Tarvo"
+     ],
+     "color": "#7ec8d8"
+    },
+    {
+     "players": [
+      "Alesja",
+      "Tatjana"
+     ],
+     "color": "#f6b98a"
+    },
+    {
+     "players": [
+      "Andre",
+      "Olesja"
+     ],
+     "color": "#b3a3d4"
+    },
+    {
+     "players": [
+      "Sergei",
+      "Natali"
+     ],
+     "color": "#cbbf94"
+    },
+    {
+     "players": [
+      "Martin",
+      "Maria"
+     ],
+     "color": "#e8702a"
+    },
+    {
+     "players": [
+      "Polina",
+      "Anastassia"
+     ],
+     "color": "#a3a3a3"
+    },
+    {
+     "players": [
+      "Aleksei K",
+      "Anna"
+     ],
+     "color": "#7ea6d8"
+    }
+   ],
+   "matches": [
+    {
+     "round": 1,
+     "court": 3,
+     "p1": 0,
+     "p2": 9,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 1,
+     "court": 4,
+     "p1": 1,
+     "p2": 7,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 1,
+     "court": 5,
+     "p1": 2,
+     "p2": 8,
+     "score": [
+      16,
+      14
+     ]
+    },
+    {
+     "round": 1,
+     "court": 1,
+     "p1": 3,
+     "p2": 6,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 1,
+     "court": 2,
+     "p1": 4,
+     "p2": 5,
+     "score": [
+      15,
+      10
+     ]
+    },
+    {
+     "round": 2,
+     "court": 1,
+     "p1": 0,
+     "p2": 3,
+     "score": [
+      8,
+      15
+     ]
+    },
+    {
+     "round": 2,
+     "court": 2,
+     "p1": 1,
+     "p2": 4,
+     "score": [
+      15,
+      7
+     ]
+    },
+    {
+     "round": 2,
+     "court": 3,
+     "p1": 2,
+     "p2": 5,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 2,
+     "court": 4,
+     "p1": 6,
+     "p2": 9,
+     "score": [
+      9,
+      15
+     ]
+    },
+    {
+     "round": 2,
+     "court": 5,
+     "p1": 7,
+     "p2": 8,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 3,
+     "court": 2,
+     "p1": 0,
+     "p2": 4,
+     "score": [
+      16,
+      15
+     ]
+    },
+    {
+     "round": 3,
+     "court": 1,
+     "p1": 1,
+     "p2": 5,
+     "score": [
+      15,
+      9
+     ]
+    },
+    {
+     "round": 3,
+     "court": 3,
+     "p1": 2,
+     "p2": 6,
+     "score": [
+      15,
+      4
+     ]
+    },
+    {
+     "round": 3,
+     "court": 5,
+     "p1": 3,
+     "p2": 8,
+     "score": [
+      15,
+      12
+     ]
+    },
+    {
+     "round": 3,
+     "court": 4,
+     "p1": 7,
+     "p2": 9,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 4,
+     "court": 5,
+     "p1": 0,
+     "p2": 8,
+     "score": [
+      16,
+      15
+     ]
+    },
+    {
+     "round": 4,
+     "court": 4,
+     "p1": 1,
+     "p2": 6,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 4,
+     "court": 3,
+     "p1": 2,
+     "p2": 9,
+     "score": [
+      13,
+      15
+     ]
+    },
+    {
+     "round": 4,
+     "court": 2,
+     "p1": 3,
+     "p2": 4,
+     "score": [
+      15,
+      7
+     ]
+    },
+    {
+     "round": 4,
+     "court": 1,
+     "p1": 7,
+     "p2": 5,
+     "score": [
+      15,
+      9
+     ]
+    },
+    {
+     "round": 5,
+     "court": 1,
+     "p1": 0,
+     "p2": 5,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 5,
+     "court": 2,
+     "p1": 1,
+     "p2": 9,
+     "score": [
+      15,
+      7
+     ]
+    },
+    {
+     "round": 5,
+     "court": 3,
+     "p1": 2,
+     "p2": 4,
+     "score": [
+      14,
+      16
+     ]
+    },
+    {
+     "round": 5,
+     "court": 4,
+     "p1": 7,
+     "p2": 3,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 5,
+     "court": 5,
+     "p1": 6,
+     "p2": 8,
+     "score": [
+      8,
+      15
+     ]
+    },
+    {
+     "round": 6,
+     "court": 3,
+     "p1": 0,
+     "p2": 6,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 6,
+     "court": 4,
+     "p1": 1,
+     "p2": 8,
+     "score": [
+      15,
+      9
+     ]
+    },
+    {
+     "round": 6,
+     "court": 5,
+     "p1": 2,
+     "p2": 7,
+     "score": [
+      4,
+      15
+     ]
+    },
+    {
+     "round": 6,
+     "court": 2,
+     "p1": 3,
+     "p2": 5,
+     "score": [
+      15,
+      9
+     ]
+    },
+    {
+     "round": 6,
+     "court": 1,
+     "p1": 9,
+     "p2": 4,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 7,
+     "court": 2,
+     "p1": 0,
+     "p2": 7,
+     "score": [
+      15,
+      6
+     ]
+    },
+    {
+     "round": 7,
+     "court": 1,
+     "p1": 1,
+     "p2": 2,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 7,
+     "court": 5,
+     "p1": 3,
+     "p2": 9,
+     "score": [
+      15,
+      5
+     ]
+    },
+    {
+     "round": 7,
+     "court": 4,
+     "p1": 8,
+     "p2": 5,
+     "score": [
+      8,
+      15
+     ]
+    },
+    {
+     "round": 7,
+     "court": 3,
+     "p1": 6,
+     "p2": 4,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 8,
+     "court": 1,
+     "p1": 0,
+     "p2": 1,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 8,
+     "court": 2,
+     "p1": 2,
+     "p2": 3,
+     "score": [
+      1,
+      15
+     ]
+    },
+    {
+     "round": 8,
+     "court": 3,
+     "p1": 4,
+     "p2": 8,
+     "score": [
+      15,
+      13
+     ]
+    },
+    {
+     "round": 8,
+     "court": 4,
+     "p1": 9,
+     "p2": 5,
+     "score": [
+      7,
+      15
+     ]
+    },
+    {
+     "round": 8,
+     "court": 5,
+     "p1": 7,
+     "p2": 6,
+     "score": [
+      15,
+      4
+     ]
+    },
+    {
+     "round": 9,
+     "court": 3,
+     "p1": 1,
+     "p2": 3,
+     "score": [
+      11,
+      15
+     ]
+    },
+    {
+     "round": 9,
+     "court": 4,
+     "p1": 7,
+     "p2": 4,
+     "score": [
+      16,
+      15
+     ]
+    },
+    {
+     "round": 9,
+     "court": 5,
+     "p1": 9,
+     "p2": 8,
+     "score": [
+      15,
+      11
+     ]
+    },
+    {
+     "round": 9,
+     "court": 2,
+     "p1": 0,
+     "p2": 2,
+     "score": [
+      15,
+      8
+     ]
+    },
+    {
+     "round": 9,
+     "court": 1,
+     "p1": 5,
+     "p2": 6,
+     "score": [
+      15,
+      8
+     ]
+    }
+   ],
+   "official": [
+    {
+     "pf": 130,
+     "pa": 102,
+     "wins": 8,
+     "place": 2
+    },
+    {
+     "pf": 127,
+     "pa": 89,
+     "wins": 7,
+     "place": 3
+    },
+    {
+     "pf": 90,
+     "pa": 124,
+     "wins": 2,
+     "place": 8
+    },
+    {
+     "pf": 131,
+     "pa": 76,
+     "wins": 8,
+     "place": 1
+    },
+    {
+     "pf": 118,
+     "pa": 125,
+     "wins": 4,
+     "place": 6
+    },
+    {
+     "pf": 105,
+     "pa": 109,
+     "wins": 4,
+     "place": 5
+    },
+    {
+     "pf": 73,
+     "pa": 135,
+     "wins": 0,
+     "place": 10
+    },
+    {
+     "pf": 123,
+     "pa": 92,
+     "wins": 7,
+     "place": 4
+    },
+    {
+     "pf": 108,
+     "pa": 130,
+     "wins": 1,
+     "place": 9
+    },
+    {
+     "pf": 98,
+     "pa": 121,
+     "wins": 4,
+     "place": 7
+    }
+   ],
+   "format": "1 игра до 15, максимум 16:15"
+  }
+ },
+ "note": "Итоговая таблица настоящая, а счета отдельных матчей восстановлены по нечётким фото и могут отличаться от реальных."
+}

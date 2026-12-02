@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Результаты клубных вечеров Ulsans SK: таблицы, раунды, счета.">
+<title>Ulsans клубные вечера</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, club sport
+   IDEA the club's colour-coded Excel sheet turned into a scoreboard under the club's mascot photo
+   PICTURE standings table where each pair's 9 rounds are a strip of win/loss cells
+   COLOUR hall blue bar, club logo red for wins and accents, white ground, neutral ink
+   TYPE Barlow Condensed display + Barlow text
+   LAYOUT green band with title/date/tabs; table full width; round cards in a grid; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d111a);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5d6577,#98a1b3);
+--line:light-dark(#e1e5ec,#252c3a);--panel:light-dark(#f5f7fa,#141a26);
+--court:light-dark(#173f86,#10295a);--court-ink:#ffffff;--acc:#d9232d;
+--win:light-dark(#d9232d,#ef4a52);--blue:light-dark(#1c4fae,#7fa6f0);--loss:light-dark(#e6e9f0,#262d3b);--me:light-dark(#fdeced,#3b1d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{position:relative;margin-top:calc(-1*env(safe-area-inset-top,0px));min-height:clamp(220px,32vw,360px);display:flex;align-items:flex-end;color:#fff;
+ background:linear-gradient(90deg,rgba(12,28,66,.92) 0%,rgba(12,28,66,.6) 38%,rgba(12,28,66,0) 66%),url(header.jpg) 62% 40%/cover no-repeat #173f86;
+ padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:20px}
+.hero .wrap{width:100%}
+header.bar{background:var(--court);color:var(--court-ink);padding-top:16px;padding-bottom:0;border-bottom:3px solid var(--acc)}
+.club{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.club i{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #fff}
+.hero h1{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+h1{font:700 clamp(38px,6vw,58px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:4px 0 0}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:18px}
+.controls label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px}
+select{font:500 16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#13201b;min-width:200px;max-width:100%}
+.tabs{display:flex;gap:0}
+.tab{font:700 22px "Barlow Condensed",sans-serif;padding:10px 26px 8px;border:0;background:transparent;color:#fff;opacity:.7;cursor:pointer;border-radius:10px 10px 0 0;min-height:44px}
+.tab{white-space:nowrap}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tab:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+main{padding-block:22px 48px}
+h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0 0 4px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.note{font-size:14px;color:var(--mute);background:var(--panel);border-left:3px solid var(--acc);padding:8px 12px;border-radius:4px;margin:0 0 18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:600;color:var(--mute);text-align:right;padding:6px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+th.l{text-align:left}
+td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+td.pair{text-align:left;white-space:normal}
+tr.me td{background:var(--me)}
+.place{font:700 22px "Barlow Condensed",sans-serif;text-align:center;width:36px}
+tr:nth-child(-n+3) .place{color:var(--win)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.names{font-weight:600}
+.sl{font-style:normal}
+.pn{display:flex;align-items:center}
+.m .names{font-weight:inherit}
+.strip{--c:16px;display:grid;gap:3px;justify-content:end}
+.cell.todo{background:transparent;box-shadow:inset 0 0 0 1px var(--mute);opacity:.5}
+.q{font:600 13px Barlow,sans-serif;color:#c2412d;margin-left:1px}
+.fmt{font-weight:600;margin:0 0 4px}
+.cell.gap{margin-left:3px}
+.sc.multi{display:flex;flex-direction:column;font-size:17px;line-height:1.15}
+.ok.wait{color:var(--mute)}
+.cell.bye{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.cell{height:22px;border-radius:3px;background:var(--loss);font-size:10px;line-height:22px;text-align:center;color:var(--mute)}
+.cell.w{background:var(--win);color:#fff}
+@media(max-width:600px){.hero{background:linear-gradient(0deg,rgba(12,28,66,.95) 0%,rgba(12,28,66,.55) 42%,rgba(12,28,66,0) 72%),url(header.jpg) 58% 30%/cover no-repeat #173f86;min-height:250px}}
+.big{font:700 20px "Barlow Condensed",sans-serif}
+.pos{color:var(--blue)}.neg{color:var(--mute)}
+.ok{font-size:14px;color:var(--blue);font-weight:600;margin:10px 0 0}
+.bad{color:light-dark(#b4232b,#ff7a80)}
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}
+.round{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.round h3{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.m{display:grid;grid-template-columns:28px minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.m:first-of-type{border-top:0}
+.m.me{background:var(--me);margin:0 -8px;padding-inline:8px;border-radius:6px}
+.court{font-size:12px;font-weight:700;color:var(--mute);text-align:center;border:1px solid var(--line);border-radius:4px;padding:1px 0}
+.side{display:flex;align-items:center;line-height:1.2}
+.side.r{justify-content:flex-end;text-align:right}
+.side.r .sw{margin:0 0 0 8px;order:2}
+.side.won{font-weight:700}
+.sc{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap;text-align:center;min-width:58px}
+.sc b{color:var(--win)}
+.toggle{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:6px}
+.toggle input{width:20px;height:20px;accent-color:var(--acc)}
+section+section{margin-top:34px}
+@media(max-width:600px){
+ th,td{padding:7px 3px}
+ .place{width:26px;font-size:20px}
+ .sw{margin-right:6px}
+ .hide-s{display:none}
+ .strip{--c:9px;gap:2px}
+ .cell{height:18px;line-height:18px;font-size:0;border-radius:2px}
+ .sl{display:none}
+ .names span{display:block}
+ .m{grid-template-columns:24px minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+ .sc{min-width:48px;font-size:19px}
+ .tab{padding:10px 22px 8px}
+ .gw{display:none}
+ select{min-width:0;width:100%}
+ .controls label{flex:1 1 160px}
+}
+</style>
+</head>
+<body>
+<div class="hero band" role="img" aria-label="Талисман клуба Ulsans играет в бадминтон">
+ <div class="wrap">
+  <div class="club"><i></i>Ulsans SK · клубные вечера</div>
+  <h1 id="title">Клубный<br>вечер</h1>
+ </div>
+</div>
+<header class="band bar">
+ <div class="wrap">
+  <div class="controls">
+   <label>Вечер<select id="evening"></select></label>
+   <label>Я играю<select id="mine"><option value="">— не выбрано —</option></select></label>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <p class="note" id="demo" hidden></p>
+  <section>
+   <h2>Итоговая таблица</h2>
+   <p class="fmt" id="fmt"></p>
+   <p class="sub">Место считается по победам, при равенстве — по разнице очков, затем по набранным очкам и личной встрече. Клетки — игры по порядку раундов, «–» — пара в этом раунде отдыхала.</p>
+   <div class="scroll"><table id="table"></table></div>
+   <p id="check"></p>
+  </section>
+  <section>
+   <h2>Раунды</h2>
+   <label class="toggle" id="onlyWrap" hidden><input type="checkbox" id="only"> Показать только матчи моей пары</label>
+   <div class="rounds" id="rounds"></div>
+  </section>
+ </div>
+</main>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let list = [], ev = null, group = 'A', mine = store.get('ulsans-me') || '';
+
+const pairName = p => p.players.join(' / ');
+const pairHtml = p => p.players.map(n => `<span>${esc(n)}</span>`).join('<i class="sl"> / </i>');
+// где моя пара в этом вечере: ищем по имени игрока, т.к. пары и группы меняются от вечера к вечеру
+// mine = "Имя|Партнёр": имена в клубе повторяются (два Aleksandr, два Sergei), поэтому ищем по паре,
+// а если партнёр в этот вечер другой — по имени, но только когда оно в вечере одно
+const me = () => { if (!mine || !ev) return null;
+  const [name, partner] = mine.split('|'), hits = [], exact = [];
+  for (const [g, gr] of Object.entries(ev.groups)) gr.pairs.forEach((p, i) => {
+    if (!p.players.includes(name)) return;
+    hits.push({g, i}); if (p.players.includes(partner)) exact.push({g, i}); });
+  return exact[0] || (hits.length === 1 ? hits[0] : null); };
+const myIdxIn = gk => { const m = me(); return m && m.g === gk ? m.i : -1; };
+const sw = p => `<span class="sw" style="background:${esc(p.color)}"></span>`;
+
+// у матча либо один счёт (score), либо несколько игр (games); игры считаются по отдельности, как у организатора
+const gamesOf = m => m.games || (m.score ? [m.score] : null);
+const fmtGame = (x, y) => `${x > y ? `<b>${x}</b>` : x}:${y > x ? `<b>${y}</b>` : y}`;
+
+function standings(g){
+  if (g.noSheet) // есть только таблица организатора
+    return g.pairs.map((p, i) => ({i, p, w:g.official[i].wins, pf:g.official[i].pf, pa:g.official[i].pa,
+      d:g.official[i].pf - g.official[i].pa, place:g.official[i].place, games:[]})).sort((a, b) => a.place - b.place);
+  const rows = g.pairs.map((p, i) => ({i, p, w:0, pf:0, pa:0, games:[]}));
+  [...g.matches].sort((a,b) => a.round - b.round).forEach(m => {
+    const gs = gamesOf(m), a = rows[m.p1], b = rows[m.p2];
+    if (!gs) { a.games.push({r:m.round, todo:true}); b.games.push({r:m.round, todo:true}); return; }
+    gs.forEach(([s1, s2], k) => {
+      a.pf += s1; a.pa += s2; b.pf += s2; b.pa += s1;
+      if (s1 > s2) a.w++; else b.w++;
+      const t = gs.length > 1 ? `Раунд ${m.round}, игра ${k + 1}` : `Раунд ${m.round}`;
+      a.games.push({r:m.round, won:s1 > s2, s:`${t}: ${s1}:${s2}`});
+      b.games.push({r:m.round, won:s2 > s1, s:`${t}: ${s2}:${s1}`});
+    });
+  });
+  rows.forEach(r => r.d = r.pf - r.pa);
+  // при полном равенстве — личная встреча: кто выиграл больше игр друг у друга
+  const h2h = (x, y) => { let xs = 0, ys = 0;
+    g.matches.forEach(m => { const gs = gamesOf(m); if (!gs) return;
+      if (m.p1 === x.i && m.p2 === y.i) gs.forEach(([a, b]) => a > b ? xs++ : ys++);
+      if (m.p1 === y.i && m.p2 === x.i) gs.forEach(([a, b]) => a > b ? ys++ : xs++); });
+    return ys - xs; };
+  rows.sort((x, y) => y.w - x.w || y.d - x.d || y.pf - x.pf || h2h(x, y));
+  rows.forEach((r, k) => r.place = k + 1);
+  return rows;
+}
+
+function renderTable(){
+  const g = ev.groups[group], rows = standings(g);
+  const R = g.matches.length ? Math.max(...g.matches.map(m => m.round)) : 0, my = myIdxIn(group);
+  const started = g.noSheet || g.matches.some(m => gamesOf(m));
+  const multi = g.matches.some(m => (m.games || []).length > 1);
+  $('#fmt').textContent = g.format ? `Формат: ${g.format}` : '';
+  const head = `<tr><th>#</th><th class="l">Пара</th><th>${g.noSheet ? '' : multi ? 'Игры' : 'Раунды'}</th><th title="${multi ? 'Выигранные игры' : 'Победы'}">Поб.</th><th class="hide-s">Очки</th><th title="Разница очков">±</th></tr>`;
+  $('#table').innerHTML = head + rows.map(r => {
+    const me = r.i === my ? ' class="me"' : '';
+    const cells = [];
+    for (let k = 1; k <= R; k++) {
+      const xs = r.games.filter(z => z.r === k);
+      if (!xs.length) cells.push(`<span class="cell bye" title="Раунд ${k}: отдых">–</span>`);
+      xs.forEach((x, j) => cells.push(x.todo ? `<span class="cell todo" title="Раунд ${k}: ещё не сыгран"></span>`
+        : `<span class="cell${x.won ? ' w' : ''}${multi && j === 0 && k > 1 ? ' gap' : ''}" title="${x.s}">${x.won ? 'W' : ''}</span>`));
+    }
+    const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
+    return `<tr${me}><td class="place">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names">${pairHtml(r.p)}</span></div></td>
+      <td><div class="strip" style="grid-template-columns:repeat(${cells.length},var(--c))">${cells.join('')}</div></td><td class="big">${r.w}</td><td class="hide-s">${r.pf}–${r.pa}</td><td class="big">${d}</td></tr>`;
+  }).join('');
+  // сверка с таблицей организатора, если она есть в данных
+  const off = g.official, chk = $('#check');
+  if (g.noSheet) { chk.className = 'ok wait'; chk.textContent = 'Это таблица организатора: лист с играми этой группы не прислан.'; return; }
+  if (!started) { chk.className = 'ok wait'; chk.textContent = 'Счета ещё не внесены — пока это расписание.'; return; }
+  if (!off) { chk.textContent = ''; return; }
+  const diffs = [];
+  rows.forEach(r => { const o = off[r.i], bits = [];
+    if (o.place !== r.place) bits.push(`место ${r.place}, в таблице ${o.place}`);
+    if (o.wins !== r.w) bits.push(`побед ${r.w}, в таблице ${o.wins}`);
+    if (o.pf !== r.pf) bits.push(`набрано ${r.pf}, в таблице ${o.pf}`);
+    if (o.pa !== r.pa) bits.push(`проиграно ${r.pa}, в таблице ${o.pa}`);
+    if (bits.length) diffs.push(`${pairName(r.p)}: ${bits.join(', ')}`); });
+  chk.className = diffs.length ? 'ok bad' : 'ok';
+  chk.innerHTML = diffs.length ? 'Расходится с таблицей организатора (по листу с играми):<br>' + diffs.map(esc).join('<br>') : '✓ Совпадает с таблицей организатора';
+}
+
+function renderRounds(){
+  const g = ev.groups[group], myIdx = myIdxIn(group), only = $('#only').checked && myIdx >= 0;
+  if (g.noSheet) { $('#rounds').innerHTML = '<p class="sub">Лист с играми этой группы не прислан.</p>'; return; }
+  const byRound = {};
+  g.matches.forEach(m => (byRound[m.round] ||= []).push(m));
+  $('#rounds').innerHTML = Object.keys(byRound).sort((a,b) => a - b).map(rn => {
+    const ms = byRound[rn].filter(m => !only || m.p1 === myIdx || m.p2 === myIdx);
+    if (!ms.length) return '';
+    return `<div class="round"><h3>Раунд ${rn}</h3>` + ms.map(m => {
+      const a = g.pairs[m.p1], b = g.pairs[m.p2], gs = gamesOf(m);
+      const won1 = gs ? gs.filter(([x, y]) => x > y).length : 0, won2 = gs ? gs.length - won1 : 0;
+      const w1 = gs && won1 > won2, w2 = gs && won2 > won1;
+      const me = m.p1 === myIdx || m.p2 === myIdx ? ' me' : '';
+      const q = m.unsure ? '<sup class="q" title="На фото читается неоднозначно">?</sup>' : '';
+      const sc = gs ? gs.map(([x, y]) => `<span>${fmtGame(x, y)}</span>`).join('') + q : '–:–';
+      return `<div class="m${me}"><span class="court" title="Корт">${esc(m.court)}</span>
+        <span class="side${w1 ? ' won' : ''}">${sw(a)}<span class="names">${pairHtml(a)}</span></span>
+        <span class="sc${gs && gs.length > 1 ? ' multi' : ''}">${sc}</span>
+        <span class="side r${w2 ? ' won' : ''}">${sw(b)}<span class="names">${pairHtml(b)}</span></span></div>`;
+    }).join('') + '</div>';
+  }).join('');
+}
+
+function render(){
+  $('#tabs').innerHTML = Object.keys(ev.groups).map(gk =>
+    `<button class="tab" role="tab" data-g="${esc(gk)}" aria-selected="${gk === group}"><span class="gw">Группа </span>${esc(gk)}</button>`).join('');
+  $('#onlyWrap').hidden = myIdxIn(group) < 0;
+  renderTable(); renderRounds();
+}
+
+function fillMine(){
+  const opts = Object.entries(ev.groups).flatMap(([gk, g]) => g.pairs.flatMap(p => p.players.map(n =>
+    ({v: `${n}|${p.players.filter(x => x !== n).join(', ')}`, t: `${n} · с ${p.players.filter(x => x !== n).join(', ')} (${gk})`}))))
+    .sort((a, b) => a.t.localeCompare(b.t));
+  const m = me();
+  $('#mine').innerHTML = '<option value="">— не выбрано —</option>' + opts.map(o => `<option value="${esc(o.v)}">${esc(o.t)}</option>`).join('');
+  // если в этом вечере партнёр другой, переключаемся на актуальную пару
+  if (m) { const p = ev.groups[m.g].pairs[m.i], n = mine.split('|')[0]; mine = `${n}|${p.players.filter(x => x !== n).join(', ')}`; }
+  $('#mine').value = [...$('#mine').options].some(o => o.value === mine) ? mine : '';
+}
+
+async function loadEvening(file){
+  ev = await (await fetch('data/' + file)).json();
+  $('#demo').hidden = !ev.note; $('#demo').textContent = ev.note || '';
+  fillMine();
+  const m = me(); group = m ? m.g : Object.keys(ev.groups)[0];
+  render();
+}
+
+$('#tabs').onclick = e => { const t = e.target.closest('.tab'); if (t) { group = t.dataset.g; render(); } };
+$('#evening').onchange = e => loadEvening(e.target.value);
+$('#mine').onchange = e => { mine = e.target.value; store.set('ulsans-me', mine); const m = me(); if (m) group = m.g; render(); };
+$('#only').onchange = renderRounds;
+
+(async () => {
+  try {
+    list = await (await fetch('data/evenings.json')).json();
+    $('#evening').innerHTML = list.map(e => `<option value="${esc(e.file)}">${esc(e.label)}</option>`).join('');
+    await loadEvening(list[0].file);
+  } catch (e) {
+    $('#rounds').textContent = 'Не удалось загрузить данные: ' + e.message;
+  }
+})();
+}
+</script>
+</body>
+</html>
