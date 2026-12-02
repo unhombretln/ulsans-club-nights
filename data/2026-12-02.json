@@ -393,10 +393,9 @@
    ],
    "rules": {
     "games": 1,
-    "cap": 16,
-    "target": null
-   },
-   "format": "1 игра, максимум 16:15"
+    "target": 15,
+    "cap": 16
+   }
   },
   "B": {
    "pairs": [
@@ -790,10 +789,9 @@
    ],
    "rules": {
     "games": 1,
-    "cap": 16,
-    "target": null
-   },
-   "format": "1 игра, максимум 16:15"
+    "target": 15,
+    "cap": 16
+   }
   }
  }
 }
