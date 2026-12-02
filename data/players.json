@@ -1,6 +1,6 @@
 {
- "_about": "Справочник игроков для сезона. Сезон ведётся по полным именам. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — полное имя игрока в сезонной таблице. Полное имя без правила — само себе id; короткое имя без правила — тоже как есть.",
- "_open": "Не уточнено: Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Brigita), Olesja (Nikolai). Расхождения со списком пар 11.11: Sergei с Lev — Shumski (со слов) или Морозов (список); Natalia с Alejandro — Gaag (со слов) или Badjuk (список); Ulja Kuka (список) = Ulvi J-Sarõi (Excel 02.12)?",
+ "_about": "Справочник игроков для сезона. Сезон ведётся по полным именам. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — полное имя игрока в сезонной таблице. Полное имя без правила — само себе id; короткое имя без правила — тоже как есть. Источник истины — списки пар из ивентов в Facebook; Natalia Badjuk (девичья) = Natalia Gaag (по мужу); Ulja Kuka = Ulvi J-Sarõi (Ulvi Jänimägi-Šarõi).",
+ "_open": "Не уточнено: Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Brigita), Olesja (Nikolai) — нужен список пар за 25.11.",
  "rules": [
   {
    "name": "Aleksandr",
@@ -79,7 +79,7 @@
    "partner": [
     "Lev"
    ],
-   "id": "Sergei Shumski"
+   "id": "Sergei Morozov"
   },
   {
    "name": "Tatjana",
@@ -317,7 +317,7 @@
    "partner": [
     "Alejandro"
    ],
-   "id": "Natalia Gaag"
+   "id": "Natalia Badjuk"
   },
   {
    "name": "Olesja",
@@ -365,6 +365,23 @@
   {
    "name": "Sajesh",
    "id": "Sajesh SK"
+  },
+  {
+   "name": "Natalia Gaag",
+   "id": "Natalia Badjuk"
+  },
+  {
+   "name": "Ulja Kuka",
+   "id": "Ulvi J-Sarõi"
+  },
+  {
+   "name": "Vladimir Šarõi",
+   "id": "Vladimir Sarõi"
+  },
+  {
+   "name": "Sergei Shumski",
+   "id": "Sergei Morozov",
+   "date": "2026-11-11"
   }
  ],
  "renamed": {
@@ -378,12 +395,14 @@
   "Tatjana Z": "Tatjana Zubenok",
   "Mihhail (Anastasiia)": "Mihhail Kirejev",
   "Dmitri (Triin)": "Dmitri Semjonov",
-  "Natalia (Alejandro)": "Natalia Gaag",
+  "Natalia (Alejandro)": "Natalia Badjuk",
   "Anna (Gleb)": "Anna Shchiraja",
   "Andre (Inna)": "Andre Sääsk",
-  "Sergei (Lev)": "Sergei Shumski",
+  "Sergei (Lev)": "Sergei Morozov",
   "Aleksandr (Sam)": "Aleksandr Dmitrijev",
   "Sergei (Ljubov)": "Sergei Galenko",
-  "Sajesh": "Sajesh SK"
+  "Sajesh": "Sajesh SK",
+  "Sergei Shumski": "Sergei Morozov",
+  "Natalia Gaag": "Natalia Badjuk"
  }
 }
