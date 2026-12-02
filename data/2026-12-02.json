@@ -493,8 +493,7 @@
      "score": [
       1,
       15
-     ],
-     "unsure": true
+     ]
     },
     {
      "round": 9,
@@ -1045,8 +1044,7 @@
      "score": [
       15,
       8
-     ],
-     "unsure": true
+     ]
     },
     {
      "round": 9,
@@ -1065,10 +1063,5 @@
     "cap": 16
    }
   }
- },
- "note": {
-  "ru": "Счета перенесены с фото листов. Счета со знаком «?» на листе исправлены поверх.",
-  "et": "Tulemused on võetud mängulehtede fotodelt. «?» märgiga tulemused on lehel üle parandatud.",
-  "en": "Scores were copied from photos of the score sheets. Scores marked “?” were corrected over on the sheet."
  }
 }
