@@ -1,6 +1,6 @@
 {
  "_about": "Справочник игроков для сезона. Сезон ведётся по полным именам. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — полное имя игрока в сезонной таблице. Полное имя без правила — само себе id; короткое имя без правила — тоже как есть.",
- "_open": "Не уточнено: Aleksandr (Sam), Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Brigita), Olesja (Nikolai), Sergei (Ljubov), Sergei (Lev). В клубе несколько Sergei: Galenko, Шумский, Baikov.",
+ "_open": "Не уточнено: Aleksandr (Sam), Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Brigita), Olesja (Nikolai), Sergei (Ljubov). Написание «Sergei Shumski» — временное, выровнять по Excel организатора.",
  "rules": [
   {
    "name": "Aleksandr",
@@ -79,7 +79,7 @@
    "partner": [
     "Lev"
    ],
-   "id": "Sergei (Lev)"
+   "id": "Sergei Shumski"
   },
   {
    "name": "Tatjana",
@@ -352,6 +352,7 @@
   "Dmitri (Triin)": "Dmitri Semjonov",
   "Natalia (Alejandro)": "Natalia Gaag",
   "Anna (Gleb)": "Anna Shchiraja",
-  "Andre (Inna)": "Andre Sääsk"
+  "Andre (Inna)": "Andre Sääsk",
+  "Sergei (Lev)": "Sergei Shumski"
  }
 }
