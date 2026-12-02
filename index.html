@@ -478,6 +478,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
         if (!myPlayer && p.players.includes(n) && p.players.includes(pt)) myPlayer = resolve(n, pt, date);
       if (myPlayer) store.set('ulsans-player', myPlayer);
     }
+    try { localStorage.removeItem('ulsans-me'); } catch (e) {} // перенос делается один раз, дальше пустой выбор остаётся пустым
     await loadEvening(list[0].file);
   } catch (e) {
     $('#rounds').textContent = t('loadErr') + e.message;
