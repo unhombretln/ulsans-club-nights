@@ -1,6 +1,6 @@
 {
  "_about": "Справочник игроков для сезона. Сезон ведётся по полным именам. Правило: name — имя как в Excel; partner — с кем играл (если имя неоднозначное); date — только в этот вечер; id — полное имя игрока в сезонной таблице. Полное имя без правила — само себе id; короткое имя без правила — тоже как есть.",
- "_open": "Не уточнено: Aleksandr (Sam), Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Triin), Dmitri (Brigita), Mihhail (Anastasiia), Natalia (Alejandro), Anna (Gleb), Olesja (Nikolai), Andre (Inna), Sergei (Ljubov), Sergei (Lev). В клубе несколько Sergei: Galenko, Шумский, Baikov.",
+ "_open": "Не уточнено: Aleksandr (Sam), Aleksandr (Andrei), Andrei (Aleksandr), Dmitri (Brigita), Olesja (Nikolai), Andre (Inna), Sergei (Ljubov), Sergei (Lev). В клубе несколько Sergei: Galenko, Шумский, Baikov.",
  "rules": [
   {
    "name": "Aleksandr",
@@ -178,13 +178,6 @@
    "id": "Aleksei Kazakov"
   },
   {
-   "name": "Anna",
-   "partner": [
-    "Aleksei K"
-   ],
-   "id": "Anna Shchiraja"
-  },
-  {
    "name": "Polina",
    "id": "Polina Almazova"
   },
@@ -311,7 +304,7 @@
    "partner": [
     "Triin"
    ],
-   "id": "Dmitri (Triin)"
+   "id": "Dmitri Semjonov"
   },
   {
    "name": "Dmitri",
@@ -325,21 +318,14 @@
    "partner": [
     "Anastasiia"
    ],
-   "id": "Mihhail (Anastasiia)"
+   "id": "Mihhail Kirejev"
   },
   {
    "name": "Natalia",
    "partner": [
     "Alejandro"
    ],
-   "id": "Natalia (Alejandro)"
-  },
-  {
-   "name": "Anna",
-   "partner": [
-    "Gleb"
-   ],
-   "id": "Anna (Gleb)"
+   "id": "Natalia Gaag"
   },
   {
    "name": "Olesja",
@@ -354,6 +340,14 @@
     "Inna"
    ],
    "id": "Andre (Inna)"
+  },
+  {
+   "name": "Anna",
+   "id": "Anna Shchiraja"
+  },
+  {
+   "name": "Alejandro",
+   "id": "Alejandro Govorkov"
   }
  ],
  "renamed": {
@@ -364,6 +358,10 @@
   "Anastassia K": "Anastasiia Koroleva",
   "Sergei G": "Sergei Galenko",
   "Tatjana I": "Tatjana Ivanova",
-  "Tatjana Z": "Tatjana Zubenok"
+  "Tatjana Z": "Tatjana Zubenok",
+  "Mihhail (Anastasiia)": "Mihhail Kirejev",
+  "Dmitri (Triin)": "Dmitri Semjonov",
+  "Natalia (Alejandro)": "Natalia Gaag",
+  "Anna (Gleb)": "Anna Shchiraja"
  }
 }
