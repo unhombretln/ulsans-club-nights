@@ -199,7 +199,7 @@ const T = {
  ru: {club:'Ulsans SK · клубные вечера', title:'Клубный<br>вечер', heroAlt:'Талисман клуба Ulsans играет в бадминтон',
   night:'Вечер', season:'Сезон', evening:'Вечер', iPlay:'Игрок', none:'— выбрать —', with:'с', group:'Группа',
   standings:'Итоговая таблица', format:'Формат', rounds:'Раунды', round:'Раунд', game:'игра', court:'Корт',
-  howRank:'Место считается по победам, при равенстве — по разнице очков, затем по набранным очкам и личной встрече. Полоска: зелёный — выигранные игры, оранжевый — проигранные.',
+  howRank:'Место считается по победам, при равенстве — по разнице очков, затем по личной встрече, затем по набранным очкам. Полоска: зелёный — выигранные игры, оранжевый — проигранные.',
   onlyMine:'Только матчи выбранного игрока', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Поб.', wins:'Победы',
   gamesWon:'Выигранные игры', points:'Очки', diff:'Разница очков', bye:'отдых', notPlayed:'ещё не сыгран', unclear:'На фото читается неоднозначно',
   noSheet:'Это таблица организатора: лист с играми этой группы не прислан.', noSheetRounds:'Лист с играми этой группы не прислан.',
@@ -213,7 +213,7 @@ const T = {
  et: {club:'Ulsans SK · klubiõhtud', title:'Klubiõhtu', heroAlt:'Ulsansi klubi maskott mängib sulgpalli',
   night:'Õhtu', season:'Hooaeg', evening:'Õhtu', iPlay:'Mängija', none:'— vali —', with:'koos', group:'Grupp',
   standings:'Lõpptabel', format:'Formaat', rounds:'Voorud', round:'Voor', game:'geim', court:'Väljak',
-  howRank:'Koht määratakse võitude järgi, võrdsuse korral punktide vahe, seejärel kogutud punktide ja omavahelise mängu järgi. Riba: roheline — võidetud geimid, oranž — kaotatud.',
+  howRank:'Koht määratakse võitude järgi, võrdsuse korral punktide vahe, seejärel omavahelise mängu ja siis kogutud punktide järgi. Riba: roheline — võidetud geimid, oranž — kaotatud.',
   onlyMine:'Ainult valitud mängija mängud', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võite', wins:'Võidud',
   gamesWon:'Võidetud geimid', points:'Punktid', diff:'Punktide vahe', bye:'puhkab', notPlayed:'veel mängimata', unclear:'Fotol ebaselge',
   noSheet:'See on korraldaja tabel: selle grupi mängulehte pole saadetud.', noSheetRounds:'Selle grupi mängulehte pole saadetud.',
@@ -227,7 +227,7 @@ const T = {
  en: {club:'Ulsans SK · club nights', title:'Club<br>night', heroAlt:"Ulsans club mascot playing badminton",
   night:'Night', season:'Season', evening:'Night', iPlay:'Player', none:'— choose —', with:'with', group:'Group',
   standings:'Standings', format:'Format', rounds:'Rounds', round:'Round', game:'game', court:'Court',
-  howRank:'Ranked by wins; ties go to point difference, then points scored and head-to-head. Bar: green — games won, orange — games lost.',
+  howRank:'Ranked by wins; ties go to point difference, then head-to-head, then points scored. Bar: green — games won, orange — games lost.',
   onlyMine:"Only the selected player's matches", pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'W', wins:'Wins',
   gamesWon:'Games won', points:'Points', diff:'Point difference', bye:'bye', notPlayed:'not played yet', unclear:'Unclear on the photo',
   noSheet:"This is the organizer's table: the score sheet for this group was not sent.", noSheetRounds:'The score sheet for this group was not sent.',
@@ -287,12 +287,14 @@ function standings(g){
     });
   });
   rows.forEach(r => r.d = r.pf - r.pa);
-  const h2h = (x, y) => { let xs = 0, ys = 0;
-    g.matches.forEach(m => { const gs = gamesOf(m); if (!gs) return;
-      if (m.p1 === x.i && m.p2 === y.i) gs.forEach(([a, b]) => a > b ? xs++ : ys++);
-      if (m.p1 === y.i && m.p2 === x.i) gs.forEach(([a, b]) => a > b ? ys++ : xs++); });
-    return ys - xs; };
-  rows.sort((x, y) => y.w - x.w || y.d - x.d || y.pf - x.pf || h2h(x, y));
+  // правило клуба: победы → разница очков → личная встреча → набранные очки.
+  // Личная встреча при равенстве 3+ пар — мини-турнир: игры, выигранные друг у друга.
+  const key = r => `${r.w}|${r.d}`, tied = {};
+  rows.forEach(r => (tied[key(r)] ||= []).push(r.i));
+  rows.forEach(r => { const ids = tied[key(r)]; r.h = 0;
+    if (ids.length > 1) g.matches.forEach(m => { const gs = gamesOf(m); if (!gs || !ids.includes(m.p1) || !ids.includes(m.p2)) return;
+      gs.forEach(([a, b]) => { if ((m.p1 === r.i && a > b) || (m.p2 === r.i && b > a)) r.h++; }); }); });
+  rows.sort((x, y) => y.w - x.w || y.d - x.d || y.h - x.h || y.pf - x.pf);
   rows.forEach((r, k) => r.place = k + 1);
   return rows;
 }

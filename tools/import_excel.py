@@ -210,7 +210,17 @@ def standings(g):
             a, b = rows[m["p1"]], rows[m["p2"]]
             a["pf"] += s1; a["pa"] += s2; b["pf"] += s2; b["pa"] += s1
             (a if s1 > s2 else b)["w"] += 1
-    rows.sort(key=lambda r: (-r["w"], -(r["pf"] - r["pa"]), -r["pf"]))
+    # правило клуба: победы → разница → личная встреча (мини-турнир при 3+) → набранные очки
+    for r in rows:
+        ids = {x["i"] for x in rows if x["w"] == r["w"] and x["pf"] - x["pa"] == r["pf"] - r["pa"]}
+        r["h"] = 0
+        if len(ids) > 1:
+            for m in g["matches"]:
+                if m["p1"] in ids and m["p2"] in ids:
+                    for s1, s2 in (m.get("games") or ([m["score"]] if m.get("score") else [])):
+                        if (m["p1"] == r["i"] and s1 > s2) or (m["p2"] == r["i"] and s2 > s1):
+                            r["h"] += 1
+    rows.sort(key=lambda r: (-r["w"], -(r["pf"] - r["pa"]), -r["h"], -r["pf"]))
     return {r["i"]: k + 1 for k, r in enumerate(rows)}
 
 
