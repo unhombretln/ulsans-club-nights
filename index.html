@@ -111,6 +111,7 @@ body.season .night-only{display:none}
 .pct{font:700 20px "Barlow Condensed",sans-serif}
 td.player{text-align:left;white-space:normal;font-weight:600}
 section+section{margin-top:34px}
+.legend{font-size:14px;margin:10px 0 0}
 .sh{font:700 21px "Barlow Condensed",sans-serif;margin:22px 0 6px}
 #restTable .place{color:var(--mute)}
 @media(max-width:600px){
@@ -164,6 +165,7 @@ section+section{margin-top:34px}
    <p class="fmt" id="fmt"></p>
    <p class="sub" data-t="howRank"></p>
    <div class="scroll"><table id="table"></table></div>
+   <p class="sub legend" data-t="legendNight"></p>
    <p id="check"></p>
   </section>
   <section>
@@ -184,6 +186,7 @@ section+section{margin-top:34px}
     <h3 class="sh" id="restHead"></h3>
     <div class="scroll"><table id="restTable"></table></div>
    </div>
+   <p class="sub legend" data-t="legendSeason"></p>
   </section>
  </div>
 </main>
@@ -199,7 +202,10 @@ const T = {
  ru: {club:'Ulsans SK · клубные вечера', title:'Клубный<br>вечер', heroAlt:'Талисман клуба Ulsans играет в бадминтон',
   night:'Вечер', season:'Сезон', evening:'Вечер', iPlay:'Игрок', none:'— выбрать —', with:'с', group:'Группа',
   standings:'Итоговая таблица', format:'Формат', rounds:'Раунды', round:'Раунд', game:'игра', court:'Корт',
-  howRank:'Место считается по победам, при равенстве побед — по разнице очков, затем по личной встрече. Если и это не решает — по максимально набранным очкам. Полоска: зелёный — выигранные игры, оранжевый — проигранные.',
+  howRank:'Место считается по победам, при равенстве побед — по разнице очков, затем по личной встрече. Если и это не решает — по максимально набранным очкам.',
+  legendNight:'В / П — полоска побед и поражений: зелёный — выигранные игры, оранжевый — проигранные. Поб. — выигранные игры. Очки — набрано–пропущено. ± — разница очков.',
+  legendSeason:'Вечера — сколько вечеров сыграно. Игры — выиграно–проиграно. Победы — выигранные игры. % побед — доля выигранных игр. ± за игру — на сколько очков в среднем за игру игрок набирал больше (+) или меньше (−), чем соперники: например, +2.5 — в среднем на 2,5 очка за игру больше. На телефоне колонки «Победы» и «± за игру» видны, если повернуть экран.',
+  perGameTip:'В среднем за игру: очков больше (+) или меньше (−), чем у соперников',
   onlyMine:'Только матчи выбранного игрока', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Поб.', wins:'Победы',
   gamesWon:'Выигранные игры', points:'Очки', diff:'Разница очков', bye:'отдых', notPlayed:'ещё не сыгран', unclear:'На фото читается неоднозначно',
   noSheet:'Это таблица организатора: лист с играми этой группы не прислан.', noSheetRounds:'Лист с играми этой группы не прислан.',
@@ -213,7 +219,10 @@ const T = {
  et: {club:'Ulsans SK · klubiõhtud', title:'Klubiõhtu', heroAlt:'Ulsansi klubi maskott mängib sulgpalli',
   night:'Õhtu', season:'Hooaeg', evening:'Õhtu', iPlay:'Mängija', none:'— vali —', with:'koos', group:'Grupp',
   standings:'Lõpptabel', format:'Formaat', rounds:'Voorud', round:'Voor', game:'geim', court:'Väljak',
-  howRank:'Koht määratakse võitude järgi, võitude võrdsuse korral — punktide vahe järgi, seejärel omavahelise mängu järgi. Kui ka see ei otsusta — suurima kogutud punktide arvu järgi. Riba: roheline — võidetud geimid, oranž — kaotatud.',
+  howRank:'Koht määratakse võitude järgi, võitude võrdsuse korral — punktide vahe järgi, seejärel omavahelise mängu järgi. Kui ka see ei otsusta — suurima kogutud punktide arvu järgi.',
+  legendNight:'V / K — võitude ja kaotuste riba: roheline — võidetud geimid, oranž — kaotatud. Võite — võidetud geimid. Punktid — tehtud–lastud. ± — punktide vahe.',
+  legendSeason:'Õhtud — mitu õhtut mängitud. Geimid — võidetud–kaotatud. Võidud — võidetud geimid. Võidu % — võidetud geimide osakaal. ± geimi kohta — mitu punkti keskmiselt geimis tegi mängija vastastest rohkem (+) või vähem (−): näiteks +2.5 tähendab keskmiselt 2,5 punkti geimis rohkem. Telefonis on veerud «Võidud» ja «± geimi kohta» näha, kui ekraan rõhtsaks keerata.',
+  perGameTip:'Keskmiselt geimis: punkte vastastest rohkem (+) või vähem (−)',
   onlyMine:'Ainult valitud mängija mängud', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võite', wins:'Võidud',
   gamesWon:'Võidetud geimid', points:'Punktid', diff:'Punktide vahe', bye:'puhkab', notPlayed:'veel mängimata', unclear:'Fotol ebaselge',
   noSheet:'See on korraldaja tabel: selle grupi mängulehte pole saadetud.', noSheetRounds:'Selle grupi mängulehte pole saadetud.',
@@ -227,7 +236,10 @@ const T = {
  en: {club:'Ulsans SK · club nights', title:'Club<br>night', heroAlt:"Ulsans club mascot playing badminton",
   night:'Night', season:'Season', evening:'Night', iPlay:'Player', none:'— choose —', with:'with', group:'Group',
   standings:'Standings', format:'Format', rounds:'Rounds', round:'Round', game:'game', court:'Court',
-  howRank:'Ranked by wins; if wins are equal — by point difference, then head-to-head. If that still ties — by most points scored. Bar: green — games won, orange — games lost.',
+  howRank:'Ranked by wins; if wins are equal — by point difference, then head-to-head. If that still ties — by most points scored.',
+  legendNight:'W / L — bar of wins and losses: green — games won, orange — games lost. W — games won. Points — scored–conceded. ± — point difference.',
+  legendSeason:'Nights — nights played. Games — won–lost. Wins — games won. Win % — share of games won. ± per game — how many points per game on average the player scored more (+) or fewer (−) than the opponents: e.g. +2.5 means 2.5 points per game more. On a phone, turn the screen sideways to see the “Wins” and “± per game” columns.',
+  perGameTip:'Average per game: points scored more (+) or fewer (−) than the opponents',
   onlyMine:"Only the selected player's matches", pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'W', wins:'Wins',
   gamesWon:'Games won', points:'Points', diff:'Point difference', bye:'bye', notPlayed:'not played yet', unclear:'Unclear on the photo',
   noSheet:"This is the organizer's table: the score sheet for this group was not sent.", noSheetRounds:'The score sheet for this group was not sent.',
@@ -442,11 +454,11 @@ async function renderSeason(){
   const rows = seasonRows(), mid = myId();
   const ranked = rows.filter(r => r.nights.size >= MIN_NIGHTS), rest = rows.filter(r => r.nights.size < MIN_NIGHTS);
   $('#seasonSub').textContent = t('seasonSub')(all.filter(x => Object.values(x.ev.groups).some(g => g.noSheet || g.matches.some(m => gamesOf(m)))).length);
-  const head = `<tr><th>#</th><th class="l">${t('player')}</th><th title="${t('nights')}">${t('nights')}</th><th>${t('games')}</th><th class="hide-s">${t('wins')}</th><th>${t('pct')}</th><th class="hide-s">${t('perGame')}</th></tr>`;
+  const head = `<tr><th>#</th><th class="l">${t('player')}</th><th>${t('nights')}</th><th>${t('games')}</th><th class="hide-s">${t('wins')}</th><th>${t('pct')}</th><th class="hide-s" title="${t('perGameTip')}">${t('perGame')}</th></tr>`;
   const row = (r, place) => {
     const pct = Math.round(r.pct * 100), pg = r.pg.toFixed(1), pgS = r.pg > 0 ? `<span class="pos">+${pg}</span>` : `<span class="neg">${pg}</span>`;
     return `<tr${r.id === mid ? ' class="me"' : ''}><td class="place">${place}</td>
-      <td class="player">${nameHtml(r.id)}<span class="grp" title="${t('groups')}">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
+      <td class="player">${nameHtml(r.id)}<span class="grp">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
       <td>${r.nights.size}</td><td>${r.w}–${r.l}</td><td class="hide-s">${r.w}</td>
       <td><span class="pct">${pct}%</span>${wlBar(r.w, r.l, 0)}</td><td class="hide-s">${pgS}</td></tr>`; };
   $('#rankedHead').textContent = t('ranked')(MIN_NIGHTS);
