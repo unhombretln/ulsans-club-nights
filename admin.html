@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ulsans · admin</title>
+<meta name="theme-color" content="#173f86">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Страница для администраторов: вход по имейлу и паролю, ввод счетов матчей. Оформление — как у основного сайта. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d111a);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5d6577,#98a1b3);
+--line:light-dark(#e1e5ec,#252c3a);--panel:light-dark(#f5f7fa,#141a26);--field:light-dark(#ffffff,#0d111a);
+--court:light-dark(#173f86,#10295a);--acc:#d9232d;--good:light-dark(#17874a,#2fb36a);--warn:light-dark(#a35a00,#ffc266);--bad:light-dark(#b4232b,#ff7a80);--blue:light-dark(#1c4fae,#7fa6f0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+header{background:var(--court);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px);border-bottom:3px solid var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.club{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.club i{width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px #fff}
+h1{font:700 clamp(32px,6vw,44px)/1.05 "Barlow Condensed",sans-serif;margin:6px 0 14px}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;flex:none}
+.lang button{font:700 13px Barlow,sans-serif;color:#fff;background:transparent;border:0;border-radius:999px;padding:6px 10px;min-width:40px;min-height:32px;cursor:pointer;opacity:.8}
+.lang button[aria-pressed=true]{background:#fff;color:#173f86;opacity:1}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;padding-bottom:12px}
+.who b{font-weight:600}
+.who a,.who button.link{color:#fff;font:600 14px Barlow,sans-serif;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:14px}
+.controls label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px}
+select{font:500 16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#13201b;min-width:200px}
+.tabs{display:flex}
+.tab{font:700 21px "Barlow Condensed",sans-serif;padding:10px 24px 8px;border:0;background:transparent;color:#fff;opacity:.7;cursor:pointer;border-radius:10px 10px 0 0;min-height:44px;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding-block:20px 60px}
+h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+form.card,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:420px}
+.card label{display:block;font-size:14px;font-weight:600;margin:0 0 12px}
+.card input{display:block;width:100%;margin-top:4px;font:500 17px Barlow,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+.btn{font:700 16px Barlow,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 18px;min-height:44px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.msg{font-size:14px;font-weight:600;margin:10px 0 0;min-height:1.2em}
+.msg.err{color:var(--bad)}.msg.ok{color:var(--good)}
+.fmt{font-weight:600;margin:0 0 2px}
+.round{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:14px}
+.round h3{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 4px}
+.m{display:grid;grid-template-columns:30px minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"c a s b" ". st st st";gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.m:first-of-type{border-top:0}
+.court{grid-area:c;font-size:12px;font-weight:700;color:var(--mute);text-align:center;border:1px solid var(--line);border-radius:4px;padding:1px 0}
+.side{grid-area:a;line-height:1.2;font-weight:600}
+.side.r{grid-area:b;text-align:right}
+.side span{display:block}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.side.r .sw{margin:0 0 0 6px}
+.scores{grid-area:s;display:flex;flex-direction:column;gap:4px;align-items:center}
+.g{display:flex;align-items:center;gap:4px;font:700 18px "Barlow Condensed",sans-serif}
+.g input{width:52px;height:44px;text-align:center;font:700 22px "Barlow Condensed",sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);-moz-appearance:textfield}
+.g input::-webkit-outer-spin-button,.g input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.g input:focus{outline:2px solid var(--blue);outline-offset:0}
+.st{grid-area:st;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;font-size:14px;font-weight:600}
+.st .btn{padding:6px 16px;min-height:36px;font-size:15px}
+.st .saved{color:var(--good)}.st .err{color:var(--bad)}.st .warn{color:var(--warn)}
+.m.dirty{background:light-dark(#fff7e6,#2a2210);margin:0 -10px;padding-inline:10px;border-radius:8px}
+[hidden]{display:none!important}
+@media(max-width:600px){
+ .tabs{width:100%}.tab{flex:1 1 0;padding:10px 6px 8px;font-size:19px;text-align:center}
+ select{min-width:0;width:100%}.controls label{flex:1 1 160px}
+ .m{grid-template-columns:22px minmax(0,1fr) auto minmax(0,1fr);gap:4px 6px;font-size:15px}
+ .g input{width:46px;height:42px}
+}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div class="club"><i></i><span>Ulsans SK</span></div>
+   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="et">ET</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+  </div>
+  <h1 data-t="title"></h1>
+  <div class="who" id="who" hidden>
+   <span><span data-t="signedIn"></span> <b id="whoEmail"></b></span>
+   <a href="./" data-t="openSite"></a>
+   <button type="button" class="link" id="pwOpen" data-t="changePw"></button>
+   <button type="button" class="link" id="logout" data-t="logout"></button>
+  </div>
+  <div id="pick" hidden>
+   <div class="controls">
+    <label><span data-t="evening"></span><select id="evening"></select></label>
+   </div>
+   <div class="tabs" role="tablist" id="tabs"></div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap">
+  <form class="card" id="login" hidden>
+   <h2 data-t="loginTitle"></h2>
+   <p class="sub" data-t="loginSub"></p>
+   <label><span data-t="email"></span><input type="email" id="email" autocomplete="username" required></label>
+   <label><span data-t="password"></span><input type="password" id="password" autocomplete="current-password" required></label>
+   <button class="btn" type="submit" data-t="signIn"></button>
+   <p class="msg" id="loginMsg" role="status"></p>
+  </form>
+
+  <form class="card" id="pw" hidden>
+   <h2 data-t="changePw"></h2>
+   <label><span data-t="newPw"></span><input type="password" id="pw1" autocomplete="new-password" minlength="8" required></label>
+   <label><span data-t="newPw2"></span><input type="password" id="pw2" autocomplete="new-password" minlength="8" required></label>
+   <button class="btn" type="submit" data-t="save"></button> <button class="btn ghost" type="button" id="pwClose" data-t="cancel"></button>
+   <p class="msg" id="pwMsg" role="status"></p>
+  </form>
+
+  <section id="app" hidden>
+   <p class="fmt" id="fmt"></p>
+   <p class="sub" data-t="howTo"></p>
+   <div id="rounds"></div>
+  </section>
+  <p class="msg err" id="fatal" role="alert"></p>
+ </div>
+</main>
+
+<script>
+{
+const SB = 'https://gocywuujcqhyznfesbnj.supabase.co', SB_KEY = 'sb_publishable_oVU6g7gDxzSQUbYg_rva6A_JEBMyP53';
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+const T = {
+ ru: {title:'Ввод результатов', signedIn:'Вход:', openSite:'Открыть сайт', changePw:'Сменить пароль', logout:'Выйти',
+  evening:'Вечер', group:'Группа', loginTitle:'Вход для администраторов', loginSub:'Имейл и пароль, которые выдал администратор сайта.',
+  email:'Имейл', password:'Пароль', signIn:'Войти', newPw:'Новый пароль (не короче 8 символов)', newPw2:'Новый пароль ещё раз', save:'Сохранить', cancel:'Отмена',
+  howTo:'Впиши счёт и нажми «Сохранить» у матча. Чтобы стереть счёт, очисти поля и сохрани. На сайте счёт появится в течение минуты.',
+  round:'Раунд', court:'Корт', game:'Игра', saved:'Сохранено ✓', saving:'Сохраняю…', noScore:'без счёта',
+  eBoth:'Впиши оба числа', eAll:'Заполни все игры или очисти все', eTie:'Ничьей быть не может', eNum:'Только целые числа от 0 до 99',
+  warnRules:r => `⚠ Не по правилам формата (${r}) — проверь. Сохранено как вписано.`,
+  badLogin:'Неверный имейл или пароль', notAdmin:'Этот имейл не в списке администраторов.', netErr:'Нет связи с сервером. Проверь интернет и попробуй ещё раз.',
+  expired:'Сессия истекла — войди снова.', pwMismatch:'Пароли не совпадают', pwShort:'Пароль короче 8 символов', pwDone:'Пароль изменён ✓',
+  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`, format:'Формат', loadErr:'Не удалось загрузить вечера: '},
+ et: {title:'Tulemuste sisestamine', signedIn:'Sisse logitud:', openSite:'Ava leht', changePw:'Muuda parooli', logout:'Logi välja',
+  evening:'Õhtu', group:'Grupp', loginTitle:'Administraatori sisselogimine', loginSub:'E-post ja parool, mille andis lehe administraator.',
+  email:'E-post', password:'Parool', signIn:'Logi sisse', newPw:'Uus parool (vähemalt 8 märki)', newPw2:'Uus parool uuesti', save:'Salvesta', cancel:'Tühista',
+  howTo:'Sisesta tulemus ja vajuta matši juures «Salvesta». Tulemuse kustutamiseks tühjenda väljad ja salvesta. Lehel ilmub tulemus minuti jooksul.',
+  round:'Voor', court:'Väljak', game:'Geim', saved:'Salvestatud ✓', saving:'Salvestan…', noScore:'tulemuseta',
+  eBoth:'Sisesta mõlemad numbrid', eAll:'Täida kõik geimid või tühjenda kõik', eTie:'Viiki ei saa olla', eNum:'Ainult täisarvud 0 kuni 99',
+  warnRules:r => `⚠ Ei vasta formaadile (${r}) — kontrolli. Salvestatud nii, nagu sisestati.`,
+  badLogin:'Vale e-post või parool', notAdmin:'Seda e-posti pole administraatorite nimekirjas.', netErr:'Serveriga ühendus puudub. Kontrolli internetti ja proovi uuesti.',
+  expired:'Seanss aegus — logi uuesti sisse.', pwMismatch:'Paroolid ei ühti', pwShort:'Parool on lühem kui 8 märki', pwDone:'Parool muudetud ✓',
+  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`, format:'Formaat', loadErr:'Õhtute laadimine ebaõnnestus: '},
+ en: {title:'Score entry', signedIn:'Signed in:', openSite:'Open site', changePw:'Change password', logout:'Sign out',
+  evening:'Night', group:'Group', loginTitle:'Admin sign-in', loginSub:'The email and password you got from the site administrator.',
+  email:'Email', password:'Password', signIn:'Sign in', newPw:'New password (at least 8 characters)', newPw2:'New password again', save:'Save', cancel:'Cancel',
+  howTo:'Enter the score and press “Save” next to the match. To erase a score, clear the fields and save. The site shows it within a minute.',
+  round:'Round', court:'Court', game:'Game', saved:'Saved ✓', saving:'Saving…', noScore:'no score',
+  eBoth:'Enter both numbers', eAll:'Fill in all games or clear all', eTie:'A game cannot be a tie', eNum:'Whole numbers 0 to 99 only',
+  warnRules:r => `⚠ Doesn't fit the format (${r}) — please check. Saved as entered.`,
+  badLogin:'Wrong email or password', notAdmin:'This email is not on the admin list.', netErr:'No connection to the server. Check the internet and try again.',
+  expired:'Session expired — please sign in again.', pwMismatch:'Passwords do not match', pwShort:'Password is shorter than 8 characters', pwDone:'Password changed ✓',
+  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`, format:'Format', loadErr:'Could not load nights: '},
+};
+const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s; const n = (navigator.language || '').slice(0, 2); return T[n] ? n : 'en'; };
+let lang = pickLang();
+const t = k => T[lang][k];
+
+// ---------- короткие имена, как на сайте: «Aleksandr Po.» ----------
+let SHORT = {};
+const splitName = n => { const s = String(n).trim().split(/\s+/); return [s[0], s.slice(1).join(' ')]; };
+const cutSur = (sur, k) => { if (sur.length <= k + 1) return sur; // «Ho», «Aun» — короткую фамилию пишем целиком let c = sur.slice(0, k); if (/[-\s.]$/.test(c)) c = sur.slice(0, k + 1); return c.length >= sur.length ? sur : c + '.'; };
+function buildShort(names){
+  SHORT = {}; const byFirst = {};
+  new Set(names).forEach(n => { const [f, s] = splitName(n); (byFirst[f] ||= []).push([n, s]); });
+  Object.entries(byFirst).forEach(([f, arr]) => arr.forEach(([n, s]) => {
+    if (!s) { SHORT[n] = n; return; }
+    let k = 2;
+    while (k < s.length && arr.some(([n2, s2]) => s2 && s2 !== s && cutSur(s2, k).toLowerCase() === cutSur(s, k).toLowerCase())) k++;
+    SHORT[n] = `${f} ${cutSur(s, k)}`;
+  }));
+}
+const short = n => SHORT[n] || n;
+
+const formatLabel = r => !r ? '' : [r.games > 1 ? t('gN')(r.games) : t('g1'), r.target ? t('to')(r.target) : '', r.cap ? t('max')(r.cap, r.cap - 1) : '']
+  .filter(Boolean).join(', ').replace(/, (до|to|\d+ punktini)/, ' $1');
+// по правилам ли счёт (только предупреждение — сохраняется всё равно, как в Excel организатора)
+const validScore = (a, b, r) => { if (!r || !r.target) return true; const w = Math.max(a, b), l = Math.min(a, b), T_ = r.target, C = r.cap || r.target;
+  return (w === T_ && l <= T_ - 2) || (w === C && (l === C - 1 || l === C - 2)) || (w > T_ && w < C && w - l === 2); };
+
+// ---------- вход: Supabase Auth напрямую через fetch ----------
+let session = null;
+try { session = JSON.parse(store.get('ulsans-admin') || 'null'); } catch (e) {}
+const saveSession = s => { session = s; s ? store.set('ulsans-admin', JSON.stringify(s)) : store.del('ulsans-admin'); };
+const fromAuth = j => ({access: j.access_token, refresh: j.refresh_token, exp: Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: (j.user && j.user.email) || (session && session.email) || ''});
+const errText = j => (j && (j.msg || j.error_description || j.message || j.error)) || '';
+
+async function call(path, {method = 'GET', body, auth = false} = {}){
+  const headers = {apikey: SB_KEY};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (auth) { await fresh(); headers.Authorization = `Bearer ${session.access}`; }
+  let r;
+  try { r = await fetch(SB + path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store'}); }
+  catch (e) { throw Object.assign(new Error(t('netErr')), {net: true}); }
+  const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+  if (!r.ok) throw Object.assign(new Error(errText(j) || `HTTP ${r.status}`), {status: r.status, body: j});
+  return j;
+}
+async function fresh(){
+  if (!session) throw Object.assign(new Error(t('expired')), {expired: true});
+  if (session.exp - 60 > Date.now() / 1000) return;
+  try { saveSession(fromAuth(await call('/auth/v1/token?grant_type=refresh_token', {method: 'POST', body: {refresh_token: session.refresh}}))); }
+  catch (e) { if (e.net) throw e; saveSession(null); throw Object.assign(new Error(t('expired')), {expired: true}); }
+}
+
+// ---------- данные ----------
+let all = [], day = '', group = 'A';
+const ev = () => all.find(x => x.date === day).data;
+
+async function loadEvenings(){
+  all = await call('/rest/v1/evenings?select=date,data&order=date.desc');
+  buildShort(all.flatMap(x => Object.values(x.data.groups).flatMap(g => g.pairs.flatMap(p => p.players))));
+  if (!all.find(x => x.date === day)) {
+    const today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Tallinn'}); // ГГГГ-ММ-ДД по Таллину
+    day = (all.find(x => x.date === today) || all[0] || {}).date || '';
+  }
+  if (day && !ev().groups[group]) group = Object.keys(ev().groups)[0];
+}
+
+// ---------- отрисовка ----------
+const dateLabel = d => { const [y, m, dd] = d.split('-'); return `${dd}.${m}.${y}`; };
+const sw = p => `<span class="sw" style="background:${esc(p.color)}"></span>`;
+const names = p => p.players.map(n => `<span title="${esc(n)}">${esc(short(n))}</span>`).join('');
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+
+function show(view){ // 'login' | 'app'
+  $('#login').hidden = view !== 'login';
+  $('#app').hidden = $('#pick').hidden = $('#who').hidden = view !== 'app';
+  if (view !== 'app') $('#pw').hidden = true;
+  if (session) $('#whoEmail').textContent = session.email;
+}
+
+function render(){
+  applyLang();
+  if ($('#app').hidden || !day) return;
+  $('#evening').innerHTML = all.map(x => `<option value="${esc(x.date)}">${esc(dateLabel(x.date))}</option>`).join('');
+  $('#evening').value = day;
+  const e = ev();
+  $('#tabs').innerHTML = Object.keys(e.groups).map(gk => `<button class="tab" role="tab" data-g="${esc(gk)}" aria-selected="${gk === group}">${esc(t('group'))} ${esc(gk)}</button>`).join('');
+  const g = e.groups[group], n = (g.rules && g.rules.games) || 1;
+  const fl = formatLabel(g.rules);
+  $('#fmt').textContent = fl ? `${t('format')}: ${fl}` : '';
+  const byRound = {};
+  g.matches.forEach(m => (byRound[m.round] ||= []).push(m));
+  $('#rounds').innerHTML = Object.keys(byRound).sort((a, b) => a - b).map(rn => `<div class="round"><h3>${t('round')} ${esc(rn)}</h3>` +
+    byRound[rn].sort((a, b) => a.court - b.court).map(m => {
+      const gs = m.games || (m.score ? [m.score] : []), cnt = Math.max(n, gs.length);
+      const inputs = Array.from({length: cnt}, (_, k) => { const s = gs[k] || ['', ''];
+        const lbl = cnt > 1 ? ` ${t('game')} ${k + 1}` : '';
+        return `<div class="g"><input type="number" inputmode="numeric" min="0" max="99" value="${esc(s[0])}" aria-label="${esc(short(g.pairs[m.p1].players[0]))}${lbl}">:<input type="number" inputmode="numeric" min="0" max="99" value="${esc(s[1])}" aria-label="${esc(short(g.pairs[m.p2].players[0]))}${lbl}"></div>`; }).join('');
+      return `<div class="m" data-r="${esc(m.round)}" data-c="${esc(m.court)}">
+        <span class="court" title="${esc(t('court'))}">${esc(m.court)}</span>
+        <span class="side">${sw(g.pairs[m.p1])}${names(g.pairs[m.p1])}</span>
+        <div class="scores">${inputs}</div>
+        <span class="side r">${names(g.pairs[m.p2])}${sw(g.pairs[m.p2])}</span>
+        <div class="st"><button class="btn" type="button" data-save hidden>${esc(t('save'))}</button><span class="info">${gs.length ? '' : esc(t('noScore'))}</span></div></div>`;
+    }).join('') + '</div>').join('');
+}
+
+// счёт из полей матча: null (стереть), [a,b] или [[a,b],…]; при ошибке — текст ошибки
+function readScore(row){
+  const games = [...row.querySelectorAll('.g')].map(g => [...g.querySelectorAll('input')].map(i => i.value.trim()));
+  const filled = games.filter(([a, b]) => a !== '' || b !== '');
+  if (!filled.length) return {score: null};
+  if (filled.some(([a, b]) => a === '' || b === '')) return {err: t('eBoth')};
+  if (filled.length !== games.length) return {err: t('eAll')};
+  const nums = games.map(g => g.map(Number));
+  if (nums.flat().some(x => !Number.isInteger(x) || x < 0 || x > 99)) return {err: t('eNum')};
+  if (nums.some(([a, b]) => a === b)) return {err: t('eTie')};
+  return {score: nums.length === 1 ? nums[0] : nums};
+}
+
+async function saveRow(row){
+  const st = row.querySelector('.st'), info = st.querySelector('.info'), btn = st.querySelector('[data-save]');
+  const r = readScore(row);
+  if (r.err) { info.className = 'info err'; info.textContent = r.err; return; }
+  btn.disabled = true; info.className = 'info'; info.textContent = t('saving');
+  try {
+    const m = await call('/rest/v1/rpc/set_match', {method: 'POST', auth: true,
+      body: {p_date: day, p_group: group, p_round: +row.dataset.r, p_court: +row.dataset.c, p_score: r.score}});
+    const g = ev().groups[group], i = g.matches.findIndex(x => x.round === m.round && x.court === m.court);
+    if (i >= 0) g.matches[i] = m;
+    row.classList.remove('dirty'); btn.hidden = true;
+    const rules = g.rules, gs = m.games || (m.score ? [m.score] : []);
+    const bad = gs.some(([a, b]) => !validScore(a, b, rules));
+    info.className = bad ? 'info warn' : 'info saved';
+    info.textContent = bad ? t('warnRules')(formatLabel(rules)) : gs.length ? t('saved') : t('noScore');
+  } catch (e) {
+    btn.disabled = false;
+    if (e.expired || e.status === 401) { saveSession(null); show('login'); $('#loginMsg').className = 'msg err'; $('#loginMsg').textContent = t('expired'); return; }
+    info.className = 'info err';
+    info.textContent = /not_admin/.test(e.message) ? t('notAdmin') : e.message;
+  }
+}
+
+async function enter(){
+  try {
+    await call('/rest/v1/rpc/is_admin', {method: 'POST', auth: true, body: {}}).then(ok => { if (ok !== true) throw Object.assign(new Error(t('notAdmin')), {notAdmin: true}); });
+    await loadEvenings();
+    show('app'); render();
+  } catch (e) {
+    if (e.net) { $('#fatal').textContent = e.message; show(session ? 'app' : 'login'); return; }
+    if (e.notAdmin) await logout();
+    else saveSession(null);
+    show('login'); $('#loginMsg').className = 'msg err'; $('#loginMsg').textContent = e.expired ? t('expired') : e.message;
+  }
+}
+
+async function logout(){
+  if (session) { try { await call('/auth/v1/logout', {method: 'POST', auth: true}); } catch (e) {} }
+  saveSession(null); show('login');
+}
+
+// ---------- события ----------
+document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.lang; store.set('ulsans-lang', lang); render(); };
+$('#login').onsubmit = async e => {
+  e.preventDefault(); const msg = $('#loginMsg'); msg.className = 'msg'; msg.textContent = '…';
+  try {
+    const j = await call('/auth/v1/token?grant_type=password', {method: 'POST', body: {email: $('#email').value.trim(), password: $('#password').value}});
+    saveSession(fromAuth(j)); $('#password').value = ''; msg.textContent = ''; await enter();
+  } catch (err) { msg.className = 'msg err'; msg.textContent = err.net ? err.message : t('badLogin'); }
+};
+$('#logout').onclick = logout;
+$('#pwOpen').onclick = () => { $('#pw').hidden = false; $('#pwMsg').textContent = ''; $('#pw1').focus(); };
+$('#pwClose').onclick = () => { $('#pw').hidden = true; };
+$('#pw').onsubmit = async e => {
+  e.preventDefault(); const msg = $('#pwMsg'), a = $('#pw1').value, b = $('#pw2').value;
+  msg.className = 'msg err';
+  if (a.length < 8) { msg.textContent = t('pwShort'); return; }
+  if (a !== b) { msg.textContent = t('pwMismatch'); return; }
+  try { await call('/auth/v1/user', {method: 'PUT', auth: true, body: {password: a}});
+    msg.className = 'msg ok'; msg.textContent = t('pwDone'); $('#pw1').value = $('#pw2').value = ''; }
+  catch (err) { msg.textContent = err.message; }
+};
+$('#evening').onchange = e => { day = e.target.value; if (!ev().groups[group]) group = Object.keys(ev().groups)[0]; render(); };
+$('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group = b.dataset.g; render(); } };
+$('#rounds').addEventListener('input', e => { const row = e.target.closest('.m'); if (!row) return;
+  row.classList.add('dirty'); const st = row.querySelector('.st'); st.querySelector('[data-save]').hidden = false; st.querySelector('[data-save]').disabled = false;
+  const info = st.querySelector('.info'); info.className = 'info'; info.textContent = ''; });
+$('#rounds').addEventListener('click', e => { const b = e.target.closest('[data-save]'); if (b) saveRow(b.closest('.m')); });
+$('#rounds').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); saveRow(e.target.closest('.m')); } });
+// несохранённые счета — предупредить при уходе со страницы
+window.addEventListener('beforeunload', e => { if (document.querySelector('.m.dirty')) { e.preventDefault(); e.returnValue = ''; } });
+
+applyLang();
+if (session) enter(); else show('login');
+}
+</script>
+</body>
+</html>
