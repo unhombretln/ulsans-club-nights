@@ -175,7 +175,8 @@ const t = k => T[lang][k];
 // ---------- короткие имена, как на сайте: «Aleksandr Po.» ----------
 let SHORT = {};
 const splitName = n => { const s = String(n).trim().split(/\s+/); return [s[0], s.slice(1).join(' ')]; };
-const cutSur = (sur, k) => { if (sur.length <= k + 1) return sur; // «Ho», «Aun» — короткую фамилию пишем целиком let c = sur.slice(0, k); if (/[-\s.]$/.test(c)) c = sur.slice(0, k + 1); return c.length >= sur.length ? sur : c + '.'; };
+// короткую фамилию («Ho», «Aun») пишем целиком
+const cutSur = (sur, k) => { if (sur.length <= k + 1) return sur; let c = sur.slice(0, k); if (/[-\s.]$/.test(c)) c = sur.slice(0, k + 1); return c.length >= sur.length ? sur : c + '.'; };
 function buildShort(names){
   SHORT = {}; const byFirst = {};
   new Set(names).forEach(n => { const [f, s] = splitName(n); (byFirst[f] ||= []).push([n, s]); });
