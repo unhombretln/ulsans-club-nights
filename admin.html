@@ -266,7 +266,7 @@ function render(){
   const byRound = {};
   g.matches.forEach(m => (byRound[m.round] ||= []).push(m));
   $('#rounds').innerHTML = Object.keys(byRound).sort((a, b) => a - b).map(rn => `<div class="round"><h3>${t('round')} ${esc(rn)}</h3>` +
-    byRound[rn].sort((a, b) => a.court - b.court).map(m => {
+    byRound[rn].map(m => {
       const gs = m.games || (m.score ? [m.score] : []), cnt = Math.max(n, gs.length);
       const inputs = Array.from({length: cnt}, (_, k) => { const s = gs[k] || ['', ''];
         const lbl = cnt > 1 ? ` ${t('game')} ${k + 1}` : '';
