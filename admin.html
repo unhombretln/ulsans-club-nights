@@ -15,7 +15,8 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d111a);--ink:light-dark(#141a26,#e9edf5);--mute:light-dark(#5d6577,#98a1b3);
 --line:light-dark(#e1e5ec,#252c3a);--panel:light-dark(#f5f7fa,#141a26);--field:light-dark(#ffffff,#0d111a);
---court:light-dark(#173f86,#10295a);--acc:#d9232d;--good:light-dark(#17874a,#2fb36a);--warn:light-dark(#a35a00,#ffc266);--bad:light-dark(#b4232b,#ff7a80);--blue:light-dark(#1c4fae,#7fa6f0)}
+--court:light-dark(#173f86,#10295a);--acc:#d9232d;--good:light-dark(#17874a,#2fb36a);--warn:light-dark(#a35a00,#ffc266);--bad:light-dark(#b4232b,#ff7a80);--blue:light-dark(#1c4fae,#7fa6f0);
+--gold:light-dark(#b8860b,#f5c542);--silver:light-dark(#7d8794,#9fb0c6);--bronze:light-dark(#a0602a,#e09a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -69,6 +70,21 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
 .st .btn{padding:6px 16px;min-height:36px;font-size:15px}
 .st .saved{color:var(--good)}.st .err{color:var(--bad)}.st .warn{color:var(--warn)}
 .m.dirty{background:light-dark(#fff7e6,#2a2210);margin:0 -10px;padding-inline:10px;border-radius:8px}
+.final{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 6px;margin:0 0 20px}
+.final h2{margin:0 0 8px}
+.final table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.final th{font-size:13px;font-weight:600;color:var(--mute);text-align:right;padding:4px 6px;border-bottom:2px solid var(--line)}
+.final th.l{text-align:left}
+.final td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.final tr:last-child td{border-bottom:0}
+.final td.pair{text-align:left;white-space:normal;font-weight:600;line-height:1.2}
+.final td.pair .names span{display:block}
+.final .pn{display:flex;align-items:center}
+.final .place{font:700 22px "Barlow Condensed",sans-serif;text-align:center;width:34px}
+.final .place.p1{color:var(--gold)}.final .place.p2{color:var(--silver)}.final .place.p3{color:var(--bronze)}
+.final .big{font:700 20px "Barlow Condensed",sans-serif}
+.final .pos{color:var(--blue)}.final .neg{color:var(--mute)}
+.final.pending .place,.final.pending .big{color:var(--mute)}
 [hidden]{display:none!important}
 @media(max-width:600px){
  .tabs{width:100%}.tab{flex:1 1 0;padding:10px 6px 8px;font-size:19px;text-align:center}
@@ -121,6 +137,7 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
   </form>
 
   <section id="app" hidden>
+   <div class="final" id="final"><h2 id="finalTitle"></h2><table id="table"></table></div>
    <p class="fmt" id="fmt"></p>
    <p class="sub" data-t="howTo"></p>
    <div id="rounds"></div>
@@ -129,6 +146,7 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
  </div>
 </main>
 
+<script src="standings.js"></script>
 <script>
 {
 const SB = 'https://gocywuujcqhyznfesbnj.supabase.co', SB_KEY = 'sb_publishable_oVU6g7gDxzSQUbYg_rva6A_JEBMyP53';
@@ -146,7 +164,7 @@ const T = {
   warnRules:r => `⚠ Не по правилам формата (${r}) — проверь. Сохранено как вписано.`,
   badLogin:'Неверный имейл или пароль', notAdmin:'Этот имейл не в списке администраторов.', netErr:'Нет связи с сервером. Проверь интернет и попробуй ещё раз.',
   expired:'Сессия истекла — войди снова.', pwMismatch:'Пароли не совпадают', pwShort:'Пароль короче 8 символов', pwDone:'Пароль изменён ✓',
-  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`, format:'Формат', loadErr:'Не удалось загрузить вечера: '},
+  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`, format:'Формат', finalT:'Итоги', pair:'Пара', winsShort:'Поб.', points:'Очки', loadErr:'Не удалось загрузить вечера: '},
  et: {title:'Tulemuste sisestamine', signedIn:'Sisse logitud:', openSite:'Ava leht', changePw:'Muuda parooli', logout:'Logi välja',
   evening:'Õhtu', group:'Grupp', loginTitle:'Administraatori sisselogimine', loginSub:'E-post ja parool, mille andis lehe administraator.',
   email:'E-post', password:'Parool', signIn:'Logi sisse', newPw:'Uus parool (vähemalt 8 märki)', newPw2:'Uus parool uuesti', save:'Salvesta', cancel:'Tühista',
@@ -156,7 +174,7 @@ const T = {
   warnRules:r => `⚠ Ei vasta formaadile (${r}) — kontrolli. Salvestatud nii, nagu sisestati.`,
   badLogin:'Vale e-post või parool', notAdmin:'Seda e-posti pole administraatorite nimekirjas.', netErr:'Serveriga ühendus puudub. Kontrolli internetti ja proovi uuesti.',
   expired:'Seanss aegus — logi uuesti sisse.', pwMismatch:'Paroolid ei ühti', pwShort:'Parool on lühem kui 8 märki', pwDone:'Parool muudetud ✓',
-  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`, format:'Formaat', loadErr:'Õhtute laadimine ebaõnnestus: '},
+  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`, format:'Formaat', finalT:'Tulemused', pair:'Paar', winsShort:'Võite', points:'Punktid', loadErr:'Õhtute laadimine ebaõnnestus: '},
  en: {title:'Score entry', signedIn:'Signed in:', openSite:'Open site', changePw:'Change password', logout:'Sign out',
   evening:'Night', group:'Group', loginTitle:'Admin sign-in', loginSub:'The email and password you got from the site administrator.',
   email:'Email', password:'Password', signIn:'Sign in', newPw:'New password (at least 8 characters)', newPw2:'New password again', save:'Save', cancel:'Cancel',
@@ -166,7 +184,7 @@ const T = {
   warnRules:r => `⚠ Doesn't fit the format (${r}) — please check. Saved as entered.`,
   badLogin:'Wrong email or password', notAdmin:'This email is not on the admin list.', netErr:'No connection to the server. Check the internet and try again.',
   expired:'Session expired — please sign in again.', pwMismatch:'Passwords do not match', pwShort:'Password is shorter than 8 characters', pwDone:'Password changed ✓',
-  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`, format:'Format', loadErr:'Could not load nights: '},
+  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`, format:'Format', finalT:'Results', pair:'Pair', winsShort:'Wins', points:'Points', loadErr:'Could not load nights: '},
 };
 const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s; const n = (navigator.language || '').slice(0, 2); return T[n] ? n : 'en'; };
 let lang = pickLang();
@@ -263,6 +281,7 @@ function render(){
   const g = e.groups[group], n = (g.rules && g.rules.games) || 1;
   const fl = formatLabel(g.rules);
   $('#fmt').textContent = fl ? `${t('format')}: ${fl}` : '';
+  renderFinal();
   const byRound = {};
   g.matches.forEach(m => (byRound[m.round] ||= []).push(m));
   $('#rounds').innerHTML = Object.keys(byRound).sort((a, b) => a - b).map(rn => `<div class="round"><h3>${t('round')} ${esc(rn)}</h3>` +
@@ -278,6 +297,23 @@ function render(){
         <span class="side r">${names(g.pairs[m.p2])}${sw(g.pairs[m.p2])}</span>
         <div class="st"><button class="btn" type="button" data-save hidden>${esc(t('save'))}</button><span class="info">${gs.length ? '' : esc(t('noScore'))}</span></div></div>`;
     }).join('') + '</div>').join('');
+}
+
+// итоговая таблица группы — те же места, что на сайте (standings.js); только просмотр, например для скриншота
+function renderFinal(){
+  const g = ev().groups[group];
+  // для старых вечеров без листа с играми (noSheet) — таблица организатора, как на сайте
+  const rows = g.noSheet ? g.pairs.map((p, i) => ({i, p, w:g.official[i].wins, pf:g.official[i].pf, pa:g.official[i].pa,
+      d:g.official[i].pf - g.official[i].pa, place:g.official[i].place})).sort((x, y) => x.place - y.place)
+    : rankPairs(g, (r, k, n) => n > 1 ? `${t('round')} ${r}, ${t('game')} ${k + 1}` : `${t('round')} ${r}`);
+  const started = g.noSheet || g.matches.some(m => m.games || m.score);
+  $('#final').classList.toggle('pending', !started);
+  $('#finalTitle').textContent = `${t('finalT')} · ${dateLabel(day)} · ${t('group')} ${group}`;
+  $('#table').innerHTML = `<tr><th>#</th><th class="l">${esc(t('pair'))}</th><th>${esc(t('winsShort'))}</th><th>${esc(t('points'))}</th><th>±</th></tr>` +
+    rows.map(r => { const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
+      return `<tr><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td>
+        <td class="pair"><div class="pn">${sw(r.p)}<span class="names">${names(r.p)}</span></div></td>
+        <td class="big">${started ? r.w : '–'}</td><td>${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`; }).join('');
 }
 
 // счёт из полей матча: null (стереть), [a,b] или [[a,b],…]; при ошибке — текст ошибки
@@ -303,7 +339,7 @@ async function saveRow(row){
       body: {p_date: day, p_group: group, p_round: +row.dataset.r, p_court: +row.dataset.c, p_score: r.score}});
     const g = ev().groups[group], i = g.matches.findIndex(x => x.round === m.round && x.court === m.court);
     if (i >= 0) g.matches[i] = m;
-    row.classList.remove('dirty'); btn.hidden = true;
+    row.classList.remove('dirty'); btn.hidden = true; renderFinal();
     const rules = g.rules, gs = m.games || (m.score ? [m.score] : []);
     const bad = gs.some(([a, b]) => !validScore(a, b, rules));
     info.className = bad ? 'info warn' : 'info saved';
