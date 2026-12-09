@@ -174,7 +174,8 @@ const t = k => T[lang][k];
 
 // ---------- короткие имена, как на сайте: «Aleksandr Po.» ----------
 let SHORT = {};
-const splitName = n => { const s = String(n).trim().split(/\s+/); return [s[0], s.slice(1).join(' ')]; };
+// фамилия — последнее слово: «Rithin M Joy» → «Rithin Joy» (среднее имя или инициал пропускаем)
+const splitName = n => { const s = String(n).trim().split(/\s+/); return [s[0], s.length > 1 ? s[s.length - 1] : '']; };
 // короткую фамилию («Ho», «Aun») пишем целиком
 const cutSur = (sur, k) => { if (sur.length <= k + 1) return sur; let c = sur.slice(0, k); if (/[-\s.]$/.test(c)) c = sur.slice(0, k + 1); return c.length >= sur.length ? sur : c + '.'; };
 function buildShort(names){

@@ -265,7 +265,8 @@ let players = {rules: []}, all = null;
 // Если у двух игроков с одним именем фамилии начинаются одинаково — берём 3 буквы и больше, пока не станут разными.
 // В данных имена остаются полными; полное имя видно во всплывающей подсказке.
 let SHORT = {};
-const splitName = n => { const s = String(n).trim().split(/\s+/); return [s[0], s.slice(1).join(' ')]; };
+// фамилия — последнее слово: «Rithin M Joy» → «Rithin Joy» (среднее имя или инициал пропускаем)
+const splitName = n => { const s = String(n).trim().split(/\s+/); return [s[0], s.length > 1 ? s[s.length - 1] : '']; };
 const cutSur = (sur, k) => { if (sur.length <= k + 1) return sur; // «Ho», «Aun» — короткую фамилию пишем целиком
   let c = sur.slice(0, k); if (/[-\s.]$/.test(c)) c = sur.slice(0, k + 1); // «J-Sarõi» → «J-S.»
   return c.length >= sur.length ? sur : c + '.'; };
