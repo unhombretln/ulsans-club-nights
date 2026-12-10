@@ -402,7 +402,7 @@ function suggest(inp){
   const box = inp.parentElement.querySelector('.sugg'); if (!box) return;
   const q = ULSImport.skel(inp.value).split(' ').filter(Boolean), extra = SUG_EXTRA[inp.dataset.sugg] || [];
   const hit = n => { const w = ULSImport.skel(n).split(' '); return q.every(x => w.some(y => y.startsWith(x))); };
-  const list = [...new Set([...extra, ...knownNames()])].filter(n => n !== inp.value && (q.length ? hit(n) : extra.includes(n))).slice(0, 8);
+  const list = [...new Set([...extra, ...knownNames()])].filter(n => n !== inp.value && (q.length ? hit(n) : extra.includes(n))).slice(0, 40);
   box.innerHTML = list.map(n => `<button type="button" data-pick="${esc(n)}">${esc(n)}</button>`).join('');
   box.hidden = !list.length;
 }
