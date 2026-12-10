@@ -85,6 +85,18 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
 .final .big{font:700 20px "Barlow Condensed",sans-serif}
 .final .pos{color:var(--blue)}.final .neg{color:var(--mute)}
 .final.pending .place,.final.pending .big{color:var(--mute)}
+.pairs{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:0 0 20px}
+.pairs summary{font:700 22px "Barlow Condensed",sans-serif;cursor:pointer;padding:4px 0;min-height:36px}
+.pairs .sub{margin:4px 0 8px}
+.pr{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.pr .sw{margin-top:7px}
+.pr .pls{flex:1;display:flex;flex-direction:column;gap:6px}
+.pl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-weight:600}
+.pl .edit{font:600 14px Barlow,sans-serif;color:var(--blue);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pl input{font:500 16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);flex:1 1 200px}
+.pl .btn{padding:6px 14px;min-height:38px;font-size:15px}
+.pl .info{flex-basis:100%;font-size:14px}
+.pl .info.err{color:var(--bad)}.pl .info.saved{color:var(--good)}.pl .info.warn{color:var(--warn)}
 [hidden]{display:none!important}
 @media(max-width:600px){
  .tabs{width:100%}.tab{flex:1 1 0;padding:10px 6px 8px;font-size:19px;text-align:center}
@@ -138,6 +150,8 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
 
   <section id="app" hidden>
    <div class="final" id="final"><h2 id="finalTitle"></h2><table id="table"></table></div>
+   <details class="pairs" id="pairsBox"><summary data-t="pairsT"></summary><p class="sub" data-t="pairsHint"></p><div id="pairs"></div></details>
+   <datalist id="known"></datalist>
    <p class="fmt" id="fmt"></p>
    <p class="sub" data-t="howTo"></p>
    <div id="rounds"></div>
@@ -164,7 +178,7 @@ const T = {
   warnRules:r => `⚠ Не по правилам формата (${r}) — проверь. Сохранено как вписано.`,
   badLogin:'Неверный имейл или пароль', notAdmin:'Этот имейл не в списке администраторов.', netErr:'Нет связи с сервером. Проверь интернет и попробуй ещё раз.',
   expired:'Сессия истекла — войди снова.', pwMismatch:'Пароли не совпадают', pwShort:'Пароль короче 8 символов', pwDone:'Пароль изменён ✓',
-  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`, format:'Формат', finalT:'Итоги', pair:'Пара', winsShort:'Поб.', points:'Очки', loadErr:'Не удалось загрузить вечера: '},
+  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`, format:'Формат', pairsT:'Состав пар — заменить игрока', pairsHint:'Если игрок не пришёл, замени его здесь. Расписание и счета пары остаются. Начни вводить имя — появятся подсказки из уже известных игроков.', edit:'Заменить', newName:'Новое имя: такого игрока раньше не было. Проверь написание (имя и фамилия полностью).', eDup:'Этот игрок уже есть в этом вечере.', eName:'Имя: от 2 до 60 символов, без спецсимволов.', saveFirst:'Сначала сохрани введённые счета.', replaced:'Заменено ✓', finalT:'Итоги', pair:'Пара', winsShort:'Поб.', points:'Очки', loadErr:'Не удалось загрузить вечера: '},
  et: {title:'Tulemuste sisestamine', signedIn:'Sisse logitud:', openSite:'Ava leht', changePw:'Muuda parooli', logout:'Logi välja',
   evening:'Õhtu', group:'Grupp', loginTitle:'Administraatori sisselogimine', loginSub:'E-post ja parool, mille andis lehe administraator.',
   email:'E-post', password:'Parool', signIn:'Logi sisse', newPw:'Uus parool (vähemalt 8 märki)', newPw2:'Uus parool uuesti', save:'Salvesta', cancel:'Tühista',
@@ -174,7 +188,7 @@ const T = {
   warnRules:r => `⚠ Ei vasta formaadile (${r}) — kontrolli. Salvestatud nii, nagu sisestati.`,
   badLogin:'Vale e-post või parool', notAdmin:'Seda e-posti pole administraatorite nimekirjas.', netErr:'Serveriga ühendus puudub. Kontrolli internetti ja proovi uuesti.',
   expired:'Seanss aegus — logi uuesti sisse.', pwMismatch:'Paroolid ei ühti', pwShort:'Parool on lühem kui 8 märki', pwDone:'Parool muudetud ✓',
-  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`, format:'Formaat', finalT:'Tulemused', pair:'Paar', winsShort:'Võite', points:'Punktid', loadErr:'Õhtute laadimine ebaõnnestus: '},
+  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`, format:'Formaat', pairsT:'Paaride koosseis — mängija vahetus', pairsHint:'Kui mängija ei tulnud, vaheta ta siin. Paari ajakava ja tulemused jäävad alles. Hakka nime sisestama — tulevad soovitused tuntud mängijatest.', edit:'Vaheta', newName:'Uus nimi: sellist mängijat varem polnud. Kontrolli kirjapilti (ees- ja perekonnanimi täielikult).', eDup:'See mängija on juba selles õhtus.', eName:'Nimi: 2 kuni 60 märki, ilma erimärkideta.', saveFirst:'Salvesta enne sisestatud tulemused.', replaced:'Vahetatud ✓', finalT:'Tulemused', pair:'Paar', winsShort:'Võite', points:'Punktid', loadErr:'Õhtute laadimine ebaõnnestus: '},
  en: {title:'Score entry', signedIn:'Signed in:', openSite:'Open site', changePw:'Change password', logout:'Sign out',
   evening:'Night', group:'Group', loginTitle:'Admin sign-in', loginSub:'The email and password you got from the site administrator.',
   email:'Email', password:'Password', signIn:'Sign in', newPw:'New password (at least 8 characters)', newPw2:'New password again', save:'Save', cancel:'Cancel',
@@ -184,7 +198,7 @@ const T = {
   warnRules:r => `⚠ Doesn't fit the format (${r}) — please check. Saved as entered.`,
   badLogin:'Wrong email or password', notAdmin:'This email is not on the admin list.', netErr:'No connection to the server. Check the internet and try again.',
   expired:'Session expired — please sign in again.', pwMismatch:'Passwords do not match', pwShort:'Password is shorter than 8 characters', pwDone:'Password changed ✓',
-  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`, format:'Format', finalT:'Results', pair:'Pair', winsShort:'Wins', points:'Points', loadErr:'Could not load nights: '},
+  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`, format:'Format', pairsT:'Pairs — replace a player', pairsHint:'If a player did not come, replace them here. The pair\'s schedule and scores stay. Start typing a name to get suggestions from known players.', edit:'Replace', newName:'New name: no player with this name before. Check the spelling (full first and last name).', eDup:'This player is already in this night.', eName:'Name: 2 to 60 characters, no special characters.', saveFirst:'Save the scores you entered first.', replaced:'Replaced ✓', finalT:'Results', pair:'Pair', winsShort:'Wins', points:'Points', loadErr:'Could not load nights: '},
 };
 const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s; const n = (navigator.language || '').slice(0, 2); return T[n] ? n : 'en'; };
 let lang = pickLang();
@@ -281,7 +295,7 @@ function render(){
   const g = e.groups[group], n = (g.rules && g.rules.games) || 1;
   const fl = formatLabel(g.rules);
   $('#fmt').textContent = fl ? `${t('format')}: ${fl}` : '';
-  renderFinal();
+  renderFinal(); renderPairs();
   const byRound = {};
   g.matches.forEach(m => (byRound[m.round] ||= []).push(m));
   $('#rounds').innerHTML = Object.keys(byRound).sort((a, b) => a - b).map(rn => `<div class="round"><h3>${t('round')} ${esc(rn)}</h3>` +
@@ -314,6 +328,48 @@ function renderFinal(){
       return `<tr><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td>
         <td class="pair"><div class="pn">${sw(r.p)}<span class="names">${names(r.p)}</span></div></td>
         <td class="big">${started ? r.w : '–'}</td><td>${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`; }).join('');
+}
+
+// ---------- состав пар: замена игрока (функция set_player в базе) ----------
+const knownNames = () => [...new Set(all.flatMap(x => Object.values(x.data.groups).flatMap(g => g.pairs.flatMap(p => p.players))))]
+  .sort((a, b) => a.localeCompare(b));
+function renderPairs(){
+  const g = ev().groups[group];
+  $('#known').innerHTML = knownNames().map(n => `<option value="${esc(n)}">`).join('');
+  $('#pairs').innerHTML = g.pairs.map((p, i) => `<div class="pr">${sw(p)}<div class="pls">` +
+    p.players.map((n, k) => `<div class="pl" data-p="${i}" data-k="${k}"><span title="${esc(n)}">${esc(n)}</span>
+      <button type="button" class="edit" data-edit>${esc(t('edit'))}</button></div>`).join('') + '</div></div>').join('');
+}
+function openEdit(pl){
+  const g = ev().groups[group], cur = g.pairs[+pl.dataset.p].players[+pl.dataset.k];
+  pl.innerHTML = `<input type="text" list="known" autocomplete="off" maxlength="60" value="${esc(cur)}" aria-label="${esc(t('edit'))}">
+    <button class="btn" type="button" data-psave>${esc(t('save'))}</button><button class="btn ghost" type="button" data-pcancel>${esc(t('cancel'))}</button>
+    <span class="info"></span>`;
+  const inp = pl.querySelector('input'); inp.focus(); inp.select();
+}
+async function savePlayer(pl){
+  const info = pl.querySelector('.info'), inp = pl.querySelector('input'), btn = pl.querySelector('[data-psave]');
+  const name = inp.value.trim().replace(/\s+/g, ' ');
+  const g = ev().groups[group], i = +pl.dataset.p, k = +pl.dataset.k;
+  if (name === g.pairs[i].players[k]) { renderPairs(); return; }
+  if (name.length < 2 || name.length > 60 || /[<>{}"\\/]/.test(name)) { info.className = 'info err'; info.textContent = t('eName'); return; }
+  if (document.querySelector('.m.dirty')) { info.className = 'info err'; info.textContent = t('saveFirst'); return; }
+  const isNew = !knownNames().some(n => n.toLowerCase() === name.toLowerCase());
+  if (isNew && !pl.dataset.warned) { pl.dataset.warned = '1'; info.className = 'info warn'; info.textContent = t('newName'); return; }
+  btn.disabled = true; info.className = 'info'; info.textContent = t('saving');
+  try {
+    const p = await call('/rest/v1/rpc/set_player', {method: 'POST', auth: true, body: {p_date: day, p_group: group, p_pair: i, p_slot: k, p_name: name}});
+    g.pairs[i] = p;
+    buildShort(all.flatMap(x => Object.values(x.data.groups).flatMap(gr => gr.pairs.flatMap(pp => pp.players))));
+    render(); $('#pairsBox').open = true;
+    const done = document.querySelector(`.pl[data-p="${i}"][data-k="${k}"]`);
+    if (done) done.insertAdjacentHTML('beforeend', `<span class="info saved">${esc(t('replaced'))}</span>`);
+  } catch (e) {
+    btn.disabled = false;
+    if (e.expired || e.status === 401) { saveSession(null); show('login'); $('#loginMsg').className = 'msg err'; $('#loginMsg').textContent = t('expired'); return; }
+    info.className = 'info err';
+    info.textContent = /not_admin/.test(e.message) ? t('notAdmin') : /dup_player/.test(e.message) ? t('eDup') : /bad_name/.test(e.message) ? t('eName') : e.message;
+  }
 }
 
 // счёт из полей матча: null (стереть), [a,b] или [[a,b],…]; при ошибке — текст ошибки
@@ -396,6 +452,13 @@ $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group =
 $('#rounds').addEventListener('input', e => { const row = e.target.closest('.m'); if (!row) return;
   row.classList.add('dirty'); const st = row.querySelector('.st'); st.querySelector('[data-save]').hidden = false; st.querySelector('[data-save]').disabled = false;
   const info = st.querySelector('.info'); info.className = 'info'; info.textContent = ''; });
+$('#pairs').addEventListener('click', e => { const pl = e.target.closest('.pl'); if (!pl) return;
+  if (e.target.closest('[data-edit]')) openEdit(pl);
+  else if (e.target.closest('[data-pcancel]')) renderPairs();
+  else if (e.target.closest('[data-psave]')) savePlayer(pl); });
+$('#pairs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); savePlayer(e.target.closest('.pl')); }
+  if (e.key === 'Escape') renderPairs(); });
+$('#pairs').addEventListener('input', e => { const pl = e.target.closest('.pl'); if (pl) { delete pl.dataset.warned; const i = pl.querySelector('.info'); i.className = 'info'; i.textContent = ''; } });
 $('#rounds').addEventListener('click', e => { const b = e.target.closest('[data-save]'); if (b) saveRow(b.closest('.m')); });
 $('#rounds').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); saveRow(e.target.closest('.m')); } });
 // несохранённые счета — предупредить при уходе со страницы
