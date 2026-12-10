@@ -121,6 +121,13 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
 .badge.known{background:light-dark(#e3f4ea,#163322);color:var(--good)}.badge.new{background:light-dark(#fff1dc,#33260f);color:var(--warn)}.badge.choose{background:light-dark(#fde3e4,#3a1618);color:var(--bad)}
 .warns{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--warn)}.warns li.bad{color:var(--bad)}
 .btns{margin-top:6px}
+.sg{position:relative;display:block;flex:1 1 200px;min-width:0}
+.sg input{width:100%}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:30;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-height:min(50vh,300px);overflow:auto}
+.sugg button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Barlow,sans-serif;cursor:pointer}
+.sugg button:last-child{border-bottom:0}
+.sugg button:hover,.sugg button:focus{background:var(--panel);outline:0}
+.sugg button small{color:var(--mute);font-size:13px;margin-left:6px}
 [hidden]{display:none!important}
 @media(max-width:600px){
  .tabs{width:100%}.tab{flex:1 1 0;padding:10px 6px 8px;font-size:19px;text-align:center}
@@ -195,7 +202,6 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
   <section id="app" hidden>
    <div class="final" id="final"><h2 id="finalTitle"></h2><table id="table"></table></div>
    <details class="pairs" id="pairsBox"><summary data-t="pairsT"></summary><p class="sub" data-t="pairsHint"></p><div id="pairs"></div></details>
-   <datalist id="known"></datalist>
    <p class="fmt" id="fmt"></p>
    <p class="sub" data-t="howTo"></p>
    <div id="rounds"></div>
@@ -303,7 +309,8 @@ let all = [], day = '', group = 'A';
 const ev = () => all.find(x => x.date === day).data;
 
 async function loadEvenings(){
-  all = await call('/rest/v1/evenings?select=date,data&order=date.desc');
+  const [evs, cfg] = await Promise.all([call('/rest/v1/evenings?select=date,data&order=date.desc'), call('/rest/v1/config?key=eq.players&select=data').catch(() => [])]);
+  all = evs; PLAYERS = (cfg && cfg[0] && cfg[0].data) || null;
   buildShort(all.flatMap(x => Object.values(x.data.groups).flatMap(g => g.pairs.flatMap(p => p.players))));
   if (!all.find(x => x.date === day)) {
     const today = new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Tallinn'}); // ГГГГ-ММ-ДД по Таллину
@@ -378,18 +385,39 @@ function renderFinal(){
 }
 
 // ---------- состав пар: замена игрока (функция set_player в базе) ----------
-const knownNames = () => [...new Set(all.flatMap(x => Object.values(x.data.groups).flatMap(g => g.pairs.flatMap(p => p.players))))]
-  .sort((a, b) => a.localeCompare(b));
+// известные игроки для подсказок: полные имена из справочника (config.players) и из вечеров.
+// Сокращения из первых вечеров («Aleksandr», «Aleksei P») не предлагаем — вместо них есть полные имена.
+let PLAYERS = null;
+const knownNames = () => {
+  const rules = (PLAYERS && PLAYERS.rules) || [], raw = new Set(rules.map(r => r.name));
+  const fromEv = all.flatMap(x => Object.values(x.data.groups).flatMap(g => g.pairs.flatMap(p => p.players)))
+    .filter(n => !raw.has(n) && n.trim().split(/\s+/).length >= 2 && !/\s\S\.?$/.test(n.trim()));
+  const list = [...new Set([...rules.map(r => r.id), ...fromEv])];
+  return list.filter(n => !list.some(m => m !== n && m.toLowerCase().startsWith(n.toLowerCase().replace(/\.$/, ''))))
+    .sort((x, y) => x.localeCompare(y));
+};
+// своя выпадашка с подсказками (стандартный datalist на Android показывается криво)
+const SUG_EXTRA = {};
+function suggest(inp){
+  const box = inp.parentElement.querySelector('.sugg'); if (!box) return;
+  const q = ULSImport.skel(inp.value).split(' ').filter(Boolean), extra = SUG_EXTRA[inp.dataset.sugg] || [];
+  const hit = n => { const w = ULSImport.skel(n).split(' '); return q.every(x => w.some(y => y.startsWith(x))); };
+  const list = [...new Set([...extra, ...knownNames()])].filter(n => n !== inp.value && (q.length ? hit(n) : extra.includes(n))).slice(0, 8);
+  box.innerHTML = list.map(n => `<button type="button" data-pick="${esc(n)}">${esc(n)}</button>`).join('');
+  box.hidden = !list.length;
+}
+const sugInput = (attrs, val, key, extra) => { SUG_EXTRA[key] = extra || [];
+  return `<span class="sg"><input type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="60" data-sugg="${esc(key)}" value="${esc(val)}" ${attrs}><div class="sugg" hidden></div></span>`; };
+
 function renderPairs(){
   const g = ev().groups[group];
-  $('#known').innerHTML = knownNames().map(n => `<option value="${esc(n)}">`).join('');
   $('#pairs').innerHTML = g.pairs.map((p, i) => `<div class="pr">${sw(p)}<div class="pls">` +
     p.players.map((n, k) => `<div class="pl" data-p="${i}" data-k="${k}"><span title="${esc(n)}">${esc(n)}</span>
       <button type="button" class="edit" data-edit>${esc(t('edit'))}</button></div>`).join('') + '</div></div>').join('');
 }
 function openEdit(pl){
   const g = ev().groups[group], cur = g.pairs[+pl.dataset.p].players[+pl.dataset.k];
-  pl.innerHTML = `<input type="text" list="known" autocomplete="off" maxlength="60" value="${esc(cur)}" aria-label="${esc(t('edit'))}">
+  pl.innerHTML = sugInput(`aria-label="${esc(t('edit'))}"`, cur, 'pl') + `
     <button class="btn" type="button" data-psave>${esc(t('save'))}</button><button class="btn ghost" type="button" data-pcancel>${esc(t('cancel'))}</button>
     <span class="info"></span>`;
   const inp = pl.querySelector('input'); inp.focus(); inp.select();
@@ -452,7 +480,7 @@ async function addFiles(files){
 // собрать вечер из источников; names — выбранные полные имена; возвращает {data, problems, warns}
 function buildImport(){
   const fb = ULSImport.parsePairList($('#impFb').value || '').pairs;
-  const known = [...new Set(all.flatMap(x => Object.values(x.data.groups).flatMap(g => g.pairs.flatMap(p => p.players))))];
+  const known = knownNames();
   const out = {date: $('#impDate').value, groups: {}}, problems = [], warns = [], rows = [];
   const letters = imp.srcs.map(s => s.letter);
   imp.srcs.forEach((s, si) => {
@@ -503,8 +531,7 @@ function renderImport(){
       b.rows.filter(x => x.si === si).map(x => { const nm = (imp.names[x.key] || '').trim(), st = !nm ? 'choose' : b.known.includes(nm) ? 'known' : 'new';
         const sw2 = g.pairs[+x.key.split('|')[1]];
         return `<div class="nm"><span class="sw" style="background:${esc(sw2 ? sw2.color : '#ccc')}"></span><span class="short">${esc(x.short)}</span>
-          <span><input type="text" list="impList${esc(x.key)}" data-name="${esc(x.key)}" value="${esc(imp.names[x.key] || '')}" autocomplete="off">
-          <datalist id="impList${esc(x.key)}">${[...new Set([...(x.r.options || []), ...b.known.filter(n => ULSImport.fits(n, x.short))])].map(n => `<option value="${esc(n)}">`).join('')}</datalist></span>
+          ${sugInput(`data-name="${esc(x.key)}"`, imp.names[x.key] || '', 'imp' + x.key, [...new Set([...(x.r.options || []), ...b.known.filter(n => ULSImport.fits(n, x.short))])])}
           <span class="fbn"><span class="badge ${st}">${esc(t(st === 'known' ? 'stKnown' : st === 'new' ? 'stNew' : 'stChoose'))}</span>${x.r.fb ? ` ${esc(t('fromFb'))} ${esc(x.r.fb)}` : ''}</span></div>`; }).join('') + '</div>';
   });
   const list = [...b.problems.map(p => `<li class="bad">${esc(p)}</li>`), ...b.warns.map(w => `<li>${esc(w)}</li>`)];
@@ -619,6 +646,15 @@ $('#pairs').addEventListener('click', e => { const pl = e.target.closest('.pl');
 $('#pairs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); savePlayer(e.target.closest('.pl')); }
   if (e.key === 'Escape') renderPairs(); });
 $('#pairs').addEventListener('input', e => { const pl = e.target.closest('.pl'); if (pl) { delete pl.dataset.warned; const i = pl.querySelector('.info'); i.className = 'info'; i.textContent = ''; } });
+document.addEventListener('input', e => { if (e.target.matches('input[data-sugg]')) suggest(e.target); });
+document.addEventListener('focusin', e => { if (e.target.matches('input[data-sugg]')) suggest(e.target); });
+document.addEventListener('focusout', e => { if (e.target.matches('input[data-sugg]')) { const box = e.target.parentElement.querySelector('.sugg');
+  setTimeout(() => { if (box && !box.contains(document.activeElement)) box.hidden = true; }, 200); } });
+document.addEventListener('pointerdown', e => { if (e.target.closest('.sugg button')) e.preventDefault(); }); // фокус остаётся в поле
+document.addEventListener('click', e => { const b = e.target.closest('.sugg button'); if (!b) return;
+  const sg = b.closest('.sg'), inp = sg.querySelector('input'), box = sg.querySelector('.sugg'); inp.value = b.dataset.pick;
+  inp.dispatchEvent(new Event('input', {bubbles: true})); inp.dispatchEvent(new Event('change', {bubbles: true}));
+  if (box.isConnected) box.hidden = true; });
 $('#impOpen').onclick = openImport;
 $('#impCancel').onclick = () => { imp = null; show('app'); render(); };
 $('#impDate').onchange = renderImport;
