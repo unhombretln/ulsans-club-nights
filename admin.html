@@ -97,6 +97,30 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
 .pl .btn{padding:6px 14px;min-height:38px;font-size:15px}
 .pl .info{flex-basis:100%;font-size:14px}
 .pl .info.err{color:var(--bad)}.pl .info.saved{color:var(--good)}.pl .info.warn{color:var(--warn)}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.step h3{font:700 21px "Barlow Condensed",sans-serif;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+.step h3 span:first-child{background:var(--acc);color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+#imp textarea,#imp input[type=date],#imp input[type=text],#imp input[type=number],#imp select.v{font:500 16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);width:100%;max-width:100%}
+#imp input[type=date]{max-width:220px}
+#imp textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+#imp .file{display:block;margin:8px 0;font-size:14px;font-weight:600}
+#imp .file input{font-size:14px}
+.src{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px;margin-top:8px}
+.src .x{color:var(--bad);background:none;border:0;cursor:pointer;font:600 14px Barlow,sans-serif;text-decoration:underline}
+.grp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 14px}
+.grp h3{font:700 22px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.grp .fmtrow{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;font-weight:600;margin:6px 0}
+.grp .fmtrow label{display:flex;align-items:center;gap:6px}
+#imp .grp input[type=number],#imp .grp select{width:72px;font:500 16px Barlow,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink)}
+.nm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.nm>span:nth-child(3){grid-column:1/-1}
+@media(min-width:700px){.nm{grid-template-columns:auto 150px minmax(0,1fr)}.nm>span:nth-child(3){grid-column:auto}}
+.nm .short{font-weight:600}
+.nm .fbn{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.badge.known{background:light-dark(#e3f4ea,#163322);color:var(--good)}.badge.new{background:light-dark(#fff1dc,#33260f);color:var(--warn)}.badge.choose{background:light-dark(#fde3e4,#3a1618);color:var(--bad)}
+.warns{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--warn)}.warns li.bad{color:var(--bad)}
+.btns{margin-top:6px}
 [hidden]{display:none!important}
 @media(max-width:600px){
  .tabs{width:100%}.tab{flex:1 1 0;padding:10px 6px 8px;font-size:19px;text-align:center}
@@ -117,6 +141,7 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
   <div class="who" id="who" hidden>
    <span><span data-t="signedIn"></span> <b id="whoEmail"></b></span>
    <a href="./" data-t="openSite"></a>
+   <button type="button" class="link" id="impOpen" data-t="impOpen"></button>
    <button type="button" class="link" id="pwOpen" data-t="changePw"></button>
    <button type="button" class="link" id="logout" data-t="logout"></button>
   </div>
@@ -148,6 +173,25 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
    <p class="msg" id="pwMsg" role="status"></p>
   </form>
 
+  <section id="imp" hidden>
+   <h2 data-t="impTitle"></h2>
+   <p class="sub" data-t="impSub"></p>
+   <div class="step"><h3><span>1</span> <span data-t="impDate"></span></h3><input type="date" id="impDate"></div>
+   <div class="step"><h3><span>2</span> <span data-t="impFb"></span></h3>
+    <p class="sub" data-t="impFbSub"></p>
+    <textarea id="impFb" rows="6" spellcheck="false"></textarea>
+    <label class="file"><span data-t="impFbFile"></span> <input type="file" id="impFbFile" accept=".txt,text/plain"></label></div>
+   <div class="step"><h3><span>3</span> <span data-t="impSched"></span></h3>
+    <p class="sub" data-t="impSchedSub"></p>
+    <label class="file"><span data-t="impFiles"></span> <input type="file" id="impFiles" accept=".xlsx,.csv,.txt" multiple></label>
+    <p class="sub" data-t="impPasteSub"></p>
+    <textarea id="impPaste" rows="3" spellcheck="false"></textarea>
+    <div id="impSrc"></div></div>
+   <div id="impOut"></div>
+   <p class="btns"><button class="btn" type="button" id="impSave" disabled data-t="impSave"></button> <button class="btn ghost" type="button" id="impCancel" data-t="cancel"></button></p>
+   <p class="msg" id="impMsg" role="status"></p>
+  </section>
+
   <section id="app" hidden>
    <div class="final" id="final"><h2 id="finalTitle"></h2><table id="table"></table></div>
    <details class="pairs" id="pairsBox"><summary data-t="pairsT"></summary><p class="sub" data-t="pairsHint"></p><div id="pairs"></div></details>
@@ -161,6 +205,7 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
 </main>
 
 <script src="standings.js"></script>
+<script src="admin-import.js"></script>
 <script>
 {
 const SB = 'https://gocywuujcqhyznfesbnj.supabase.co', SB_KEY = 'sb_publishable_oVU6g7gDxzSQUbYg_rva6A_JEBMyP53';
@@ -178,7 +223,7 @@ const T = {
   warnRules:r => `⚠ Не по правилам формата (${r}) — проверь. Сохранено как вписано.`,
   badLogin:'Неверный имейл или пароль', notAdmin:'Этот имейл не в списке администраторов.', netErr:'Нет связи с сервером. Проверь интернет и попробуй ещё раз.',
   expired:'Сессия истекла — войди снова.', pwMismatch:'Пароли не совпадают', pwShort:'Пароль короче 8 символов', pwDone:'Пароль изменён ✓',
-  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`, format:'Формат', pairsT:'Состав пар — заменить игрока', pairsHint:'Если игрок не пришёл, замени его здесь. Расписание и счета пары остаются. Начни вводить имя — появятся подсказки из уже известных игроков.', edit:'Заменить', newName:'Новое имя: такого игрока раньше не было. Проверь написание (имя и фамилия полностью).', eDup:'Этот игрок уже есть в этом вечере.', eName:'Имя: от 2 до 60 символов, без спецсимволов.', saveFirst:'Сначала сохрани введённые счета.', replaced:'Заменено ✓', finalT:'Итоги', pair:'Пара', winsShort:'Поб.', points:'Очки', loadErr:'Не удалось загрузить вечера: '},
+  g1:'1 игра', gN:n => `${n} игры в матче`, to:t => `до ${t}`, max:(a,b) => `максимум ${a}:${b}`, format:'Формат', impOpen:'Загрузить новый вечер', impTitle:'Загрузка вечера', impSub:'Шаги 1–3, затем проверь предпросмотр внизу и нажми «Сохранить вечер». Ничего не сохраняется, пока не нажмёшь кнопку.', impDate:'Дата вечера', impFb:'Список пар из Facebook', impFbSub:'Скопируй список пар из ивента (с буквами групп A / B у игроков) и вставь сюда. Можно и текстовым файлом.', impFbFile:'или файл .txt:', impSched:'Расписание групп', impSchedSub:'Загрузи файлы Excel (.xlsx) с расписанием — по файлу на группу, можно сразу несколько.', impFiles:'Файлы Excel:', impPasteSub:'Или открой таблицу в Excel, выдели её целиком вместе с шапкой («MAX 15-16», буква группы, «1 Game»), скопируй и вставь сюда — по одной группе за раз.', impSave:'Сохранить вечер', impGroup:'Группа', impPairs:'пар', impRounds:'раундов', impMatches:'матчей', impGames:'Игр в матче', impTarget:'До', impCap:'Максимум', impNames:'Имена', stKnown:'известный игрок', stNew:'новый игрок', stChoose:'выбери', fromFb:'в Facebook:', impRemove:'убрать', impPasted:'вставка', wOnePlayer:'раунд {r}, корт {c}: в паре один игрок', wHalfScore:'раунд {r}, корт {c}: заполнен только один счёт', wTwice:'раунд {r}: пара играет дважды', wCourt:'раунд {r}: корт {c} занят дважды', wMet:'пары встречаются больше одного раза', wNoName:'не у всех игроков выбрано имя', wDup:'игрок {n} стоит в вечере дважды', wFbMissing:'в Facebook нет пары {p} (группа {g})', wFbExtra:'пара из Facebook не найдена в расписании: {p}', wNoLetter:'не видна буква группы — выбери вручную', wSameLetter:'две таблицы с одной буквой группы {g}', wExists:'Вечер {d} уже есть на сайте. При сохранении он будет заменён (старая версия сохранится в резервной копии).', wExistsScores:' В нём уже внесено счетов: {n} — после замены останутся только счета из файла.', eFile:'Не удалось прочитать файл {f}: ', eXls:'это старый формат .xls — сохрани файл в Excel как .xlsx и загрузи снова', eRounds:'не найдена строка «Round 1»', eZip:'это не файл .xlsx', impDone:'Вечер сохранён ✓', eExists:'Такой вечер уже есть — обнови страницу и попробуй снова.', eBad:'База не приняла данные: ', impNeed:'Добавь расписание хотя бы одной группы.', pairsT:'Состав пар — заменить игрока', pairsHint:'Если игрок не пришёл, замени его здесь. Расписание и счета пары остаются. Начни вводить имя — появятся подсказки из уже известных игроков.', edit:'Заменить', newName:'Новое имя: такого игрока раньше не было. Проверь написание (имя и фамилия полностью).', eDup:'Этот игрок уже есть в этом вечере.', eName:'Имя: от 2 до 60 символов, без спецсимволов.', saveFirst:'Сначала сохрани введённые счета.', replaced:'Заменено ✓', finalT:'Итоги', pair:'Пара', winsShort:'Поб.', points:'Очки', loadErr:'Не удалось загрузить вечера: '},
  et: {title:'Tulemuste sisestamine', signedIn:'Sisse logitud:', openSite:'Ava leht', changePw:'Muuda parooli', logout:'Logi välja',
   evening:'Õhtu', group:'Grupp', loginTitle:'Administraatori sisselogimine', loginSub:'E-post ja parool, mille andis lehe administraator.',
   email:'E-post', password:'Parool', signIn:'Logi sisse', newPw:'Uus parool (vähemalt 8 märki)', newPw2:'Uus parool uuesti', save:'Salvesta', cancel:'Tühista',
@@ -188,7 +233,7 @@ const T = {
   warnRules:r => `⚠ Ei vasta formaadile (${r}) — kontrolli. Salvestatud nii, nagu sisestati.`,
   badLogin:'Vale e-post või parool', notAdmin:'Seda e-posti pole administraatorite nimekirjas.', netErr:'Serveriga ühendus puudub. Kontrolli internetti ja proovi uuesti.',
   expired:'Seanss aegus — logi uuesti sisse.', pwMismatch:'Paroolid ei ühti', pwShort:'Parool on lühem kui 8 märki', pwDone:'Parool muudetud ✓',
-  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`, format:'Formaat', pairsT:'Paaride koosseis — mängija vahetus', pairsHint:'Kui mängija ei tulnud, vaheta ta siin. Paari ajakava ja tulemused jäävad alles. Hakka nime sisestama — tulevad soovitused tuntud mängijatest.', edit:'Vaheta', newName:'Uus nimi: sellist mängijat varem polnud. Kontrolli kirjapilti (ees- ja perekonnanimi täielikult).', eDup:'See mängija on juba selles õhtus.', eName:'Nimi: 2 kuni 60 märki, ilma erimärkideta.', saveFirst:'Salvesta enne sisestatud tulemused.', replaced:'Vahetatud ✓', finalT:'Tulemused', pair:'Paar', winsShort:'Võite', points:'Punktid', loadErr:'Õhtute laadimine ebaõnnestus: '},
+  g1:'1 geim', gN:n => `${n} geimi matšis`, to:t => `${t} punktini`, max:(a,b) => `maksimaalselt ${a}:${b}`, format:'Formaat', impOpen:'Laadi uus õhtu', impTitle:'Õhtu laadimine', impSub:'Sammud 1–3, siis kontrolli all eelvaadet ja vajuta «Salvesta õhtu». Midagi ei salvestata enne nupu vajutamist.', impDate:'Õhtu kuupäev', impFb:'Paaride nimekiri Facebookist', impFbSub:'Kopeeri ürituse paaride nimekiri (mängijate juures gruppide tähed A / B) ja kleebi siia. Võib ka tekstifailina.', impFbFile:'või fail .txt:', impSched:'Gruppide ajakava', impSchedSub:'Laadi Exceli failid (.xlsx) ajakavaga — iga grupi kohta üks fail, võib mitu korraga.', impFiles:'Exceli failid:', impPasteSub:'Või ava tabel Excelis, vali see tervikuna koos päisega («MAX 15-16», grupi täht, «1 Game»), kopeeri ja kleebi siia — üks grupp korraga.', impSave:'Salvesta õhtu', impGroup:'Grupp', impPairs:'paari', impRounds:'vooru', impMatches:'matši', impGames:'Geime matšis', impTarget:'Kuni', impCap:'Maksimaalselt', impNames:'Nimed', stKnown:'tuntud mängija', stNew:'uus mängija', stChoose:'vali', fromFb:'Facebookis:', impRemove:'eemalda', impPasted:'kleebitud', wOnePlayer:'voor {r}, väljak {c}: paaris üks mängija', wHalfScore:'voor {r}, väljak {c}: täidetud ainult üks tulemus', wTwice:'voor {r}: paar mängib kaks korda', wCourt:'voor {r}: väljak {c} on kaks korda', wMet:'paarid kohtuvad rohkem kui korra', wNoName:'kõigil mängijatel pole nime valitud', wDup:'mängija {n} on õhtus kaks korda', wFbMissing:'Facebookis pole paari {p} (grupp {g})', wFbExtra:'Facebooki paari ei leitud ajakavast: {p}', wNoLetter:'grupi täht pole näha — vali käsitsi', wSameLetter:'kaks tabelit sama grupi tähega {g}', wExists:'Õhtu {d} on juba lehel. Salvestamisel see asendatakse (vana versioon jääb varukoopiasse).', wExistsScores:' Selles on juba tulemusi: {n} — pärast asendamist jäävad ainult failis olevad tulemused.', eFile:'Faili {f} ei õnnestunud lugeda: ', eXls:'see on vana .xls formaat — salvesta fail Excelis .xlsx-ina ja laadi uuesti', eRounds:'rida «Round 1» puudub', eZip:'see pole .xlsx fail', impDone:'Õhtu salvestatud ✓', eExists:'Selline õhtu on juba olemas — värskenda lehte ja proovi uuesti.', eBad:'Andmebaas ei võtnud andmeid vastu: ', impNeed:'Lisa vähemalt ühe grupi ajakava.', pairsT:'Paaride koosseis — mängija vahetus', pairsHint:'Kui mängija ei tulnud, vaheta ta siin. Paari ajakava ja tulemused jäävad alles. Hakka nime sisestama — tulevad soovitused tuntud mängijatest.', edit:'Vaheta', newName:'Uus nimi: sellist mängijat varem polnud. Kontrolli kirjapilti (ees- ja perekonnanimi täielikult).', eDup:'See mängija on juba selles õhtus.', eName:'Nimi: 2 kuni 60 märki, ilma erimärkideta.', saveFirst:'Salvesta enne sisestatud tulemused.', replaced:'Vahetatud ✓', finalT:'Tulemused', pair:'Paar', winsShort:'Võite', points:'Punktid', loadErr:'Õhtute laadimine ebaõnnestus: '},
  en: {title:'Score entry', signedIn:'Signed in:', openSite:'Open site', changePw:'Change password', logout:'Sign out',
   evening:'Night', group:'Group', loginTitle:'Admin sign-in', loginSub:'The email and password you got from the site administrator.',
   email:'Email', password:'Password', signIn:'Sign in', newPw:'New password (at least 8 characters)', newPw2:'New password again', save:'Save', cancel:'Cancel',
@@ -198,7 +243,7 @@ const T = {
   warnRules:r => `⚠ Doesn't fit the format (${r}) — please check. Saved as entered.`,
   badLogin:'Wrong email or password', notAdmin:'This email is not on the admin list.', netErr:'No connection to the server. Check the internet and try again.',
   expired:'Session expired — please sign in again.', pwMismatch:'Passwords do not match', pwShort:'Password is shorter than 8 characters', pwDone:'Password changed ✓',
-  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`, format:'Format', pairsT:'Pairs — replace a player', pairsHint:'If a player did not come, replace them here. The pair\'s schedule and scores stay. Start typing a name to get suggestions from known players.', edit:'Replace', newName:'New name: no player with this name before. Check the spelling (full first and last name).', eDup:'This player is already in this night.', eName:'Name: 2 to 60 characters, no special characters.', saveFirst:'Save the scores you entered first.', replaced:'Replaced ✓', finalT:'Results', pair:'Pair', winsShort:'Wins', points:'Points', loadErr:'Could not load nights: '},
+  g1:'1 game', gN:n => `${n} games per match`, to:t => `to ${t}`, max:(a,b) => `max ${a}:${b}`, format:'Format', impOpen:'Upload a new night', impTitle:'Upload a night', impSub:'Steps 1–3, then check the preview below and press “Save night”. Nothing is saved until you press the button.', impDate:'Date of the night', impFb:'Pair list from Facebook', impFbSub:'Copy the pair list from the event (with group letters A / B next to the players) and paste it here. A text file works too.', impFbFile:'or a .txt file:', impSched:'Group schedules', impSchedSub:'Upload the Excel files (.xlsx) with the schedule — one file per group, several at once is fine.', impFiles:'Excel files:', impPasteSub:'Or open the table in Excel, select all of it including the header (“MAX 15-16”, group letter, “1 Game”), copy and paste it here — one group at a time.', impSave:'Save night', impGroup:'Group', impPairs:'pairs', impRounds:'rounds', impMatches:'matches', impGames:'Games per match', impTarget:'To', impCap:'Max', impNames:'Names', stKnown:'known player', stNew:'new player', stChoose:'choose', fromFb:'on Facebook:', impRemove:'remove', impPasted:'pasted', wOnePlayer:'round {r}, court {c}: one player in a pair', wHalfScore:'round {r}, court {c}: only one score filled in', wTwice:'round {r}: a pair plays twice', wCourt:'round {r}: court {c} used twice', wMet:'pairs meet more than once', wNoName:'not every player has a name chosen', wDup:'player {n} appears twice in the night', wFbMissing:'pair {p} is not in the Facebook list (group {g})', wFbExtra:'Facebook pair not found in the schedule: {p}', wNoLetter:'group letter not visible — choose it', wSameLetter:'two tables with the same group letter {g}', wExists:'Night {d} is already on the site. Saving will replace it (the old version is kept as a backup).', wExistsScores:' It already has {n} scores — after replacing, only the scores from the file remain.', eFile:'Could not read file {f}: ', eXls:'this is the old .xls format — save the file in Excel as .xlsx and upload again', eRounds:'no “Round 1” row found', eZip:'this is not an .xlsx file', impDone:'Night saved ✓', eExists:'This night already exists — reload the page and try again.', eBad:'The database did not accept the data: ', impNeed:'Add the schedule of at least one group.', pairsT:'Pairs — replace a player', pairsHint:'If a player did not come, replace them here. The pair\'s schedule and scores stay. Start typing a name to get suggestions from known players.', edit:'Replace', newName:'New name: no player with this name before. Check the spelling (full first and last name).', eDup:'This player is already in this night.', eName:'Name: 2 to 60 characters, no special characters.', saveFirst:'Save the scores you entered first.', replaced:'Replaced ✓', finalT:'Results', pair:'Pair', winsShort:'Wins', points:'Points', loadErr:'Could not load nights: '},
 };
 const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s; const n = (navigator.language || '').slice(0, 2); return T[n] ? n : 'en'; };
 let lang = pickLang();
@@ -278,9 +323,11 @@ function applyLang(){
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
 }
 
-function show(view){ // 'login' | 'app'
+function show(view){ // 'login' | 'app' | 'imp'
   $('#login').hidden = view !== 'login';
-  $('#app').hidden = $('#pick').hidden = $('#who').hidden = view !== 'app';
+  $('#app').hidden = $('#pick').hidden = view !== 'app';
+  $('#who').hidden = view === 'login';
+  $('#imp').hidden = view !== 'imp';
   if (view !== 'app') $('#pw').hidden = true;
   if (session) $('#whoEmail').textContent = session.email;
 }
@@ -372,6 +419,119 @@ async function savePlayer(pl){
   }
 }
 
+// ---------- загрузка нового вечера: список из Facebook + расписание групп (файл .xlsx или вставка из Excel) ----------
+const fmtT = (k, o = {}) => t(k).replace(/\{(\w)\}/g, (_, x) => o[x] ?? '');
+let imp = null; // {srcs: [{name, sched, letter}], names: {'A|0|1': 'полное имя'}}
+const todayTallinn = () => new Date().toLocaleDateString('sv-SE', {timeZone: 'Europe/Tallinn'});
+function openImport(){
+  if (document.querySelector('.m.dirty')) { $('#fatal').textContent = t('saveFirst'); return; }
+  imp = {srcs: [], names: {}};
+  $('#impDate').value = todayTallinn(); $('#impFb').value = ''; $('#impPaste').value = ''; $('#impFiles').value = ''; $('#impFbFile').value = '';
+  $('#impMsg').textContent = ''; show('imp'); applyLang(); renderImport(); window.scrollTo(0, 0);
+}
+function addSrc(name, grid){
+  let sched;
+  try { sched = ULSImport.parseSchedule(grid); }
+  catch (e) { $('#impMsg').className = 'msg err'; $('#impMsg').textContent = fmtT('eFile', {f: name}) + (e.message === 'no_rounds' ? t('eRounds') : e.message); return; }
+  const used = imp.srcs.map(s => s.letter);
+  const letter = sched.letter || ['A', 'B', 'C', 'D'].find(l => !used.includes(l));
+  imp.srcs.push({name, sched, letter, guessed: !sched.letter});
+  imp.srcs.sort((x, y) => x.letter.localeCompare(y.letter));
+}
+async function addFiles(files){
+  $('#impMsg').textContent = '';
+  for (const f of files) {
+    try {
+      if (/\.xls$/i.test(f.name)) throw new Error(t('eXls'));
+      if (/\.(csv|txt)$/i.test(f.name)) { const txt = await f.text(); addSrc(f.name, ULSImport.gridFromText(txt.includes('\t') ? txt : txt.replace(/;/g, '\t').replace(/,/g, '\t'))); continue; }
+      addSrc(f.name, await ULSImport.gridFromXlsx(await f.arrayBuffer()));
+    } catch (e) { $('#impMsg').className = 'msg err'; $('#impMsg').textContent = fmtT('eFile', {f: f.name}) + (/zip/.test(e.message) || e.message === 'not_xlsx' ? t('eZip') : e.message); }
+  }
+  renderImport();
+}
+// собрать вечер из источников; names — выбранные полные имена; возвращает {data, problems, warns}
+function buildImport(){
+  const fb = ULSImport.parsePairList($('#impFb').value || '').pairs;
+  const known = [...new Set(all.flatMap(x => Object.values(x.data.groups).flatMap(g => g.pairs.flatMap(p => p.players))))];
+  const out = {date: $('#impDate').value, groups: {}}, problems = [], warns = [], rows = [];
+  const letters = imp.srcs.map(s => s.letter);
+  imp.srcs.forEach((s, si) => {
+    const g = s.letter, fbG = fb.filter(p => p.group === g || !p.group).flatMap(p => p.players);
+    if (letters.indexOf(g) !== si) problems.push(fmtT('wSameLetter', {g}));
+    const pairs = s.sched.pairs.map((p, i) => ({color: p.color, players: p.short.map((sh, k) => {
+      const key = `${si}|${i}|${k}`, r = ULSImport.resolveName(sh, known, fbG);
+      if (!(key in imp.names)) imp.names[key] = r.name;
+      rows.push({key, g, short: sh, r, si});
+      return imp.names[key].trim().replace(/\s+/g, ' ');
+    })}));
+    const matches = s.sched.matches.map(m => { const x = {round: m.round, court: m.court, p1: m.p1, p2: m.p2};
+      if (m.score) x.score = m.score; if (m.games) x.games = m.games; return x; });
+    out.groups[g] = {pairs, matches, rules: {...s.sched.rules}};
+    s.sched.warnings.forEach(w => warns.push(`${t('impGroup')} ${g}: ` + ({onePlayer: fmtT('wOnePlayer', {r: w.round, c: w.court}), halfScore: fmtT('wHalfScore', {r: w.round, c: w.court}),
+      twiceInRound: fmtT('wTwice', {r: w.round}), courtTwice: fmtT('wCourt', {r: w.round, c: w.court}), metTwice: t('wMet')})[w.k]));
+    // сверка с Facebook: каждая пара расписания есть в списке и наоборот
+    const fbPairs = fb.filter(p => p.group === g);
+    if (fbPairs.length) {
+      const sh = s.sched.pairs.map(p => p.short);
+      pairs.forEach((p, i) => { if (p.players.some(n => !n)) return;
+        if (!fbPairs.some(f => ULSImport.pairMatches(f.players, p.players, sh[i])))
+          warns.push(`${t('impGroup')} ${g}: ` + fmtT('wFbMissing', {p: p.players.join(' / '), g})); });
+      fbPairs.forEach(f => { if (!pairs.some((p, i) => ULSImport.pairMatches(f.players, p.players, sh[i])))
+        warns.push(`${t('impGroup')} ${g}: ` + fmtT('wFbExtra', {p: f.players.join(' / ')})); });
+    }
+  });
+  const flat = Object.values(out.groups).flatMap(g => g.pairs.flatMap(p => p.players));
+  if (flat.some(n => n.length < 2)) problems.push(t('wNoName'));
+  const seen = {}; flat.forEach(n => { const k = n.toLowerCase(); if (n && seen[k]) problems.push(fmtT('wDup', {n})); seen[k] = 1; });
+  return {data: out, problems: [...new Set(problems)], warns, rows, known};
+}
+function renderImport(){
+  if (!imp) return;
+  $('#impSrc').innerHTML = imp.srcs.map((s, i) => `<div class="src"><b>${esc(t('impGroup'))} ${esc(s.letter)}</b><span>${esc(s.name)}</span>
+    <button type="button" class="x" data-rm="${i}">${esc(t('impRemove'))}</button></div>`).join('');
+  if (!imp.srcs.length) { $('#impOut').innerHTML = ''; $('#impSave').disabled = true; return; }
+  const b = buildImport(), ex = all.find(x => x.date === b.data.date);
+  let html = '';
+  imp.srcs.forEach((s, si) => {
+    const g = b.data.groups[s.letter] || {pairs: [], matches: []}, R = new Set(s.sched.matches.map(m => m.round)).size, r = s.sched.rules;
+    html += `<div class="grp"><h3>${esc(t('impGroup'))} <select data-letter="${si}">${['A','B','C','D','E','F'].map(l => `<option${l === s.letter ? ' selected' : ''}>${l}</option>`).join('')}</select></h3>
+      <p class="sub">${s.sched.pairs.length} ${esc(t('impPairs'))} · ${R} ${esc(t('impRounds'))} · ${s.sched.matches.length} ${esc(t('impMatches'))}${s.guessed ? ` · <span style="color:var(--warn)">${esc(t('wNoLetter'))}</span>` : ''}</p>
+      <div class="fmtrow"><label>${esc(t('impGames'))} <input type="number" min="1" max="5" value="${r.games || 1}" data-rule="games" data-si="${si}"></label>
+       <label>${esc(t('impTarget'))} <input type="number" min="1" max="99" value="${r.target ?? ''}" data-rule="target" data-si="${si}"></label>
+       <label>${esc(t('impCap'))} <input type="number" min="1" max="99" value="${r.cap ?? ''}" data-rule="cap" data-si="${si}"></label></div>
+      <h3 style="font-size:18px;margin-top:10px">${esc(t('impNames'))}</h3>` +
+      b.rows.filter(x => x.si === si).map(x => { const nm = (imp.names[x.key] || '').trim(), st = !nm ? 'choose' : b.known.includes(nm) ? 'known' : 'new';
+        const sw2 = g.pairs[+x.key.split('|')[1]];
+        return `<div class="nm"><span class="sw" style="background:${esc(sw2 ? sw2.color : '#ccc')}"></span><span class="short">${esc(x.short)}</span>
+          <span><input type="text" list="impList${esc(x.key)}" data-name="${esc(x.key)}" value="${esc(imp.names[x.key] || '')}" autocomplete="off">
+          <datalist id="impList${esc(x.key)}">${[...new Set([...(x.r.options || []), ...b.known.filter(n => ULSImport.fits(n, x.short))])].map(n => `<option value="${esc(n)}">`).join('')}</datalist></span>
+          <span class="fbn"><span class="badge ${st}">${esc(t(st === 'known' ? 'stKnown' : st === 'new' ? 'stNew' : 'stChoose'))}</span>${x.r.fb ? ` ${esc(t('fromFb'))} ${esc(x.r.fb)}` : ''}</span></div>`; }).join('') + '</div>';
+  });
+  const list = [...b.problems.map(p => `<li class="bad">${esc(p)}</li>`), ...b.warns.map(w => `<li>${esc(w)}</li>`)];
+  if (ex) { const n = Object.values(ex.data.groups).flatMap(g => g.matches).filter(m => m.score || m.games).length;
+    list.unshift(`<li class="bad">${esc(fmtT('wExists', {d: dateLabel(ex.date)}) + (n ? fmtT('wExistsScores', {n}) : ''))}</li>`); }
+  html += list.length ? `<ul class="warns">${list.join('')}</ul>` : '';
+  $('#impOut').innerHTML = html;
+  $('#impSave').disabled = b.problems.length > 0 || !/^\d{4}-\d{2}-\d{2}$/.test(b.data.date);
+}
+async function saveImport(){
+  const b = buildImport(); if (b.problems.length) { renderImport(); return; }
+  if (!Object.keys(b.data.groups).length) { $('#impMsg').className = 'msg err'; $('#impMsg').textContent = t('impNeed'); return; }
+  const ex = all.some(x => x.date === b.data.date);
+  $('#impSave').disabled = true; $('#impMsg').className = 'msg'; $('#impMsg').textContent = t('saving');
+  try {
+    await call('/rest/v1/rpc/save_evening', {method: 'POST', auth: true, body: {p_date: b.data.date, p_data: b.data, p_replace: ex}});
+    day = b.data.date; group = Object.keys(b.data.groups)[0]; imp = null;
+    await loadEvenings(); day = b.data.date; show('app'); render();
+    $('#fatal').className = 'msg ok'; $('#fatal').textContent = t('impDone'); setTimeout(() => { $('#fatal').textContent = ''; $('#fatal').className = 'msg err'; }, 6000);
+  } catch (e) {
+    $('#impSave').disabled = false;
+    if (e.expired || e.status === 401) { saveSession(null); show('login'); $('#loginMsg').className = 'msg err'; $('#loginMsg').textContent = t('expired'); return; }
+    $('#impMsg').className = 'msg err';
+    $('#impMsg').textContent = /not_admin/.test(e.message) ? t('notAdmin') : /exists/.test(e.message) ? t('eExists') : /dup_player/.test(e.message) ? fmtT('wDup', {n: e.message.split(':').pop()}) : t('eBad') + e.message;
+  }
+}
+
 // счёт из полей матча: null (стереть), [a,b] или [[a,b],…]; при ошибке — текст ошибки
 function readScore(row){
   const games = [...row.querySelectorAll('.g')].map(g => [...g.querySelectorAll('input')].map(i => i.value.trim()));
@@ -459,6 +619,24 @@ $('#pairs').addEventListener('click', e => { const pl = e.target.closest('.pl');
 $('#pairs').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); savePlayer(e.target.closest('.pl')); }
   if (e.key === 'Escape') renderPairs(); });
 $('#pairs').addEventListener('input', e => { const pl = e.target.closest('.pl'); if (pl) { delete pl.dataset.warned; const i = pl.querySelector('.info'); i.className = 'info'; i.textContent = ''; } });
+$('#impOpen').onclick = openImport;
+$('#impCancel').onclick = () => { imp = null; show('app'); render(); };
+$('#impDate').onchange = renderImport;
+$('#impFb').addEventListener('input', () => { if (imp) { imp.names = {}; renderImport(); } });
+$('#impFbFile').onchange = async e => { const f = e.target.files[0]; if (f) { $('#impFb').value = await f.text(); imp.names = {}; renderImport(); } };
+$('#impFiles').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+$('#impPaste').addEventListener('paste', e => {
+  const html = e.clipboardData && e.clipboardData.getData('text/html'), txt = e.clipboardData && e.clipboardData.getData('text/plain');
+  if (!html && !txt) return; e.preventDefault();
+  const grid = html && /<table/i.test(html) ? ULSImport.gridFromHtml(html, h => new DOMParser().parseFromString(h, 'text/html')) : ULSImport.gridFromText(txt || '');
+  $('#impMsg').textContent = ''; addSrc(t('impPasted') + ' ' + (imp.srcs.length + 1), grid); $('#impPaste').value = ''; renderImport(); });
+$('#impSrc').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return;
+  imp.srcs.splice(+b.dataset.rm, 1); imp.names = {}; renderImport(); });
+$('#impOut').addEventListener('change', e => { const el = e.target;
+  if (el.dataset.letter !== undefined) { imp.srcs[+el.dataset.letter].letter = el.value; imp.srcs[+el.dataset.letter].guessed = false; imp.names = {}; renderImport(); }
+  else if (el.dataset.rule) { const s = imp.srcs[+el.dataset.si]; s.sched.rules[el.dataset.rule] = el.value === '' ? null : +el.value; renderImport(); }
+  else if (el.dataset.name) { imp.names[el.dataset.name] = el.value; renderImport(); } });
+$('#impSave').onclick = saveImport;
 $('#rounds').addEventListener('click', e => { const b = e.target.closest('[data-save]'); if (b) saveRow(b.closest('.m')); });
 $('#rounds').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); saveRow(e.target.closest('.m')); } });
 // несохранённые счета — предупредить при уходе со страницы
