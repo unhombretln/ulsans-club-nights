@@ -1,5 +1,5 @@
 // Service worker: сначала сеть (свежие результаты), без сети — последняя сохранённая версия.
-const CACHE = 'ulsans-v13';
+const CACHE = 'ulsans-v14';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['/', '/index.html', '/standings.js', '/header.jpg', '/jersey.svg', '/manifest.json', '/icon-192.png'])));
   self.skipWaiting();

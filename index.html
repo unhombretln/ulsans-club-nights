@@ -627,11 +627,11 @@ let absentTo = '';
 function renderAbsent(){
   const show = !!(myPlayer && ev && !me());
   $('#absent').hidden = !show; if (!show) return;
-  $('#absentTxt').textContent = t('absent').replace('{n}', short(myPlayer));
+  $('#absentTxt').textContent = t('absent').replace('{n}', myPlayer);
   const t0 = Date.parse(evDay), days = list.filter(playedOn);
   absentTo = days.sort((a, b) => Math.abs(Date.parse(a) - t0) - Math.abs(Date.parse(b) - t0))[0] || '';
   $('#absentGo').hidden = !absentTo;
-  if (absentTo) $('#absentGo').textContent = t('absentGo').replace('{d}', dateLabel(absentTo)).replace('{n}', short(myPlayer));
+  if (absentTo) $('#absentGo').textContent = t('absentGo').replace('{d}', dateLabel(absentTo)).replace('{n}', myPlayer);
 }
 
 function fillMine(){
