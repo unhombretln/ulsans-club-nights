@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice"><g mask="url(#m2)">
+<g>
+ <polygon points="290,0 400,0 400,90 330,60" fill="#2d6be0" opacity=".35"/>
+ <polygon points="230,120 330,95 300,190" fill="#1f4fb8" opacity=".45"/>
+ <polygon points="330,110 400,140 400,260 350,240" fill="#3a7bf0" opacity=".25"/>
+ <polygon points="170,200 260,205 220,260" fill="#c8323a" opacity=".22"/>
+ <polygon points="250,20 300,0 280,70" fill="#e04a4a" opacity=".2"/>
+</g>
+<g fill="none" stroke-linejoin="miter" stroke-linecap="round">
+ <polyline points="250,-10 175,120 330,95" stroke="#ff5a4e" stroke-width="3"/>
+ <polyline points="420,40 300,170 240,110 205,280" stroke="#ff5a4e" stroke-width="2.5"/>
+ <polyline points="140,230 260,205 310,300" stroke="#ff5a4e" stroke-width="2.5" opacity=".85"/>
+ <polyline points="200,0 290,60 225,190 400,150" stroke="#6fa8ff" stroke-width="2" opacity=".9"/>
+ <polyline points="330,-10 370,110 270,240" stroke="#6fa8ff" stroke-width="2" opacity=".7"/>
+ <polyline points="160,60 240,40 210,150" stroke="#6fa8ff" stroke-width="1.5" opacity=".55"/>
+ <polyline points="350,200 420,250" stroke="#ff5a4e" stroke-width="2" opacity=".7"/>
+</g></g><defs><linearGradient id="f2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="m2"><rect width="400" height="260" fill="url(#f2)"/></mask></defs></svg>
