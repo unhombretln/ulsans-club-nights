@@ -136,14 +136,18 @@ section+section{margin-top:34px}
 .names.full span{display:block}
 th.wn{position:relative;min-width:2ch}
 th.wn span{position:absolute;right:8px;bottom:6px}
-.strip{display:flex;gap:3px;margin:6px 0 0 20px}
-.strip i{display:block;width:12px;height:7px;border-radius:2px;background:light-dark(#c3c9d6,#3d4659)}
+.strip{display:flex;gap:0;margin:6px 0 0 18px}
+.strip i{display:block;width:17px;height:9px;border-radius:2px;background:light-dark(#c3c9d6,#3d4659)}
 .strip i.w{background:var(--good)}
 .strip i.n{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.strip b{display:flex;gap:1px}
-.strip.multi{gap:5px}
-.strip.multi i{width:7px}
-@media(max-width:600px){.strip{margin-left:18px}.names.full span{white-space:nowrap}th.wn span{right:3px;bottom:7px}}
+.strip .rq{display:flex;gap:1px;padding:10px 1.5px;margin:-10px 0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.strip .rq:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.m{scroll-margin-top:90px}
+.m.flash{animation:flash 1.8s ease-out}
+@keyframes flash{0%,40%{background:var(--me);box-shadow:0 0 0 2px var(--acc)}100%{background:transparent;box-shadow:0 0 0 2px transparent}}
+.strip.multi .rq{padding-inline:2px}
+.strip.multi i{width:8px}
+@media(max-width:600px){.strip{margin-left:16px}.names.full span{white-space:nowrap}th.wn span{right:3px;bottom:7px}}
 @media(max-width:379px){th,td{padding:7px 2px}.place{width:22px}.wl{--wl:48px}}
 </style>
 </head>
@@ -326,10 +330,10 @@ function standings(g){
 }
 
 // квадратики под парой: по одному на раунд; если в матче несколько игр — маленькие квадратики, сгруппированные по раундам
-const strip = gs => { if (!gs.length) return '';
+const strip = (gs, p) => { if (!gs.length) return '';
   const byR = []; gs.forEach(x => { const k = byR.findIndex(y => y.r === x.r); k >= 0 ? byR[k].g.push(x) : byR.push({r: x.r, g: [x]}); });
   const multi = byR.some(y => y.g.length > 1);
-  return `<div class="strip${multi ? ' multi' : ''}">${byR.map(y => `<b>${y.g.map(x => `<i class="${x.todo ? 'n' : x.won ? 'w' : 'l'}"></i>`).join('')}</b>`).join('')}</div>`; };
+  return `<div class="strip${multi ? ' multi' : ''}">${byR.map(y => `<button type="button" class="rq" data-r="${y.r}" data-p="${p}" title="${esc(t('round'))} ${y.r}" aria-label="${esc(t('round'))} ${y.r}">${y.g.map(x => `<i class="${x.todo ? 'n' : x.won ? 'w' : 'l'}"></i>`).join('')}</button>`).join('')}</div>`; };
 function renderTable(){
   const g = ev.groups[group], rows = standings(g);
   const R = g.matches.length ? Math.max(...g.matches.map(m => m.round)) : 0, my = myIdxIn(group);
@@ -346,7 +350,7 @@ function renderTable(){
     const lost = g.noSheet ? (g.pairs.length - 1) * ((g.rules && g.rules.games) || 1) - r.w : r.games.filter(x => !x.todo && !x.won).length;
     const todo = g.noSheet ? 0 : r.games.filter(x => x.todo).length;
     const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
-    return `<tr${meCls}><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names full">${r.p.players.map(n => `<span>${esc(n)}</span>`).join('')}</span></div>${strip(r.games)}</td><td class="big">${started ? r.w : '–'}</td><td class="ptc">${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`;
+    return `<tr${meCls}><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names full">${r.p.players.map(n => `<span>${esc(n)}</span>`).join('')}</span></div>${strip(r.games, r.i)}</td><td class="big">${started ? r.w : '–'}</td><td class="ptc">${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`;
   }).join('');
   const off = g.official, chk = $('#check');
   if (g.noSheet) { chk.className = 'ok wait'; chk.textContent = t('noSheet'); return; }
@@ -378,7 +382,7 @@ function renderRounds(){
       const meCls = m.p1 === myIdx || m.p2 === myIdx ? ' me' : '';
       const q = m.unsure ? `<sup class="q" title="${esc(t('unclear'))}">?</sup>` : '';
       const sc = gs ? gs.map(([x, y]) => `<span>${fmtGame(x, y)}</span>`).join('') + q : '–:–';
-      return `<div class="m${meCls}"><span class="court" title="${t('court')}">${esc(m.court)}</span>
+      return `<div class="m${meCls}" data-r="${m.round}" data-pp="${m.p1} ${m.p2}"><span class="court" title="${t('court')}">${esc(m.court)}</span>
         <span class="side${w1 ? ' won' : ''}">${sw(a)}<span class="names">${pairHtml(a)}</span></span>
         <span class="sc${gs && gs.length > 1 ? ' multi' : ''}">${sc}</span>
         <span class="side r${w2 ? ' won' : ''}">${sw(b)}<span class="names">${pairHtml(b)}</span></span></div>`;
@@ -528,6 +532,14 @@ $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group =
 $('#evening').onchange = e => loadEvening(e.target.value);
 $('#mine').onchange = e => { myPlayer = e.target.value; store.set('ulsans-player', myPlayer); const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
+// тап по квадратику раунда под парой — прокрутить к этому матчу в списке раундов и подсветить его
+$('#table').addEventListener('click', e => { const b = e.target.closest('.rq'); if (!b) return;
+  const find = () => [...document.querySelectorAll(`#rounds .m[data-r="${b.dataset.r}"]`)].find(m => m.dataset.pp.split(' ').includes(b.dataset.p));
+  let m = find();
+  if (!m && $('#only').checked) { $('#only').checked = false; renderRounds(); m = find(); }
+  if (!m) return;
+  m.scrollIntoView({behavior: 'smooth', block: 'center'});
+  m.classList.remove('flash'); void m.offsetWidth; m.classList.add('flash'); });
 
 // установка как приложения (PWA): service worker нужен браузеру, чтобы предложить «Установить»
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
