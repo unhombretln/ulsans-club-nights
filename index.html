@@ -187,6 +187,17 @@ th.wn span{position:absolute;right:8px;bottom:6px}
 .strip .rq{display:flex;gap:1px;padding:10px 1.5px;margin:-10px 0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .strip .rq:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .m{scroll-margin-top:90px}
+.m .names{min-width:0}.m>.s1,.m>.s2{display:none}.m .names.full span{overflow:hidden;text-overflow:ellipsis}
+/* на телефоне пары матча стоят друг под другом, счёт справа — чтобы влезали полные имена */
+@media(max-width:600px){
+ .m{grid-template-columns:24px minmax(0,1fr) auto;grid-template-areas:"c a s1" "c b s2";row-gap:6px}
+ .m>.sc{display:none!important}
+ .m>.s1,.m>.s2{display:flex;gap:10px;justify-content:flex-end;font:700 20px "Barlow Condensed",sans-serif;padding-left:6px}
+ .m>.s1{grid-area:s1}.m>.s2{grid-area:s2}
+ .m>.s1 i,.m>.s2 i{font-style:normal;min-width:20px;text-align:right}.m>.s1 i.w,.m>.s2 i.w{color:var(--good)}
+ .m>.court{grid-area:c}.m>.side{grid-area:a}.m>.side.r{grid-area:b;justify-content:flex-start;text-align:left}
+ .m>.side.r .sw{margin:0 8px 0 0;order:0}
+}
 .m.flash{animation:flash 1.8s ease-out}
 @keyframes flash{0%,40%{background:var(--me);box-shadow:0 0 0 2px var(--acc)}100%{background:transparent;box-shadow:0 0 0 2px transparent}}
 .strip.multi .rq{padding-inline:2px}
@@ -450,9 +461,10 @@ function renderRounds(){
       const q = m.unsure ? `<sup class="q" title="${esc(t('unclear'))}">?</sup>` : '';
       const sc = gs ? gs.map(([x, y]) => `<span>${fmtGame(x, y)}</span>`).join('') + q : '–:–';
       return `<div class="m${meCls}" data-r="${m.round}" data-pp="${m.p1} ${m.p2}"><span class="court" title="${t('court')}">${esc(m.court)}</span>
-        <span class="side${w1 ? ' won' : ''}">${sw(a)}<span class="names">${pairHtml(a)}</span></span>
+        <span class="side${w1 ? ' won' : ''}">${sw(a)}<span class="names full">${a.players.map(n => `<span>${esc(n)}</span>`).join('')}</span></span>
         <span class="sc${gs && gs.length > 1 ? ' multi' : ''}">${sc}</span>
-        <span class="side r${w2 ? ' won' : ''}">${sw(b)}<span class="names">${pairHtml(b)}</span></span></div>`;
+        <span class="side r${w2 ? ' won' : ''}">${sw(b)}<span class="names full">${b.players.map(n => `<span>${esc(n)}</span>`).join('')}</span></span>
+        <span class="s1">${gs ? gs.map(([x, y]) => `<i${x > y ? ' class="w"' : ''}>${x}</i>`).join('') + q : '–'}</span><span class="s2">${gs ? gs.map(([x, y]) => `<i${y > x ? ' class="w"' : ''}>${y}</i>`).join('') : '–'}</span></div>`;
     }).join('') + '</div>';
   }).join('');
 }
@@ -580,7 +592,7 @@ async function renderSeason(){
   const row = (r, place) => {
     const pct = Math.round(r.pct * 100), pg = r.pg.toFixed(1), pgS = r.pg > 0 ? `<span class="pos">+${pg}</span>` : `<span class="neg">${pg}</span>`;
     return `<tr${r.id === mid ? ' class="me"' : ''}><td class="place${place <= 3 ? ` p${place}` : ''}">${place}</td>
-      <td class="player">${nameHtml(r.id)}<span class="grp">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
+      <td class="player">${esc(r.id)}<span class="grp">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
       <td>${r.nights.size}</td><td>${r.w}–${r.l}</td><td class="hide-s">${r.w}</td>
       <td><span class="pct">${pct}%</span>${wlBar(r.w, r.l, 0)}</td><td class="hide-s">${pgS}</td></tr>`; };
   $('#rankedHead').textContent = t('ranked')(MIN_NIGHTS);
