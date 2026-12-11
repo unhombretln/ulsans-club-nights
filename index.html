@@ -133,6 +133,17 @@ section+section{margin-top:34px}
  select{min-width:0;width:100%}
  .controls label{flex:1 1 160px}
 }
+.names.full span{display:block}
+th.wn{position:relative;min-width:2ch}
+th.wn span{position:absolute;right:8px;bottom:6px}
+.strip{display:flex;gap:3px;margin:6px 0 0 20px}
+.strip i{display:block;width:12px;height:7px;border-radius:2px;background:light-dark(#c3c9d6,#3d4659)}
+.strip i.w{background:var(--good)}
+.strip i.n{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.strip b{display:flex;gap:1px}
+.strip.multi{gap:5px}
+.strip.multi i{width:7px}
+@media(max-width:600px){.strip{margin-left:18px}.names.full span{white-space:nowrap}th.wn span{right:3px;bottom:7px}}
 @media(max-width:379px){th,td{padding:7px 2px}.place{width:22px}.wl{--wl:48px}}
 </style>
 </head>
@@ -206,10 +217,10 @@ const T = {
   night:'Вечер', season:'Сезон', evening:'Вечер', iPlay:'Игрок', none:'— выбрать —', with:'с', group:'Группа',
   standings:'Итоговая таблица', format:'Формат', rounds:'Раунды', round:'Раунд', game:'игра', court:'Корт',
   howRank:'Место считается по победам, при равенстве побед — по разнице очков, затем по личной встрече. Если и это не решает — по максимально набранным очкам.',
-  legendNight:'В / П — полоска побед и поражений: зелёный — выигранные игры, оранжевый — проигранные. Поб. — выигранные игры. Очки — набрано–пропущено. ± — разница очков.',
+  legendNight:'Квадратики под парой — раунды по порядку: зелёный — победа, серый — поражение. Победы — выигранные игры. Очки — набрано–пропущено. ± — разница очков.',
   legendSeason:'Вечера — сколько вечеров сыграно. Игры — выиграно–проиграно. Победы — выигранные игры. % побед — доля выигранных игр. ± за игру — на сколько очков в среднем за игру игрок набирал больше (+) или меньше (−), чем соперники: например, +2.5 — в среднем на 2,5 очка за игру больше. На телефоне колонки «Победы» и «± за игру» видны, если повернуть экран.',
   perGameTip:'В среднем за игру: очков больше (+) или меньше (−), чем у соперников',
-  onlyMine:'Только матчи выбранного игрока', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Поб.', wins:'Победы',
+  onlyMine:'Только матчи выбранного игрока', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Победы', wins:'Победы',
   gamesWon:'Выигранные игры', points:'Очки', diff:'Разница очков', bye:'отдых', notPlayed:'ещё не сыгран', unclear:'На фото читается неоднозначно',
   noSheet:'Это таблица организатора: лист с играми этой группы не прислан.', noSheetRounds:'Лист с играми этой группы не прислан.',
   noScores:'Счета ещё не внесены — пока это расписание.', match:'✓ Совпадает с таблицей организатора',
@@ -223,10 +234,10 @@ const T = {
   night:'Õhtu', season:'Hooaeg', evening:'Õhtu', iPlay:'Mängija', none:'— vali —', with:'koos', group:'Grupp',
   standings:'Lõpptabel', format:'Formaat', rounds:'Voorud', round:'Voor', game:'geim', court:'Väljak',
   howRank:'Koht määratakse võitude järgi, võitude võrdsuse korral — punktide vahe järgi, seejärel omavahelise mängu järgi. Kui ka see ei otsusta — suurima kogutud punktide arvu järgi.',
-  legendNight:'V / K — võitude ja kaotuste riba: roheline — võidetud geimid, oranž — kaotatud. Võite — võidetud geimid. Punktid — tehtud–lastud. ± — punktide vahe.',
+  legendNight:'Ruudud paari all — voorud järjest: roheline — võit, hall — kaotus. Võidud — võidetud geimid. Punktid — tehtud–lastud. ± — punktide vahe.',
   legendSeason:'Õhtud — mitu õhtut mängitud. Geimid — võidetud–kaotatud. Võidud — võidetud geimid. Võidu % — võidetud geimide osakaal. ± geimi kohta — mitu punkti keskmiselt geimis tegi mängija vastastest rohkem (+) või vähem (−): näiteks +2.5 tähendab keskmiselt 2,5 punkti geimis rohkem. Telefonis on veerud «Võidud» ja «± geimi kohta» näha, kui ekraan rõhtsaks keerata.',
   perGameTip:'Keskmiselt geimis: punkte vastastest rohkem (+) või vähem (−)',
-  onlyMine:'Ainult valitud mängija mängud', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võite', wins:'Võidud',
+  onlyMine:'Ainult valitud mängija mängud', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võidud', wins:'Võidud',
   gamesWon:'Võidetud geimid', points:'Punktid', diff:'Punktide vahe', bye:'puhkab', notPlayed:'veel mängimata', unclear:'Fotol ebaselge',
   noSheet:'See on korraldaja tabel: selle grupi mängulehte pole saadetud.', noSheetRounds:'Selle grupi mängulehte pole saadetud.',
   noScores:'Tulemusi pole veel sisestatud — see on ajakava.', match:'✓ Ühtib korraldaja tabeliga',
@@ -240,10 +251,10 @@ const T = {
   night:'Night', season:'Season', evening:'Night', iPlay:'Player', none:'— choose —', with:'with', group:'Group',
   standings:'Standings', format:'Format', rounds:'Rounds', round:'Round', game:'game', court:'Court',
   howRank:'Ranked by wins; if wins are equal — by point difference, then head-to-head. If that still ties — by most points scored.',
-  legendNight:'W / L — bar of wins and losses: green — games won, orange — games lost. W — games won. Points — scored–conceded. ± — point difference.',
+  legendNight:'Squares under each pair — rounds in order: green — win, grey — loss. Wins — games won. Points — scored–conceded. ± — point difference.',
   legendSeason:'Nights — nights played. Games — won–lost. Wins — games won. Win % — share of games won. ± per game — how many points per game on average the player scored more (+) or fewer (−) than the opponents: e.g. +2.5 means 2.5 points per game more. On a phone, turn the screen sideways to see the “Wins” and “± per game” columns.',
   perGameTip:'Average per game: points scored more (+) or fewer (−) than the opponents',
-  onlyMine:"Only the selected player's matches", pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'W', wins:'Wins',
+  onlyMine:"Only the selected player's matches", pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'Wins', wins:'Wins',
   gamesWon:'Games won', points:'Points', diff:'Point difference', bye:'bye', notPlayed:'not played yet', unclear:'Unclear on the photo',
   noSheet:"This is the organizer's table: the score sheet for this group was not sent.", noSheetRounds:'The score sheet for this group was not sent.',
   noScores:'No scores yet — this is the schedule.', match:"✓ Matches the organizer's table",
@@ -314,6 +325,11 @@ function standings(g){
   return rankPairs(g, (r, k, n) => n > 1 ? `${t('round')} ${r}, ${t('game')} ${k + 1}` : `${t('round')} ${r}`);
 }
 
+// квадратики под парой: по одному на раунд; если в матче несколько игр — маленькие квадратики, сгруппированные по раундам
+const strip = gs => { if (!gs.length) return '';
+  const byR = []; gs.forEach(x => { const k = byR.findIndex(y => y.r === x.r); k >= 0 ? byR[k].g.push(x) : byR.push({r: x.r, g: [x]}); });
+  const multi = byR.some(y => y.g.length > 1);
+  return `<div class="strip${multi ? ' multi' : ''}">${byR.map(y => `<b>${y.g.map(x => `<i class="${x.todo ? 'n' : x.won ? 'w' : 'l'}"></i>`).join('')}</b>`).join('')}</div>`; };
 function renderTable(){
   const g = ev.groups[group], rows = standings(g);
   const R = g.matches.length ? Math.max(...g.matches.map(m => m.round)) : 0, my = myIdxIn(group);
@@ -321,7 +337,7 @@ function renderTable(){
   const multi = g.matches.some(m => (m.games || []).length > 1);
   const fl = formatLabel(g.rules) || g.format || '';
   $('#fmt').textContent = fl ? `${t('format')}: ${fl}` : '';
-  const head = `<tr><th>#</th><th class="l">${t('pair')}</th><th class="l" title="${t('wl')}">${t('wlShort')}</th><th title="${multi ? t('gamesWon') : t('wins')}">${t('winsShort')}</th><th>${t('points')}</th><th title="${t('diff')}">±</th></tr>`;
+  const head = `<tr><th>#</th><th class="l">${t('pair')}</th><th class="wn" title="${multi ? t('gamesWon') : t('wins')}"><span>${t('winsShort')}</span></th><th>${t('points')}</th><th title="${t('diff')}">±</th></tr>`;
   $('#table').classList.toggle('pending', !started);
   $('#table').innerHTML = head + rows.map(r => {
     const meCls = r.i === my ? ' class="me"' : '';
@@ -330,8 +346,7 @@ function renderTable(){
     const lost = g.noSheet ? (g.pairs.length - 1) * ((g.rules && g.rules.games) || 1) - r.w : r.games.filter(x => !x.todo && !x.won).length;
     const todo = g.noSheet ? 0 : r.games.filter(x => x.todo).length;
     const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
-    return `<tr${meCls}><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names">${pairHtml(r.p)}</span></div></td>
-      <td>${wlBar(won, lost, todo)}</td><td class="big">${started ? r.w : '–'}</td><td class="ptc">${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`;
+    return `<tr${meCls}><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names full">${r.p.players.map(n => `<span>${esc(n)}</span>`).join('')}</span></div>${strip(r.games)}</td><td class="big">${started ? r.w : '–'}</td><td class="ptc">${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`;
   }).join('');
   const off = g.official, chk = $('#check');
   if (g.noSheet) { chk.className = 'ok wait'; chk.textContent = t('noSheet'); return; }
