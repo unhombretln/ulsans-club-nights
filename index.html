@@ -153,6 +153,8 @@ body.season .night-only{display:none}
 .grp{display:block;font-size:13px;color:var(--mute);font-weight:500;letter-spacing:.04em}
 .pct{font:700 20px "Barlow Condensed",sans-serif}
 td.player{text-align:left;white-space:normal;font-weight:600}
+.pname{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:4px}
+.pname:hover{color:var(--blue);text-decoration-color:currentColor}
 section+section{margin-top:34px}
 .legend{font-size:14px;margin:10px 0 0}
 .sh{font:700 21px "Barlow Condensed",sans-serif;margin:22px 0 6px}
@@ -334,7 +336,7 @@ let lang = pickLang();
 const t = k => T[lang][k];
 const pl = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
 
-let list = [], ev = null, evDay = '', group = 'A', myPlayer = store.get('ulsans-player') || '', mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
+let list = [], ev = null, evDay = '', group = 'A', myPlayer = '', mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
 let players = {rules: []}, all = null;
 
 // ---------- короткие имена: имя полностью + первые 2 буквы фамилии («Aleksandr Po.») ----------
@@ -582,7 +584,7 @@ async function renderSeason(){
   const row = (r, place) => {
     const pct = Math.round(r.pct * 100), pg = r.pg.toFixed(1), pgS = r.pg > 0 ? `<span class="pos">+${pg}</span>` : `<span class="neg">${pg}</span>`;
     return `<tr${r.id === mid ? ' class="me"' : ''}><td class="place${place <= 3 ? ` p${place}` : ''}">${place}</td>
-      <td class="player">${esc(r.id)}<span class="grp">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
+      <td class="player"><button type="button" class="pname" data-pid="${esc(r.id)}">${esc(r.id)}</button><span class="grp">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
       <td>${r.nights.size}</td><td>${r.w}–${r.l}</td><td class="hide-s">${r.w}</td>
       <td><span class="pct">${pct}%</span>${wlBar(r.w, r.l, 0)}</td><td class="hide-s">${pgS}</td></tr>`; };
   $('#rankedHead').textContent = t('ranked')(MIN_NIGHTS);
@@ -643,7 +645,7 @@ function fillMine(){
   const opts = [...ids].sort((a, b) => a.localeCompare(b));
   // игрок переименован в справочнике (например, на полное имя) — переносим сохранённый выбор
   const ren = players.renamed || {};
-  if (myPlayer && !ids.has(myPlayer) && ren[myPlayer]) { myPlayer = ren[myPlayer]; store.set('ulsans-player', myPlayer); }
+  if (myPlayer && !ids.has(myPlayer) && ren[myPlayer]) myPlayer = ren[myPlayer];
   $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(id => `<option value="${esc(id)}">${esc(id)}</option>`).join('');
   $('#mine').value = ids.has(myPlayer) ? myPlayer : '';
 }
@@ -671,10 +673,10 @@ document.addEventListener('visibilitychange', refreshEvening);
 setInterval(refreshEvening, 60000);
 
 document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.lang; store.set('ulsans-lang', lang); render(); };
-document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; store.set('ulsans-mode', mode); render(); };
+document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mode !== mode) { myPlayer = ''; profMore.ev = profMore.pt = false; } mode = b.dataset.mode; store.set('ulsans-mode', mode); render(); };
 $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group = b.dataset.g; render(); } };
 $('#evening').onchange = e => loadEvening(e.target.value);
-$('#mine').onchange = e => { myPlayer = e.target.value; profMore.ev = profMore.pt = false; store.set('ulsans-player', myPlayer); const m = me(); if (m) group = m.g; render(); };
+$('#mine').onchange = e => { myPlayer = e.target.value; profMore.ev = profMore.pt = false; const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
 $('#profile').addEventListener('click', e => {
   const m = e.target.closest('[data-more]');
@@ -684,6 +686,11 @@ $('#profile').addEventListener('click', e => {
   $('#only').checked = true;
   loadEvening(b.dataset.day);
   window.scrollTo({top: 0}); });
+// имя в таблице сезона — открыть профиль этого игрока
+['#seasonTable', '#restTable'].forEach(sel => $(sel).addEventListener('click', e => {
+  const b = e.target.closest('.pname'); if (!b) return;
+  myPlayer = b.dataset.pid; profMore.ev = profMore.pt = false;
+  render(); $('#profile').scrollIntoView({behavior: 'smooth', block: 'start'}); }));
 $('#absentGo').onclick = () => { if (absentTo) loadEvening(absentTo); };
 // тап по квадратику раунда под парой — прокрутить к этому матчу в списке раундов и подсветить его
 $('#table').addEventListener('click', e => { const b = e.target.closest('.rq'); if (!b) return;
@@ -705,14 +712,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     list = all.map(x => x.date).reverse();             // в архиве новые сверху
     buildShort(allNames());
     $('#evening').innerHTML = list.map(day => `<option value="${esc(day)}">${esc(dateLabel(day))}</option>`).join('');
-    const old = store.get('ulsans-me'); // старый формат выбора: «Имя|Партнёр»
-    if (!myPlayer && old && old.includes('|')) {
-      const [n, pt] = old.split('|');
-      for (const {date, ev: e} of all) for (const g of Object.values(e.groups)) for (const p of g.pairs)
-        if (!myPlayer && p.players.includes(n) && p.players.includes(pt)) myPlayer = resolve(n, pt, date);
-      if (myPlayer) store.set('ulsans-player', myPlayer);
-    }
-    try { localStorage.removeItem('ulsans-me'); } catch (e) {} // перенос делается один раз, дальше пустой выбор остаётся пустым
+    try { localStorage.removeItem('ulsans-me'); localStorage.removeItem('ulsans-player'); } catch (e) {} // выбор игрока больше не запоминается
     loadEvening(list[0]);
   } catch (e) {
     $('#rounds').textContent = t('loadErr') + e.message;
