@@ -41,7 +41,7 @@ header.bar{background:var(--court);color:var(--court-ink);padding-top:16px;paddi
 .hero h1{text-shadow:0 2px 12px rgba(0,0,0,.35)}
 h1{font:700 clamp(38px,6vw,58px)/1.02 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:4px 0 0}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:18px}
-.controls label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px}
+.controls label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px;flex:0 1 300px;min-width:min(240px,100%)}
 select{font:500 16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#13201b;min-width:200px;max-width:100%}
 .absent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:-6px 0 16px;padding:8px 12px;border-radius:8px;background:#fff;color:#b4232b;border-left:5px solid var(--acc);font-weight:600;font-size:15px;max-width:560px}
 .absent[hidden]{display:none}
@@ -638,11 +638,11 @@ function fillMine(){
   const ids = new Set();
   (all || []).forEach(({date, ev: e}) => Object.values(e.groups).forEach(g => g.pairs.forEach(p =>
     p.players.forEach((n, k) => ids.add(resolve(n, p.players[1 - k], date))))));
-  const opts = [...ids].sort((a, b) => short(a).localeCompare(short(b)));
+  const opts = [...ids].sort((a, b) => a.localeCompare(b));
   // игрок переименован в справочнике (например, на полное имя) — переносим сохранённый выбор
   const ren = players.renamed || {};
   if (myPlayer && !ids.has(myPlayer) && ren[myPlayer]) { myPlayer = ren[myPlayer]; store.set('ulsans-player', myPlayer); }
-  $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(id => `<option value="${esc(id)}">${esc(short(id))}</option>`).join('');
+  $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(id => `<option value="${esc(id)}">${esc(id)}</option>`).join('');
   $('#mine').value = ids.has(myPlayer) ? myPlayer : '';
 }
 
