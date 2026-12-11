@@ -46,6 +46,44 @@ select{font:500 16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border
 .absent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:-6px 0 16px;padding:8px 12px;border-radius:8px;background:#fff;color:#b4232b;border-left:5px solid var(--acc);font-weight:600;font-size:15px;max-width:560px}
 .absent[hidden]{display:none}
 .absent button{font:700 15px Barlow,sans-serif;color:#173f86;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px;text-align:left}
+/* профиль игрока (вкладка «Сезон») */
+.pf{margin:0 0 30px;max-width:720px}
+.pf .eyebrow{font:700 13px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+.pf h2.nm{font:700 40px/1 "Barlow Condensed",sans-serif;margin:2px 0 4px}
+.pf .meta{color:var(--mute);font-size:15px;margin:0 0 14px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.tile b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif}
+.tile span{font-size:12px;color:var(--mute);font-weight:600;line-height:1.25;display:block;margin-top:4px}
+.tile.hl{background:var(--court);border-color:var(--court);color:#fff}.tile.hl span{color:rgba(255,255,255,.8)}
+.pf h3{font:700 22px "Barlow Condensed",sans-serif;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pf .swipe{font:600 13px Barlow,sans-serif;color:var(--mute)}
+.fwrap{overflow-x:auto;scrollbar-width:thin}
+.fwrap.many{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px);mask-image:linear-gradient(90deg,transparent 0,#000 28px)}
+.form2{display:flex;gap:6px;min-width:100%}
+.fc{flex:1 0 50px;display:flex;flex-direction:column;align-items:center;border:0;background:none;color:inherit;font:inherit;padding:0 0 4px;cursor:pointer;border-radius:8px}
+.fc:hover,.fc:focus-visible{background:var(--panel)}.fc:focus-visible{outline:2px solid var(--blue)}
+.fc em{font:700 14px Barlow,sans-serif;font-style:normal}
+.fc .bw{height:66px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:2px solid var(--line)}
+.fc .bar{width:80%;max-width:44px;border-radius:6px 6px 0 0;background:var(--good)}
+.fc .bar.lo{background:light-dark(#c3c9d6,#3d4659)}
+.fc .dt{font-size:12px;color:var(--mute);margin-top:4px}
+.fc .pl2{line-height:1.1;margin-top:3px}.fc .pl2 b{font:700 20px "Barlow Condensed",sans-serif;display:block}.fc .pl2.top b{color:var(--good)}.fc .pl2 small{font-size:11px;color:var(--mute)}
+.pt{width:100%;border-collapse:collapse;font-size:15px}
+.pt th{font-size:12px;color:var(--mute);font-weight:600;text-align:right;padding:4px 6px;border-bottom:2px solid var(--line)}
+.pt td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.pt th:first-child,.pt td:first-child{text-align:left;white-space:normal;padding-left:0}
+.pt td.pc{font:700 20px "Barlow Condensed",sans-serif}.pt td.pc.g{color:var(--good)}
+.evl .e{display:grid;grid-template-columns:52px 1fr auto;gap:2px 10px;padding:9px 4px;border:0;border-bottom:1px solid var(--line);align-items:center;width:100%;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.evl .e:hover,.evl .e:focus-visible{background:var(--panel)}.evl .e:focus-visible{outline:2px solid var(--blue)}
+.evl .d{font:700 18px "Barlow Condensed",sans-serif}
+.evl .w2{font-size:14px;color:var(--mute)}.evl .w2 b{color:var(--ink);font-weight:600}
+.evl .pl{font:700 20px "Barlow Condensed",sans-serif;text-align:right}.evl .pl small{font:600 12px Barlow,sans-serif;color:var(--mute);display:block}
+.evl .sq{grid-column:2/4;display:flex;gap:1px;margin-top:2px}
+.evl .sq i{display:block;width:14px;height:8px;border-radius:2px;background:light-dark(#c3c9d6,#3d4659)}.evl .sq i.w{background:var(--good)}
+.evl .sq.multi i{width:7px}.evl .sq .gap{width:3px;background:none}
+.more{font:600 15px Barlow,sans-serif;color:var(--blue);background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+@media(max-width:379px){.tile b{font-size:25px}.pf h2.nm{font-size:34px}}
 .tabs{display:flex;gap:0}
 .tab{font:700 22px "Barlow Condensed",sans-serif;padding:10px 26px 8px;border:0;background:transparent;color:#fff;opacity:.7;cursor:pointer;border-radius:10px 10px 0 0;min-height:44px}
 .tab{white-space:nowrap}
@@ -200,6 +238,7 @@ th.wn span{position:absolute;right:8px;bottom:6px}
   </section>
  </div>
  <div class="wrap season-only">
+  <div id="profile"></div>
   <section>
    <h2 data-t="season"></h2>
    <p class="sub" id="seasonSub"></p>
@@ -232,7 +271,11 @@ const T = {
   legendNight:'Квадратики под парой — раунды по порядку: зелёный — победа, серый — поражение. Победы — выигранные игры. Очки — набрано–пропущено. ± — разница очков.',
   legendSeason:'Вечера — сколько вечеров сыграно. Игры — выиграно–проиграно. Победы — выигранные игры. % побед — доля выигранных игр. ± за игру — на сколько очков в среднем за игру игрок набирал больше (+) или меньше (−), чем соперники: например, +2.5 — в среднем на 2,5 очка за игру больше. На телефоне колонки «Победы» и «± за игру» видны, если повернуть экран.',
   perGameTip:'В среднем за игру: очков больше (+) или меньше (−), чем у соперников',
-  onlyMine:'Только матчи выбранного игрока', absent:'{n} не было в этом вечере', absentGo:'Ближайший вечер с этим игроком: {d} →', playedMark:'● — вечера, где играл выбранный игрок', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Победы', wins:'Победы', atk:'Атака ↑', def:'Защита ↓', adNote:'Атака — сколько очков пара в среднем набирала за игру, защита — сколько пропускала. В атаке чем больше, тем лучше, в защите — чем меньше. Лучшие в группе выделены. Среднее по группе: {a}.', atkTip:'Атака: сколько очков пара в среднем набирала за игру', defTip:'Защита: сколько очков пара в среднем пропускала за игру (меньше — лучше)',
+  onlyMine:'Только матчи выбранного игрока',
+  prof:'Профиль игрока', profLine:(e, g, p) => `${e} ${pl(e, 'вечер', 'вечера', 'вечеров')} · ${g} ${pl(g, 'игра', 'игры', 'игр')} · напарников: ${p}`,
+  tWins:'побед', tGames:'игры', tPerGame:'± за игру', tBest:'лучшее место', form:'Форма по вечерам', swipe:'← листай к прошлым',
+  partners:'Напарники', partner:'Напарник', colNights:'Вечеров', colWL:'В–П', evenings:'Вечера', of:n => `из ${n}`, placeOf:n => `место из ${n}`,
+  perGameSfx:'за игру', groupWith:'Группа {g} · с {p}', showAll:n => `Показать все (${n})`, collapse:'Свернуть', openNight:'Открыть вечер {d}', absent:'{n} не было в этом вечере', absentGo:'Ближайший вечер с этим игроком: {d} →', playedMark:'● — вечера, где играл выбранный игрок', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Победы', wins:'Победы', atk:'Атака ↑', def:'Защита ↓', adNote:'Атака — сколько очков пара в среднем набирала за игру, защита — сколько пропускала. В атаке чем больше, тем лучше, в защите — чем меньше. Лучшие в группе выделены. Среднее по группе: {a}.', atkTip:'Атака: сколько очков пара в среднем набирала за игру', defTip:'Защита: сколько очков пара в среднем пропускала за игру (меньше — лучше)',
   gamesWon:'Выигранные игры', points:'Очки', diff:'Разница очков', bye:'отдых', notPlayed:'ещё не сыгран', unclear:'На фото читается неоднозначно',
   noSheet:'Это таблица организатора: лист с играми этой группы не прислан.', noSheetRounds:'Лист с играми этой группы не прислан.',
   noScores:'Счета ещё не внесены — пока это расписание.', match:'✓ Совпадает с таблицей организатора',
@@ -249,7 +292,11 @@ const T = {
   legendNight:'Ruudud paari all — voorud järjest: roheline — võit, hall — kaotus. Võidud — võidetud geimid. Punktid — tehtud–lastud. ± — punktide vahe.',
   legendSeason:'Õhtud — mitu õhtut mängitud. Geimid — võidetud–kaotatud. Võidud — võidetud geimid. Võidu % — võidetud geimide osakaal. ± geimi kohta — mitu punkti keskmiselt geimis tegi mängija vastastest rohkem (+) või vähem (−): näiteks +2.5 tähendab keskmiselt 2,5 punkti geimis rohkem. Telefonis on veerud «Võidud» ja «± geimi kohta» näha, kui ekraan rõhtsaks keerata.',
   perGameTip:'Keskmiselt geimis: punkte vastastest rohkem (+) või vähem (−)',
-  onlyMine:'Ainult valitud mängija mängud', absent:'{n} sel õhtul ei mänginud', absentGo:'Lähim õhtu, kus ta mängis: {d} →', playedMark:'● — õhtud, kus valitud mängija mängis', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võidud', wins:'Võidud', atk:'Rünnak ↑', def:'Kaitse ↓', adNote:'Rünnak — mitu punkti paar keskmiselt geimis tegi, kaitse — mitu lasi. Rünnakus on rohkem parem, kaitses vähem. Grupi parimad on esile tõstetud. Grupi keskmine: {a}.', atkTip:'Rünnak: mitu punkti paar keskmiselt geimis tegi', defTip:'Kaitse: mitu punkti paar keskmiselt geimis lasi (vähem on parem)',
+  onlyMine:'Ainult valitud mängija mängud',
+  prof:'Mängija profiil', profLine:(e, g, p) => `${e} ${e === 1 ? 'õhtu' : 'õhtut'} · ${g} ${g === 1 ? 'geim' : 'geimi'} · partnereid: ${p}`,
+  tWins:'võite', tGames:'geimid', tPerGame:'± geimis', tBest:'parim koht', form:'Vorm õhtuti', swipe:'← keri varasemate juurde',
+  partners:'Partnerid', partner:'Partner', colNights:'Õhtuid', colWL:'V–K', evenings:'Õhtud', of:n => `${n}-st`, placeOf:n => `koht ${n}-st`,
+  perGameSfx:'geimis', groupWith:'Grupp {g} · koos: {p}', showAll:n => `Näita kõiki (${n})`, collapse:'Peida', openNight:'Ava õhtu {d}', absent:'{n} sel õhtul ei mänginud', absentGo:'Lähim õhtu, kus ta mängis: {d} →', playedMark:'● — õhtud, kus valitud mängija mängis', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võidud', wins:'Võidud', atk:'Rünnak ↑', def:'Kaitse ↓', adNote:'Rünnak — mitu punkti paar keskmiselt geimis tegi, kaitse — mitu lasi. Rünnakus on rohkem parem, kaitses vähem. Grupi parimad on esile tõstetud. Grupi keskmine: {a}.', atkTip:'Rünnak: mitu punkti paar keskmiselt geimis tegi', defTip:'Kaitse: mitu punkti paar keskmiselt geimis lasi (vähem on parem)',
   gamesWon:'Võidetud geimid', points:'Punktid', diff:'Punktide vahe', bye:'puhkab', notPlayed:'veel mängimata', unclear:'Fotol ebaselge',
   noSheet:'See on korraldaja tabel: selle grupi mängulehte pole saadetud.', noSheetRounds:'Selle grupi mängulehte pole saadetud.',
   noScores:'Tulemusi pole veel sisestatud — see on ajakava.', match:'✓ Ühtib korraldaja tabeliga',
@@ -266,7 +313,11 @@ const T = {
   legendNight:'Squares under each pair — rounds in order: green — win, grey — loss. Wins — games won. Points — scored–conceded. ± — point difference.',
   legendSeason:'Nights — nights played. Games — won–lost. Wins — games won. Win % — share of games won. ± per game — how many points per game on average the player scored more (+) or fewer (−) than the opponents: e.g. +2.5 means 2.5 points per game more. On a phone, turn the screen sideways to see the “Wins” and “± per game” columns.',
   perGameTip:'Average per game: points scored more (+) or fewer (−) than the opponents',
-  onlyMine:"Only the selected player's matches", absent:"{n} didn't play this evening", absentGo:'Nearest evening they played: {d} →', playedMark:'● — evenings the selected player played', pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'Wins', wins:'Wins', atk:'Attack ↑', def:'Defence ↓', adNote:'Attack is how many points the pair scored per game on average, defence is how many it conceded. For attack, higher is better; for defence, lower is better. Best in the group highlighted. Group average: {a}.', atkTip:'Attack: average points scored per game', defTip:'Defence: average points conceded per game (lower is better)',
+  onlyMine:"Only the selected player's matches",
+  prof:'Player profile', profLine:(e, g, p) => `${e} ${e === 1 ? 'evening' : 'evenings'} · ${g} ${g === 1 ? 'game' : 'games'} · partners: ${p}`,
+  tWins:'wins', tGames:'games', tPerGame:'± per game', tBest:'best place', form:'Form by evening', swipe:'← swipe for earlier',
+  partners:'Partners', partner:'Partner', colNights:'Evenings', colWL:'W–L', evenings:'Evenings', of:n => `of ${n}`, placeOf:n => `place of ${n}`,
+  perGameSfx:'per game', groupWith:'Group {g} · with {p}', showAll:n => `Show all (${n})`, collapse:'Show less', openNight:'Open evening {d}', absent:"{n} didn't play this evening", absentGo:'Nearest evening they played: {d} →', playedMark:'● — evenings the selected player played', pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'Wins', wins:'Wins', atk:'Attack ↑', def:'Defence ↓', adNote:'Attack is how many points the pair scored per game on average, defence is how many it conceded. For attack, higher is better; for defence, lower is better. Best in the group highlighted. Group average: {a}.', atkTip:'Attack: average points scored per game', defTip:'Defence: average points conceded per game (lower is better)',
   gamesWon:'Games won', points:'Points', diff:'Point difference', bye:'bye', notPlayed:'not played yet', unclear:'Unclear on the photo',
   noSheet:"This is the organizer's table: the score sheet for this group was not sent.", noSheetRounds:'The score sheet for this group was not sent.',
   noScores:'No scores yet — this is the schedule.', match:"✓ Matches the organizer's table",
@@ -281,6 +332,7 @@ const pickLang = () => { const s = store.get('ulsans-lang'); if (T[s]) return s;
   const n = (navigator.language || '').slice(0, 2); return T[n] ? n : 'en'; };
 let lang = pickLang();
 const t = k => T[lang][k];
+const pl = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
 
 let list = [], ev = null, evDay = '', group = 'A', myPlayer = store.get('ulsans-player') || '', mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
 let players = {rules: []}, all = null;
@@ -463,8 +515,64 @@ const myId = () => myPlayer || null;
 
 const MIN_NIGHTS = 10; // с какого числа вечеров игрок попадает в рейтинг сезона (решение организаторов)
 
+// ---------- профиль игрока: всё считается из уже загруженных вечеров ----------
+const profMore = {ev: false, pt: false};
+function profileData(id){
+  const evs = [], P = {};
+  all.forEach(({date, ev: e}) => Object.entries(e.groups).forEach(([gk, g]) => {
+    if (!g.noSheet && !g.matches.some(m => gamesOf(m))) return; // вечер ещё не сыгран
+    const i = g.pairs.findIndex(p => p.players.some((n, k) => resolve(n, p.players[1 - k], date) === id));
+    if (i < 0) return;
+    const pp = g.pairs[i].players, k = pp.findIndex((n, k) => resolve(n, pp[1 - k], date) === id);
+    const partner = resolve(pp[1 - k], pp[k], date), r = standings(g).find(x => x.i === i);
+    const games = r.games.filter(x => !x.todo);
+    const w = g.noSheet ? r.w : games.filter(x => x.won).length;
+    const l = g.noSheet ? (g.pairs.length - 1) * ((g.rules && g.rules.games) || 1) - r.w : games.length - w;
+    const x = {date, g: gk, partner, place: r.place, of: g.pairs.length, w, l, n: w + l, pf: r.pf, pa: r.pa, games: r.games};
+    evs.push(x);
+    const q = P[partner] ||= {id: partner, nights: 0, w: 0, l: 0, pf: 0, pa: 0};
+    q.nights++; q.w += w; q.l += l; q.pf += r.pf; q.pa += r.pa;
+  }));
+  const partners = Object.values(P).sort((a, b) => b.nights - a.nights || b.w / (b.w + b.l || 1) - a.w / (a.w + a.l || 1) || a.id.localeCompare(b.id));
+  return {evs, partners};
+}
+function renderProfile(){
+  const box = $('#profile'), id = myId();
+  const {evs, partners} = id ? profileData(id) : {evs: []};
+  if (!evs.length) { box.innerHTML = ''; return; }
+  const W = evs.reduce((s, x) => s + x.w, 0), L = evs.reduce((s, x) => s + x.l, 0), n = W + L || 1;
+  const PF = evs.reduce((s, x) => s + x.pf, 0), PA = evs.reduce((s, x) => s + x.pa, 0);
+  const sgn = v => { const a = Math.abs(v).toFixed(1); return (v > 0.05 ? '+' : v < -0.05 ? '−' : '') + (lang === 'en' ? a : a.replace('.', ',')); };
+  const dm = d => { const [, m, dd] = d.split('-'); return `${dd}.${m}`; };
+  const pctOf = (w, l) => Math.round(100 * w / ((w + l) || 1));
+  const best = Math.min(...evs.map(x => x.place));
+  const form = evs.map(x => { const p = pctOf(x.w, x.l);
+    return `<button type="button" class="fc" data-day="${esc(x.date)}" title="${esc(t('openNight').replace('{d}', dateLabel(x.date)))}"><em>${p}%</em><span class="bw"><span class="bar${p < 50 ? ' lo' : ''}" style="height:${Math.max(4, Math.round(p * 0.62))}px"></span></span><span class="dt">${dm(x.date)}</span><span class="pl2${x.place <= 3 ? ' top' : ''}"><b>${x.place}</b><small>${esc(t('of')(x.of))}</small></span></button>`; }).join('');
+  const PT_MAX = 6, ptShown = profMore.pt ? partners : partners.slice(0, PT_MAX);
+  const ptRows = ptShown.map(q => { const p = pctOf(q.w, q.l);
+    return `<tr><td>${esc(q.id)}</td><td>${q.nights}</td><td>${q.w}–${q.l}</td><td class="pc${p >= 50 ? ' g' : ''}">${p}%</td><td>${sgn((q.pf - q.pa) / ((q.w + q.l) || 1))}</td></tr>`; }).join('');
+  const sq = gs => { if (!gs.length) return '';
+    const multi = gs.some((x, k) => k && x.r === gs[k - 1].r);
+    return `<span class="sq${multi ? ' multi' : ''}">${gs.map((x, k) => (multi && k && x.r !== gs[k - 1].r ? '<i class="gap"></i>' : '') + `<i class="${x.won ? 'w' : ''}"></i>`).join('')}</span>`; };
+  const EV_MAX = 5, rev = [...evs].reverse(), evShown = profMore.ev ? rev : rev.slice(0, EV_MAX);
+  const evRows = evShown.map(x => `<button type="button" class="e" data-day="${esc(x.date)}" title="${esc(t('openNight').replace('{d}', dateLabel(x.date)))}"><span class="d">${dm(x.date)}</span><span class="w2">${esc(t('groupWith').replace('{g}', x.g)).replace('{p}', `<b>${esc(x.partner)}</b>`)}<br>${x.w}–${x.l}, ${sgn((x.pf - x.pa) / (x.n || 1))} ${esc(t('perGameSfx'))}</span><span class="pl">${x.place}<small>${esc(t('placeOf')(x.of))}</small></span>${sq(x.games)}</button>`).join('');
+  box.innerHTML = `<section class="pf"><p class="eyebrow">${esc(t('prof'))}</p><h2 class="nm">${esc(id)}</h2>
+    <p class="meta">${esc(t('profLine')(evs.length, W + L, partners.length))}</p>
+    <div class="tiles"><div class="tile hl"><b>${pctOf(W, L)}%</b><span>${esc(t('tWins'))}</span></div><div class="tile"><b>${W}–${L}</b><span>${esc(t('tGames'))}</span></div>
+      <div class="tile"><b>${sgn((PF - PA) / n)}</b><span>${esc(t('tPerGame'))}</span></div><div class="tile"><b>${best}</b><span>${esc(t('tBest'))}</span></div></div>
+    <h3>${esc(t('form'))}${evs.length > 6 ? `<span class="swipe">${esc(t('swipe'))}</span>` : ''}</h3>
+    <div class="fwrap${evs.length > 6 ? ' many' : ''}"><div class="form2">${form}</div></div>
+    <h3>${esc(t('partners'))}</h3>
+    <table class="pt"><tr><th>${esc(t('partner'))}</th><th>${esc(t('colNights'))}</th><th>${esc(t('colWL'))}</th><th>%</th><th>${esc(t('tPerGame'))}</th></tr>${ptRows}</table>
+    ${partners.length > PT_MAX ? `<button type="button" class="more" data-more="pt">${esc(profMore.pt ? t('collapse') : t('showAll')(partners.length))}</button>` : ''}
+    <h3>${esc(t('evenings'))}</h3><div class="evl">${evRows}</div>
+    ${evs.length > EV_MAX ? `<button type="button" class="more" data-more="ev">${esc(profMore.ev ? t('collapse') : t('showAll')(evs.length))}</button>` : ''}</section>`;
+  const f = box.querySelector('.fwrap'); if (f) f.scrollLeft = f.scrollWidth; // открываем на свежих вечерах
+}
+
 async function renderSeason(){
   await loadAll();
+  renderProfile();
   const rows = seasonRows(), mid = myId();
   const ranked = rows.filter(r => r.nights.size >= MIN_NIGHTS), rest = rows.filter(r => r.nights.size < MIN_NIGHTS);
   $('#seasonSub').textContent = t('seasonSub')(all.filter(x => Object.values(x.ev.groups).some(g => g.noSheet || g.matches.some(m => gamesOf(m)))).length);
@@ -564,8 +672,16 @@ document.querySelector('.lang').onclick = e => { const b = e.target.closest('but
 document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; store.set('ulsans-mode', mode); render(); };
 $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group = b.dataset.g; render(); } };
 $('#evening').onchange = e => loadEvening(e.target.value);
-$('#mine').onchange = e => { myPlayer = e.target.value; store.set('ulsans-player', myPlayer); const m = me(); if (m) group = m.g; render(); };
+$('#mine').onchange = e => { myPlayer = e.target.value; profMore.ev = profMore.pt = false; store.set('ulsans-player', myPlayer); const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
+$('#profile').addEventListener('click', e => {
+  const m = e.target.closest('[data-more]');
+  if (m) { profMore[m.dataset.more] = !profMore[m.dataset.more]; renderProfile(); return; }
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  mode = 'night'; store.set('ulsans-mode', mode);
+  $('#only').checked = true;
+  loadEvening(b.dataset.day);
+  window.scrollTo({top: 0}); });
 $('#absentGo').onclick = () => { if (absentTo) loadEvening(absentTo); };
 // тап по квадратику раунда под парой — прокрутить к этому матчу в списке раундов и подсветить его
 $('#table').addEventListener('click', e => { const b = e.target.closest('.rq'); if (!b) return;
