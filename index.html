@@ -43,6 +43,9 @@ h1{font:700 clamp(38px,6vw,58px)/1.02 "Barlow Condensed",sans-serif;letter-spaci
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-bottom:18px}
 .controls label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:4px}
 select{font:500 16px Barlow,sans-serif;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:#fff;color:#13201b;min-width:200px;max-width:100%}
+.absent{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:-6px 0 16px;padding:8px 12px;border-radius:8px;background:#fff;color:#b4232b;border-left:5px solid var(--acc);font-weight:600;font-size:15px;max-width:560px}
+.absent[hidden]{display:none}
+.absent button{font:700 15px Barlow,sans-serif;color:#173f86;background:none;border:0;padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px;text-align:left}
 .tabs{display:flex;gap:0}
 .tab{font:700 22px "Barlow Condensed",sans-serif;padding:10px 26px 8px;border:0;background:transparent;color:#fff;opacity:.7;cursor:pointer;border-radius:10px 10px 0 0;min-height:44px}
 .tab{white-space:nowrap}
@@ -173,6 +176,7 @@ th.wn span{position:absolute;right:8px;bottom:6px}
    <label class="night-only"><span data-t="evening"></span><select id="evening"></select></label>
    <label><span data-t="iPlay"></span><select id="mine"></select></label>
   </div>
+  <p class="absent night-only" id="absent" role="status" hidden><span id="absentTxt"></span><button type="button" id="absentGo"></button></p>
   <div class="tabs night-only" role="tablist" id="tabs"></div>
  </div>
 </header>
@@ -228,7 +232,7 @@ const T = {
   legendNight:'Квадратики под парой — раунды по порядку: зелёный — победа, серый — поражение. Победы — выигранные игры. Очки — набрано–пропущено. ± — разница очков.',
   legendSeason:'Вечера — сколько вечеров сыграно. Игры — выиграно–проиграно. Победы — выигранные игры. % побед — доля выигранных игр. ± за игру — на сколько очков в среднем за игру игрок набирал больше (+) или меньше (−), чем соперники: например, +2.5 — в среднем на 2,5 очка за игру больше. На телефоне колонки «Победы» и «± за игру» видны, если повернуть экран.',
   perGameTip:'В среднем за игру: очков больше (+) или меньше (−), чем у соперников',
-  onlyMine:'Только матчи выбранного игрока', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Победы', wins:'Победы', atk:'Атака ↑', def:'Защита ↓', adNote:'Атака — сколько очков пара в среднем набирала за игру, защита — сколько пропускала. В атаке чем больше, тем лучше, в защите — чем меньше. Лучшие в группе выделены. Среднее по группе: {a}.', atkTip:'Атака: сколько очков пара в среднем набирала за игру', defTip:'Защита: сколько очков пара в среднем пропускала за игру (меньше — лучше)',
+  onlyMine:'Только матчи выбранного игрока', absent:'{n} не было в этом вечере', absentGo:'Ближайший вечер с этим игроком: {d} →', playedMark:'● — вечера, где играл выбранный игрок', pair:'Пара', wl:'Победы / поражения', wlShort:'В / П', colRounds:'Раунды', colGames:'Игры', winsShort:'Победы', wins:'Победы', atk:'Атака ↑', def:'Защита ↓', adNote:'Атака — сколько очков пара в среднем набирала за игру, защита — сколько пропускала. В атаке чем больше, тем лучше, в защите — чем меньше. Лучшие в группе выделены. Среднее по группе: {a}.', atkTip:'Атака: сколько очков пара в среднем набирала за игру', defTip:'Защита: сколько очков пара в среднем пропускала за игру (меньше — лучше)',
   gamesWon:'Выигранные игры', points:'Очки', diff:'Разница очков', bye:'отдых', notPlayed:'ещё не сыгран', unclear:'На фото читается неоднозначно',
   noSheet:'Это таблица организатора: лист с играми этой группы не прислан.', noSheetRounds:'Лист с играми этой группы не прислан.',
   noScores:'Счета ещё не внесены — пока это расписание.', match:'✓ Совпадает с таблицей организатора',
@@ -245,7 +249,7 @@ const T = {
   legendNight:'Ruudud paari all — voorud järjest: roheline — võit, hall — kaotus. Võidud — võidetud geimid. Punktid — tehtud–lastud. ± — punktide vahe.',
   legendSeason:'Õhtud — mitu õhtut mängitud. Geimid — võidetud–kaotatud. Võidud — võidetud geimid. Võidu % — võidetud geimide osakaal. ± geimi kohta — mitu punkti keskmiselt geimis tegi mängija vastastest rohkem (+) või vähem (−): näiteks +2.5 tähendab keskmiselt 2,5 punkti geimis rohkem. Telefonis on veerud «Võidud» ja «± geimi kohta» näha, kui ekraan rõhtsaks keerata.',
   perGameTip:'Keskmiselt geimis: punkte vastastest rohkem (+) või vähem (−)',
-  onlyMine:'Ainult valitud mängija mängud', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võidud', wins:'Võidud', atk:'Rünnak ↑', def:'Kaitse ↓', adNote:'Rünnak — mitu punkti paar keskmiselt geimis tegi, kaitse — mitu lasi. Rünnakus on rohkem parem, kaitses vähem. Grupi parimad on esile tõstetud. Grupi keskmine: {a}.', atkTip:'Rünnak: mitu punkti paar keskmiselt geimis tegi', defTip:'Kaitse: mitu punkti paar keskmiselt geimis lasi (vähem on parem)',
+  onlyMine:'Ainult valitud mängija mängud', absent:'{n} sel õhtul ei mänginud', absentGo:'Lähim õhtu, kus ta mängis: {d} →', playedMark:'● — õhtud, kus valitud mängija mängis', pair:'Paar', wl:'Võidud / kaotused', wlShort:'V / K', colRounds:'Voorud', colGames:'Geimid', winsShort:'Võidud', wins:'Võidud', atk:'Rünnak ↑', def:'Kaitse ↓', adNote:'Rünnak — mitu punkti paar keskmiselt geimis tegi, kaitse — mitu lasi. Rünnakus on rohkem parem, kaitses vähem. Grupi parimad on esile tõstetud. Grupi keskmine: {a}.', atkTip:'Rünnak: mitu punkti paar keskmiselt geimis tegi', defTip:'Kaitse: mitu punkti paar keskmiselt geimis lasi (vähem on parem)',
   gamesWon:'Võidetud geimid', points:'Punktid', diff:'Punktide vahe', bye:'puhkab', notPlayed:'veel mängimata', unclear:'Fotol ebaselge',
   noSheet:'See on korraldaja tabel: selle grupi mängulehte pole saadetud.', noSheetRounds:'Selle grupi mängulehte pole saadetud.',
   noScores:'Tulemusi pole veel sisestatud — see on ajakava.', match:'✓ Ühtib korraldaja tabeliga',
@@ -262,7 +266,7 @@ const T = {
   legendNight:'Squares under each pair — rounds in order: green — win, grey — loss. Wins — games won. Points — scored–conceded. ± — point difference.',
   legendSeason:'Nights — nights played. Games — won–lost. Wins — games won. Win % — share of games won. ± per game — how many points per game on average the player scored more (+) or fewer (−) than the opponents: e.g. +2.5 means 2.5 points per game more. On a phone, turn the screen sideways to see the “Wins” and “± per game” columns.',
   perGameTip:'Average per game: points scored more (+) or fewer (−) than the opponents',
-  onlyMine:"Only the selected player's matches", pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'Wins', wins:'Wins', atk:'Attack ↑', def:'Defence ↓', adNote:'Attack is how many points the pair scored per game on average, defence is how many it conceded. For attack, higher is better; for defence, lower is better. Best in the group highlighted. Group average: {a}.', atkTip:'Attack: average points scored per game', defTip:'Defence: average points conceded per game (lower is better)',
+  onlyMine:"Only the selected player's matches", absent:"{n} didn't play this evening", absentGo:'Nearest evening they played: {d} →', playedMark:'● — evenings the selected player played', pair:'Pair', wl:'Wins / losses', wlShort:'W / L', colRounds:'Rounds', colGames:'Games', winsShort:'Wins', wins:'Wins', atk:'Attack ↑', def:'Defence ↓', adNote:'Attack is how many points the pair scored per game on average, defence is how many it conceded. For attack, higher is better; for defence, lower is better. Best in the group highlighted. Group average: {a}.', atkTip:'Attack: average points scored per game', defTip:'Defence: average points conceded per game (lower is better)',
   gamesWon:'Games won', points:'Points', diff:'Point difference', bye:'bye', notPlayed:'not played yet', unclear:'Unclear on the photo',
   noSheet:"This is the organizer's table: the score sheet for this group was not sent.", noSheetRounds:'The score sheet for this group was not sent.',
   noScores:'No scores yet — this is the schedule.', match:"✓ Matches the organizer's table",
@@ -500,7 +504,26 @@ function render(){
   $('#tabs').innerHTML = Object.keys(ev.groups).map(gk =>
     `<button class="tab" role="tab" data-g="${esc(gk)}" aria-selected="${gk === group}"><span class="gw">${t('group')} </span>${esc(gk)}</button>`).join('');
   $('#onlyWrap').hidden = myIdxIn(group) < 0;
+  markEvenings(); renderAbsent();
   renderTable(); renderRounds();
+}
+
+// в какие вечера играл выбранный игрок — для отметок ● в списке дат и заметки «не играл»
+const playedOn = day => { const x = all.find(x => x.date === day); return !!x && Object.values(x.ev.groups).some(g =>
+  g.pairs.some(p => p.players.some((n, k) => resolve(n, p.players[1 - k], day) === myPlayer))); };
+function markEvenings(){
+  $('#evening').innerHTML = list.map(day => `<option value="${esc(day)}">${myPlayer && playedOn(day) ? '● ' : ''}${esc(dateLabel(day))}</option>`).join('');
+  $('#evening').value = evDay;
+}
+let absentTo = '';
+function renderAbsent(){
+  const show = !!(myPlayer && ev && !me());
+  $('#absent').hidden = !show; if (!show) return;
+  $('#absentTxt').textContent = t('absent').replace('{n}', short(myPlayer));
+  const t0 = Date.parse(evDay), days = list.filter(playedOn);
+  absentTo = days.sort((a, b) => Math.abs(Date.parse(a) - t0) - Math.abs(Date.parse(b) - t0))[0] || '';
+  $('#absentGo').hidden = !absentTo;
+  if (absentTo) $('#absentGo').textContent = t('absentGo').replace('{d}', dateLabel(absentTo)).replace('{n}', short(myPlayer));
 }
 
 function fillMine(){
@@ -543,6 +566,7 @@ $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group =
 $('#evening').onchange = e => loadEvening(e.target.value);
 $('#mine').onchange = e => { myPlayer = e.target.value; store.set('ulsans-player', myPlayer); const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
+$('#absentGo').onclick = () => { if (absentTo) loadEvening(absentTo); };
 // тап по квадратику раунда под парой — прокрутить к этому матчу в списке раундов и подсветить его
 $('#table').addEventListener('click', e => { const b = e.target.closest('.rq'); if (!b) return;
   const find = () => [...document.querySelectorAll(`#rounds .m[data-r="${b.dataset.r}"]`)].find(m => m.dataset.pp.split(' ').includes(b.dataset.p));
