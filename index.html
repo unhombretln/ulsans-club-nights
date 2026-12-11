@@ -153,6 +153,8 @@ body.season .night-only{display:none}
 .grp{display:block;font-size:13px;color:var(--mute);font-weight:500;letter-spacing:.04em}
 .pct{font:700 20px "Barlow Condensed",sans-serif}
 td.player{text-align:left;white-space:normal;font-weight:600}
+.pname{font:inherit;color:inherit;background:none;border:0;padding:2px 0;margin:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:4px}
+.pname:hover{color:var(--blue);text-decoration-color:currentColor}
 section+section{margin-top:34px}
 .legend{font-size:14px;margin:10px 0 0}
 .sh{font:700 21px "Barlow Condensed",sans-serif;margin:22px 0 6px}
@@ -334,7 +336,7 @@ let lang = pickLang();
 const t = k => T[lang][k];
 const pl = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
 
-let list = [], ev = null, evDay = '', group = 'A', myPlayer = store.get('ulsans-player') || '', mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
+let list = [], ev = null, evDay = '', group = 'A', myPlayer = store.get('ulsans-player') || '', viewPlayer = null, mode = store.get('ulsans-mode') === 'season' ? 'season' : 'night';
 let players = {rules: []}, all = null;
 
 // ---------- короткие имена: имя полностью + первые 2 буквы фамилии («Aleksandr Po.») ----------
@@ -369,9 +371,11 @@ const dateLabel = f => { const [y, m, d] = f.split('-'); return `${d}.${m}.${y}`
 // «Я играю» — это игрок (как в сезонной таблице), а не пара: пары меняются, а человек тот же.
 // В каждом вечере ищем пару, где играет этот игрок (имена из Excel переводим через справочник players.json).
 const evDate = () => evDay;
-const me = () => { if (!myPlayer || !ev) return null;
+// myPlayer — выбор на вкладке «Вечер» (запоминается); viewPlayer — временный просмотр чужого профиля в «Сезоне»
+const cur = () => viewPlayer !== null ? viewPlayer : myPlayer;
+const me = () => { if (!cur() || !ev) return null;
   for (const [g, gr] of Object.entries(ev.groups)) {
-    const i = gr.pairs.findIndex(p => p.players.some((n, k) => resolve(n, p.players[1 - k], evDate()) === myPlayer));
+    const i = gr.pairs.findIndex(p => p.players.some((n, k) => resolve(n, p.players[1 - k], evDate()) === cur()));
     if (i >= 0) return {g, i}; }
   return null; };
 const myIdxIn = gk => { const m = me(); return m && m.g === gk ? m.i : -1; };
@@ -513,7 +517,7 @@ function seasonRows(){
   return rows;
 }
 
-const myId = () => myPlayer || null;
+const myId = () => cur() || null;
 
 const MIN_NIGHTS = 10; // с какого числа вечеров игрок попадает в рейтинг сезона (решение организаторов)
 
@@ -582,7 +586,7 @@ async function renderSeason(){
   const row = (r, place) => {
     const pct = Math.round(r.pct * 100), pg = r.pg.toFixed(1), pgS = r.pg > 0 ? `<span class="pos">+${pg}</span>` : `<span class="neg">${pg}</span>`;
     return `<tr${r.id === mid ? ' class="me"' : ''}><td class="place${place <= 3 ? ` p${place}` : ''}">${place}</td>
-      <td class="player">${esc(r.id)}<span class="grp">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
+      <td class="player"><button type="button" class="pname" data-pid="${esc(r.id)}">${esc(r.id)}</button><span class="grp">${t('groups')}: ${esc(r.groups.join(' · '))}</span></td>
       <td>${r.nights.size}</td><td>${r.w}–${r.l}</td><td class="hide-s">${r.w}</td>
       <td><span class="pct">${pct}%</span>${wlBar(r.w, r.l, 0)}</td><td class="hide-s">${pgS}</td></tr>`; };
   $('#rankedHead').textContent = t('ranked')(MIN_NIGHTS);
@@ -620,20 +624,20 @@ function render(){
 
 // в какие вечера играл выбранный игрок — для отметок ● в списке дат и заметки «не играл»
 const playedOn = day => { const x = all.find(x => x.date === day); return !!x && Object.values(x.ev.groups).some(g =>
-  g.pairs.some(p => p.players.some((n, k) => resolve(n, p.players[1 - k], day) === myPlayer))); };
+  g.pairs.some(p => p.players.some((n, k) => resolve(n, p.players[1 - k], day) === cur()))); };
 function markEvenings(){
-  $('#evening').innerHTML = list.map(day => `<option value="${esc(day)}">${myPlayer && playedOn(day) ? '● ' : ''}${esc(dateLabel(day))}</option>`).join('');
+  $('#evening').innerHTML = list.map(day => `<option value="${esc(day)}">${cur() && playedOn(day) ? '● ' : ''}${esc(dateLabel(day))}</option>`).join('');
   $('#evening').value = evDay;
 }
 let absentTo = '';
 function renderAbsent(){
-  const show = !!(myPlayer && ev && !me());
+  const show = !!(cur() && ev && !me());
   $('#absent').hidden = !show; if (!show) return;
-  $('#absentTxt').textContent = t('absent').replace('{n}', myPlayer);
+  $('#absentTxt').textContent = t('absent').replace('{n}', cur());
   const t0 = Date.parse(evDay), days = list.filter(playedOn);
   absentTo = days.sort((a, b) => Math.abs(Date.parse(a) - t0) - Math.abs(Date.parse(b) - t0))[0] || '';
   $('#absentGo').hidden = !absentTo;
-  if (absentTo) $('#absentGo').textContent = t('absentGo').replace('{d}', dateLabel(absentTo)).replace('{n}', myPlayer);
+  if (absentTo) $('#absentGo').textContent = t('absentGo').replace('{d}', dateLabel(absentTo)).replace('{n}', cur());
 }
 
 function fillMine(){
@@ -645,7 +649,7 @@ function fillMine(){
   const ren = players.renamed || {};
   if (myPlayer && !ids.has(myPlayer) && ren[myPlayer]) { myPlayer = ren[myPlayer]; store.set('ulsans-player', myPlayer); }
   $('#mine').innerHTML = `<option value="">${esc(t('none'))}</option>` + opts.map(id => `<option value="${esc(id)}">${esc(id)}</option>`).join('');
-  $('#mine').value = ids.has(myPlayer) ? myPlayer : '';
+  $('#mine').value = ids.has(cur()) ? cur() : '';
 }
 
 function loadEvening(day){
@@ -671,10 +675,13 @@ document.addEventListener('visibilitychange', refreshEvening);
 setInterval(refreshEvening, 60000);
 
 document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.lang; store.set('ulsans-lang', lang); render(); };
-document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.mode; store.set('ulsans-mode', mode); render(); };
+document.querySelector('.mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mode !== mode) { viewPlayer = null; profMore.ev = profMore.pt = false; } mode = b.dataset.mode; store.set('ulsans-mode', mode); if (mode === 'night' && ev) { const m = me(); if (m) group = m.g; } render(); };
 $('#tabs').onclick = e => { const b = e.target.closest('.tab'); if (b) { group = b.dataset.g; render(); } };
 $('#evening').onchange = e => loadEvening(e.target.value);
-$('#mine').onchange = e => { myPlayer = e.target.value; profMore.ev = profMore.pt = false; store.set('ulsans-player', myPlayer); const m = me(); if (m) group = m.g; render(); };
+$('#mine').onchange = e => { const v = e.target.value; profMore.ev = profMore.pt = false;
+  if (mode === 'season') viewPlayer = v === myPlayer ? null : v; // в «Сезоне» выбор временный
+  else { myPlayer = v; viewPlayer = null; store.set('ulsans-player', myPlayer); }
+  const m = me(); if (m) group = m.g; render(); };
 $('#only').onchange = renderRounds;
 $('#profile').addEventListener('click', e => {
   const m = e.target.closest('[data-more]');
@@ -684,6 +691,11 @@ $('#profile').addEventListener('click', e => {
   $('#only').checked = true;
   loadEvening(b.dataset.day);
   window.scrollTo({top: 0}); });
+// имя в таблице сезона — открыть профиль этого игрока (временно, «Вечер» не меняется)
+['#seasonTable', '#restTable'].forEach(sel => $(sel).addEventListener('click', e => {
+  const b = e.target.closest('.pname'); if (!b) return;
+  viewPlayer = b.dataset.pid === myPlayer ? null : b.dataset.pid; profMore.ev = profMore.pt = false;
+  fillMine(); render(); $('#profile').scrollIntoView({behavior: 'smooth', block: 'start'}); }));
 $('#absentGo').onclick = () => { if (absentTo) loadEvening(absentTo); };
 // тап по квадратику раунда под парой — прокрутить к этому матчу в списке раундов и подсветить его
 $('#table').addEventListener('click', e => { const b = e.target.closest('.rq'); if (!b) return;
