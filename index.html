@@ -359,8 +359,10 @@ function buildShort(names){
 const short = n => SHORT[n] || n;
 const nameHtml = n => short(n) === n ? esc(n) : `<span title="${esc(n)}">${esc(short(n))}</span>`;
 
-const pairName = p => p.players.map(short).join(' / ');
-const pairHtml = p => p.players.map(n => `<span${short(n) === n ? '' : ` title="${esc(n)}"`}>${esc(short(n))}</span>`).join('<i class="sl"> / </i>');
+// имя игрока в открытом вечере — полное, по справочнику (в ноябрьских вечерах в Excel были только имена)
+const fullOf = (p, k) => resolve(p.players[k], p.players[1 - k], evDay);
+const pairName = p => p.players.map((n, k) => short(fullOf(p, k))).join(' / ');
+const pairHtml = p => p.players.map((x, k) => { const n = fullOf(p, k); return `<span${short(n) === n ? '' : ` title="${esc(n)}"`}>${esc(short(n))}</span>`; }).join('<i class="sl"> / </i>');
 const sw = p => `<span class="sw" style="background:${esc(p.color)}"></span>`;
 const dateLabel = f => { const [y, m, d] = f.split('-'); return `${d}.${m}.${y}`; };
 
@@ -416,7 +418,7 @@ function renderTable(){
     const lost = g.noSheet ? (g.pairs.length - 1) * ((g.rules && g.rules.games) || 1) - r.w : r.games.filter(x => !x.todo && !x.won).length;
     const todo = g.noSheet ? 0 : r.games.filter(x => x.todo).length;
     const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
-    return `<tr${meCls}><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names full">${r.p.players.map(n => `<span>${esc(n)}</span>`).join('')}</span></div>${strip(r.games, r.i)}</td><td class="big">${started ? r.w : '–'}</td><td class="ptc">${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td>${(() => { const a = started && per(r);
+    return `<tr${meCls}><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td><td class="pair"><div class="pn">${sw(r.p)}<span class="names full">${r.p.players.map((n, k) => `<span>${esc(fullOf(r.p, k))}</span>`).join('')}</span></div>${strip(r.games, r.i)}</td><td class="big">${started ? r.w : '–'}</td><td class="ptc">${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td>${(() => { const a = started && per(r);
       return a ? `<td class="hide-s ad${a[0] === bestA ? ' best' : ''}">${f1(a[0])}</td><td class="hide-s ad${a[1] === bestD ? ' best' : ''}">${f1(a[1])}</td>` : '<td class="hide-s ad">–</td><td class="hide-s ad">–</td>'; })()}</tr>`;
   }).join('');
   const off = g.official, chk = $('#check');
@@ -487,7 +489,7 @@ async function loadData(){
 function allNames(){
   const s = [];
   all.forEach(({date, ev: e}) => Object.values(e.groups).forEach(g => g.pairs.forEach(p =>
-    p.players.forEach((n, k) => s.push(n, resolve(n, p.players[1 - k], date))))));
+    p.players.forEach((n, k) => s.push(resolve(n, p.players[1 - k], date))))));
   return s;
 }
 async function loadAll(){ return all; }
