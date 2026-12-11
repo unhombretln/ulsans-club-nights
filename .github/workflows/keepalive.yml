@@ -1,0 +1,21 @@
+# Будит базу Supabase раз в 3 дня, чтобы бесплатный проект не уснул от неактивности
+# (Supabase усыпляет бесплатные проекты после 7 дней без запросов).
+# Делает одно чтение — то же, что делает сайт, когда его кто-то открывает.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '17 6 */3 * *'   # примерно в 08:17–09:17 по Таллину каждые 3 дня
+  workflow_dispatch:          # кнопка «Run workflow» для ручного запуска
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one evening from Supabase
+        run: |
+          code=$(curl -s -o out.json -w '%{http_code}' \
+            'https://gocywuujcqhyznfesbnj.supabase.co/rest/v1/evenings?select=date&order=date.desc&limit=1' \
+            -H 'apikey: sb_publishable_oVU6g7gDxzSQUbYg_rva6A_JEBMyP53')
+          echo "HTTP $code"; cat out.json; echo
+          test "$code" = "200"
