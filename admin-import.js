@@ -92,6 +92,105 @@ async function gridFromXlsx(buf){
   return grid;
 }
 
+// ---------- старый Excel .xls (BIFF8 внутри контейнера OLE2/CFB) ----------
+// Читаем только первый лист: значения ячеек и цвет заливки, как gridFromXlsx.
+function cfbStream(u8, want){
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+  if (dv.getUint32(0, true) !== 0xE011CFD0 || dv.getUint32(4, true) !== 0xE11AB1A1) throw new Error('not_xls');
+  const ss = 1 << dv.getUint16(30, true), mss = 1 << dv.getUint16(32, true), cutoff = dv.getUint32(56, true);
+  const sec = i => (i + 1) * ss;
+  const difat = []; for (let i = 0; i < 109; i++) difat.push(dv.getInt32(76 + i * 4, true));
+  for (let d = dv.getInt32(68, true), n = 0; d >= 0 && n < 10000; n++) {
+    for (let i = 0; i < ss / 4 - 1; i++) difat.push(dv.getInt32(sec(d) + i * 4, true));
+    d = dv.getInt32(sec(d) + ss - 4, true);
+  }
+  const fat = [];
+  for (const f of difat) if (f >= 0 && sec(f) + ss <= u8.length) for (let i = 0; i < ss / 4; i++) fat.push(dv.getInt32(sec(f) + i * 4, true));
+  const chain = (start, table) => { const out = []; for (let s = start; s >= 0 && out.length <= table.length; s = table[s]) out.push(s); return out; };
+  const big = (start, size) => { const out = new Uint8Array(size); let p = 0;
+    for (const s of chain(start, fat)) { const n = Math.min(ss, size - p); if (n <= 0) break; out.set(u8.subarray(sec(s), sec(s) + n), p); p += n; } return out; };
+  const dirBytes = big(dv.getInt32(48, true), chain(dv.getInt32(48, true), fat).length * ss), dd = new DataView(dirBytes.buffer);
+  const entries = [];
+  for (let o = 0; o + 128 <= dirBytes.length; o += 128) {
+    const nl = dd.getUint16(o + 64, true); if (!nl) { entries.push(null); continue; }
+    let name = ''; for (let i = 0; i < nl / 2 - 1; i++) name += String.fromCharCode(dd.getUint16(o + i * 2, true));
+    entries.push({name, type: dirBytes[o + 66], start: dd.getInt32(o + 116, true), size: dd.getUint32(o + 120, true)});
+  }
+  const e = entries.find(x => x && x.type === 2 && want.includes(x.name)); if (!e) throw new Error('not_xls');
+  if (e.size >= cutoff) return big(e.start, e.size);
+  const root = entries[0], ministream = big(root.start, root.size);
+  const minifat = []; const mf = big(dv.getInt32(60, true), dv.getUint32(64, true) * ss), mv = new DataView(mf.buffer);
+  for (let i = 0; i < mf.length / 4; i++) minifat.push(mv.getInt32(i * 4, true));
+  const out = new Uint8Array(e.size); let p = 0;
+  for (const s of chain(e.start, minifat)) { const n = Math.min(mss, e.size - p); if (n <= 0) break; out.set(ministream.subarray(s * mss, s * mss + n), p); p += n; }
+  return out;
+}
+async function gridFromXls(buf){
+  const wb = cfbStream(new Uint8Array(buf), ['Workbook', 'Book']), dv = new DataView(wb.buffer);
+  // записи BIFF: тип, длина, данные; CONTINUE (0x3C) приклеиваем к предыдущей записи, запоминая границы
+  const recs = [];
+  for (let p = 0; p + 4 <= wb.length;) {
+    const type = dv.getUint16(p, true), len = dv.getUint16(p + 2, true);
+    if (type === 0x3C && recs.length) { const r = recs[recs.length - 1]; r.parts.push(wb.subarray(p + 4, p + 4 + len)); }
+    else recs.push({type, off: p, parts: [wb.subarray(p + 4, p + 4 + len)]});
+    p += 4 + len;
+  }
+  const one = r => r.parts[0], view = b => new DataView(b.buffer, b.byteOffset, b.byteLength);
+  // чтение строк с учётом того, что строка может продолжаться в следующей части CONTINUE
+  const reader = parts => { let pi = 0, o = 0;
+    const byte = () => { while (o >= parts[pi].length) { pi++; o = 0; if (pi >= parts.length) throw new Error('bad_xls'); } return parts[pi][o++]; };
+    const u16 = () => byte() | byte() << 8, u32 = () => (u16() | u16() << 16) >>> 0;
+    const str = (cch, flags) => { let s = '', hi = flags & 1;
+      for (let i = 0; i < cch; i++) {
+        if (o >= parts[pi].length) { pi++; o = 0; hi = byte() & 1; }
+        s += String.fromCharCode(hi ? u16() : byte());
+      } return s; };
+    const ustr = () => { const cch = u16(), fl = byte(); const runs = fl & 8 ? u16() : 0, ext = fl & 4 ? u32() : 0;
+      const s = str(cch, fl); for (let i = 0; i < runs * 4 + ext; i++) byte(); return s; };
+    return {byte, u16, u32, ustr}; };
+  const palette = INDEXED.slice(), xfs = [], sst = []; let sheetOff = null;
+  for (const r of recs) {
+    if (r.type === 0x2F) throw new Error('xls_encrypted');
+    if (r.type === 0x92) { const d = view(one(r)), n = d.getUint16(0, true);
+      for (let i = 0; i < n; i++) palette[8 + i] = [0, 1, 2].map(k => d.getUint8(2 + i * 4 + k).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+    if (r.type === 0xE0) { const d = view(one(r)); const fls = d.getUint32(14, true) >>> 26, icv = d.getUint16(18, true) & 0x7F;
+      xfs.push(fls ? icv : null); }
+    if (r.type === 0x85 && sheetOff === null) { const d = view(one(r)); if (d.getUint8(5) === 0) sheetOff = d.getUint32(0, true); }
+    if (r.type === 0xFC) { const rd = reader(r.parts); rd.u32(); const n = rd.u32(); for (let i = 0; i < n; i++) sst.push(rd.ustr()); }
+  }
+  const color = ixfe => { const icv = xfs[ixfe]; return icv != null && palette[icv] ? '#' + palette[icv] : null; };
+  const num = x => String(Math.round(x * 1e10) / 1e10);
+  const rk = v => { let x = v & 2 ? v >> 2 : new DataView(new Uint32Array([0, v & 0xFFFFFFFC]).buffer).getFloat64(0, true); return v & 1 ? x / 100 : x; };
+  const grid = [], put = (row, col, v, ixfe) => { (grid[row] ||= [])[col] = {v: String(v).replace(/\s+/g, ' ').trim(), bg: color(ixfe)}; };
+  let i = recs.findIndex(r => r.off === sheetOff); if (i < 0) throw new Error('bad_xls');
+  let pending = null;
+  for (i++; i < recs.length && recs[i].type !== 0x0A; i++) {
+    const r = recs[i], b = one(r), d = view(b), row = () => d.getUint16(0, true), col = () => d.getUint16(2, true), xf = () => d.getUint16(4, true);
+    switch (r.type) {
+      case 0xFD: put(row(), col(), sst[d.getUint32(6, true)] ?? '', xf()); break;              // LABELSST
+      case 0x203: put(row(), col(), num(d.getFloat64(6, true)), xf()); break;                  // NUMBER
+      case 0x27E: put(row(), col(), num(rk(d.getUint32(6, true) | 0)), xf()); break;           // RK
+      case 0xBD: { const last = d.getUint16(b.length - 2, true);                               // MULRK
+        for (let c = col(), o = 4; c <= last; c++, o += 6) put(row(), c, num(rk(d.getUint32(o + 2, true) | 0)), d.getUint16(o, true)); break; }
+      case 0x201: put(row(), col(), '', xf()); break;                                            // BLANK
+      case 0xBE: { const last = d.getUint16(b.length - 2, true);                               // MULBLANK
+        for (let c = col(), o = 4; c <= last; c++, o += 2) put(row(), c, '', d.getUint16(o, true)); break; }
+      case 0x204: { const rd = reader(r.parts); for (let k = 0; k < 6; k++) rd.byte(); const cch = rd.u16(), fl = rd.byte();   // LABEL
+        let s = ''; for (let k = 0; k < cch; k++) s += String.fromCharCode(fl & 1 ? rd.u16() : rd.byte()); put(row(), col(), s, xf()); break; }
+      case 0x06: {                                                                               // FORMULA: берём сохранённый результат
+        if (d.getUint16(12, true) === 0xFFFF) { const k = b[6];
+          if (k === 0) pending = {row: row(), col: col(), xf: xf()};
+          else put(row(), col(), k === 1 ? (b[8] ? 'TRUE' : 'FALSE') : '', xf());
+        } else put(row(), col(), num(d.getFloat64(6, true)), xf());
+        break; }
+      case 0x207: if (pending) { const rd = reader(r.parts); const cch = rd.u16(), fl = rd.byte();  // STRING (результат формулы)
+        let s = ''; for (let k = 0; k < cch; k++) s += String.fromCharCode(fl & 1 ? rd.u16() : rd.byte());
+        put(pending.row, pending.col, s, pending.xf); pending = null; } break;
+    }
+  }
+  return grid;
+}
+
 // вставка из Excel: в буфере обмена есть HTML-таблица (с цветами) и простой текст через табуляцию
 function gridFromHtml(html, parseHtml){
   const doc = parseHtml(html), grid = [];
@@ -248,6 +347,6 @@ function pairMatches(fbPlayers, full, short){
   return [[0, 1], [1, 0]].some(([x, y]) => (strong(fbPlayers[x], 0) && (strong(fbPlayers[y], 1) || weak(fbPlayers[y], 1))) || (strong(fbPlayers[y], 1) && weak(fbPlayers[x], 0)));
 }
 
-return {gridFromXlsx, gridFromHtml, gridFromText, parseSchedule, parsePairList, resolveName, pairMatches, fits, same, skel, latin};
+return {gridFromXlsx, gridFromXls, gridFromHtml, gridFromText, parseSchedule, parsePairList, resolveName, pairMatches, fits, same, skel, latin};
 })();
 if (typeof module !== 'undefined') module.exports = ULSImport;
