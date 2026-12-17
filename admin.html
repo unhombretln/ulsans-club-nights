@@ -85,6 +85,12 @@ form.card,.card{background:var(--panel);border:1px solid var(--line);border-radi
 .final .big{font:700 20px "Barlow Condensed",sans-serif}
 .final .pos{color:var(--blue)}.final .neg{color:var(--mute)}
 .final.pending .place,.final.pending .big{color:var(--mute)}
+.final .strip{display:flex;gap:3px;margin:6px 0 0 18px;width:0;min-width:calc(100% - 18px)}
+.final .strip .rq{display:flex;gap:1px;flex:1 1 0;max-width:17px;min-width:4px}
+.final .strip i{display:block;flex:1 1 0;min-width:0;height:9px;border-radius:2px;background:light-dark(#c3c9d6,#3d4659)}
+.final .strip i.w{background:var(--good)}
+.final .strip i.n{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.final .strip.multi .rq{max-width:18px}
 .pairs{background:light-dark(#e9f0fd,#13234a);border:2px solid var(--blue);border-radius:12px;padding:10px 16px;margin:0 0 20px}
 .pairs summary{color:var(--blue);font:700 22px "Barlow Condensed",sans-serif;cursor:pointer;padding:4px 0;min-height:36px}
 .pairs .sub{margin:4px 0 8px}
@@ -373,6 +379,11 @@ function render(){
 }
 
 // итоговая таблица группы — те же места, что на сайте (standings.js); только просмотр, например для скриншота
+// квадратики побед/поражений под парой, как на сайте (только для просмотра и скриншота)
+const strip = gs => { if (!gs || !gs.length) return '';
+  const byR = []; gs.forEach(x => { const k = byR.findIndex(y => y.r === x.r); k >= 0 ? byR[k].g.push(x) : byR.push({r: x.r, g: [x]}); });
+  const multi = byR.some(y => y.g.length > 1);
+  return `<div class="strip${multi ? ' multi' : ''}">${byR.map(y => `<span class="rq">${y.g.map(x => `<i class="${x.todo ? 'n' : x.won ? 'w' : 'l'}"></i>`).join('')}</span>`).join('')}</div>`; };
 function renderFinal(){
   const g = ev().groups[group];
   // для старых вечеров без листа с играми (noSheet) — таблица организатора, как на сайте
@@ -385,7 +396,7 @@ function renderFinal(){
   $('#table').innerHTML = `<tr><th>#</th><th class="l">${esc(t('pair'))}</th><th>${esc(t('winsShort'))}</th><th>${esc(t('points'))}</th><th>±</th></tr>` +
     rows.map(r => { const d = r.d > 0 ? `<span class="pos">+${r.d}</span>` : r.d < 0 ? `<span class="neg">${r.d}</span>` : '0';
       return `<tr><td class="place${started && r.place <= 3 ? ` p${r.place}` : ''}">${started ? r.place : '–'}</td>
-        <td class="pair"><div class="pn">${sw(r.p)}<span class="names">${names(r.p)}</span></div></td>
+        <td class="pair"><div class="pn">${sw(r.p)}<span class="names">${names(r.p)}</span></div>${strip(r.games)}</td>
         <td class="big">${started ? r.w : '–'}</td><td>${started ? `${r.pf}–${r.pa}` : '–'}</td><td class="big">${started ? d : '–'}</td></tr>`; }).join('');
 }
 
